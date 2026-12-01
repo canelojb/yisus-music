@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="es">
 <head>
@@ -3336,9 +3335,9 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden&&eng
 
 /* ---------- temas gaming ---------- */
 /* Galeria completa de temas. 'fx' = motor de escena del fondo (BGK). */
-var THEMES=[
+var THEMES=[{id:'ultraviolet',n:'Ultraviolet',e:'🟣',c:'#a855f7',c2:'#12001f',d:'Morado y negro premium, neón y profundidad',fx:'cosmic',g:'Premium'},
  {id:'neon',n:'Neon',e:'💚',c:'#35e07a',c2:'#0c2415',d:'Verde gaming clásico',fx:'neon',g:'Gaming'},
- {id:'earth',n:'Tierra',e:'🌍',c:'#4fb0ff',c2:'#0a2a66',d:'Planeta girando bajo las estrellas',fx:'earth',g:'Natural'},
+ {id:'earth',n:'Kakashi',e:'🌀',c:'#4fc3ff',c2:'#0b1e3d',d:'Kakashi Hatake - Chidori y Sharingan bajo la lluvia',fx:'earth',g:'Anime'},
  {id:'matrix',n:'Matrix',e:'🟩',c:'#00ff41',c2:'#001a08',d:'Lluvia de código verde',fx:'rain',g:'Retrofuturista'},
  {id:'cyber',n:'Cyber',e:'⚡',c:'#00f0ff',c2:'#ff2a6d',d:'Ciudad neón y cristal cortado',fx:'city',g:'Gaming'},
  {id:'synth',n:'Synthwave',e:'🌇',c:'#ff4fd8',c2:'#6cf3ff',d:'Sol, rejilla y sintetizadores',fx:'synthwave',g:'Retrofuturista'},
@@ -12859,7 +12858,7 @@ body.gx .thc small, body.gx .ys-theme-card small{ color:var(--gx-mut)!important;
 
 /* ===== MEJORAS POR TEMA (GX) ===== */
 html[data-theme=neon] body.gx{--gx-bg:#050a07;--gx-panel:#0a1410;--gx-panel2:#101c16;--theme-glow:rgba(53,224,122,.18)}
-html[data-theme=earth] body.gx{--gx-bg:#061018;--gx-panel:#0b1824;--gx-panel2:#102235;--theme-glow:rgba(79,176,255,.16)}
+html[data-theme=earth] body.gx{--gx-bg:#040a14;--gx-panel:#091523;--gx-panel2:#0f2035;--theme-glow:rgba(79,195,255,.22);--gx-lime:#4fc3ff;--gx-lime2:#8be9ff;--gx-mint:#8be9ff;--gx-cyan:#4fc3ff;--gx-violet:#7c9cff;--gx-pink:#b0c4ff}
 html[data-theme=matrix] body.gx{--gx-bg:#000500;--gx-panel:#041006;--gx-panel2:#081a0b;--theme-glow:rgba(0,255,65,.18);--gx-mono:"Share Tech Mono",ui-monospace,monospace}
 html[data-theme=cyber] body.gx{--gx-bg:#070611;--gx-panel:#0e0d1a;--gx-panel2:#17152a;--theme-glow:rgba(0,240,255,.16)}
 html[data-theme=synth] body.gx{--gx-bg:#11041f;--gx-panel:#1a0830;--gx-panel2:#241042;--theme-glow:rgba(255,79,216,.18)}
@@ -12920,11 +12919,11 @@ html[data-theme=neon] body.gx h1,html[data-theme=neon] body.gx h2,html[data-them
 html[data-theme=neon] body.gx .btn{border-radius:10px!important}
 html[data-theme=neon] body.gx .btn.primary{box-shadow:0 0 0 1px rgba(53,224,122,.35),0 10px 24px rgba(53,224,122,.18)!important}
 
-/* Earth */
-html[data-theme=earth] body.gx{--gx-display:"Bricolage Grotesque","Segoe UI",sans-serif;}
-html[data-theme=earth] body.gx h1,html[data-theme=earth] body.gx h2{text-shadow:0 2px 14px rgba(79,176,255,.18);letter-spacing:-.02em}
-html[data-theme=earth] body.gx .btn{border-radius:999px!important}
-html[data-theme=earth] body.gx .btn.primary{background:linear-gradient(180deg,color-mix(in srgb,var(--g) 85%,#fff),var(--g))!important}
+/* Kakashi / Earth */
+html[data-theme=earth] body.gx{--gx-display:"Orbitron","Bricolage Grotesque",sans-serif;}
+html[data-theme=earth] body.gx h1,html[data-theme=earth] body.gx h2{text-shadow:0 0 14px rgba(79,195,255,.25),0 0 30px rgba(124,156,255,.12);letter-spacing:-.01em}
+html[data-theme=earth] body.gx .btn{border-radius:10px!important}
+html[data-theme=earth] body.gx .btn.primary{background:linear-gradient(135deg,#8be9ff,#4fc3ff 45%,#3b82f6)!important;color:#041225!important;border-color:rgba(139,233,255,.55)!important;box-shadow:0 10px 28px rgba(79,195,255,.28)!important}
 
 /* Matrix */
 html[data-theme=matrix] body.gx{--gx-display:"Share Tech Mono",monospace;--gx-body:"Share Tech Mono",monospace;}
@@ -13243,6 +13242,108 @@ html[data-theme=ultraviolet] body.gx .pbar{background:rgba(10,3,18,.92)!importan
 html[data-theme=ultraviolet] body.gx .ys45-mobile-nav{background:rgba(14,5,24,.94)!important;border-color:rgba(168,85,247,.2)!important}
 html[data-theme=ultraviolet] body.gx ::selection{background:rgba(168,85,247,.35);color:#fff}
 html[data-theme=ultraviolet] body.gx .gx-buf i{background:linear-gradient(90deg,transparent,#d946ef,#a855f7,transparent)!important}
+
+/* Ultraviolet FX */
+#gxUvFx{mix-blend-mode:screen;opacity:.9!important}
+html[data-theme=ultraviolet] body.gx h1,
+html[data-theme=ultraviolet] body.gx h2,
+html[data-theme=ultraviolet] body.gx .gx-dj-title{
+  animation:uvGlow 3.6s ease-in-out infinite alternate;
+}
+@keyframes uvGlow{
+  from{text-shadow:0 0 10px rgba(168,85,247,.25),0 0 24px rgba(168,85,247,.10)}
+  to{text-shadow:0 0 18px rgba(217,70,239,.35),0 0 42px rgba(168,85,247,.18)}
+}
+html[data-theme=ultraviolet] body.gx .brand b{
+  filter:drop-shadow(0 0 10px rgba(168,85,247,.35));
+}
+
+/* UV FX visibility fix */
+html[data-theme=ultraviolet] body.gx,html[data-theme=earth] body.gx{background:transparent!important}
+html[data-theme=ultraviolet] body.gx .app{background:radial-gradient(ellipse at top,rgba(18,2,31,.45) 0%,rgba(5,0,8,.55) 55%,rgba(2,0,5,.72) 100%)!important;position:relative;z-index:1}
+html[data-theme=earth] body.gx .app{background:radial-gradient(ellipse at top,rgba(4,16,32,.40) 0%,rgba(3,10,20,.55) 55%,rgba(1,5,12,.72) 100%)!important;position:relative;z-index:1}
+#gxUvFx{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important;z-index:0!important}
+
+#gxUvVideo{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;pointer-events:none!important;z-index:0!important}
+
+/* UV text effects - Miku Purple vibe */
+html[data-theme=ultraviolet] body.gx h1,
+html[data-theme=ultraviolet] body.gx .gx-hero-title,
+html[data-theme=ultraviolet] body.gx .phead h1{
+  background:linear-gradient(90deg,#f3e8ff 0%,#c084fc 20%,#e879f9 40%,#a855f7 60%,#f3e8ff 80%,#c084fc 100%)!important;
+  background-size:220% auto!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  animation:uvShimmer 6s linear infinite, uvGlow 3.6s ease-in-out infinite alternate!important;
+  text-shadow:none!important;
+  filter:drop-shadow(0 0 14px rgba(168,85,247,.28));
+}
+@keyframes uvShimmer{0%{background-position:0% center}100%{background-position:220% center}}
+html[data-theme=ultraviolet] body.gx .brand b,
+html[data-theme=ultraviolet] body.gx .ys-topbrand b,
+html[data-theme=ultraviolet] body.gx .gx-dj-score{
+  background:linear-gradient(90deg,#e9d5ff,#a855f7,#f0abfc,#c084fc,#e9d5ff)!important;
+  background-size:240% auto!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  animation:uvShimmer 5s linear infinite!important;
+  filter:drop-shadow(0 0 12px rgba(168,85,247,.4));
+}
+html[data-theme=ultraviolet] body.gx h2,
+html[data-theme=ultraviolet] body.gx h3,
+html[data-theme=ultraviolet] body.gx .gx-dj-title,
+html[data-theme=ultraviolet] body.gx .chead h2{
+  color:#ead7ff!important;
+  text-shadow:0 0 10px rgba(168,85,247,.35),0 0 28px rgba(217,70,239,.12)!important;
+}
+html[data-theme=ultraviolet] body.gx #nav button.on,
+html[data-theme=ultraviolet] body.gx .chip.on,
+html[data-theme=ultraviolet] body.gx .gx-k{
+  text-shadow:0 0 10px rgba(192,132,252,.45)!important;
+}
+html[data-theme=ultraviolet] body.gx .pnow .ttl,
+html[data-theme=ultraviolet] body.gx .np-title,
+html[data-theme=ultraviolet] body.gx #npTitle{
+  color:#f3e8ff!important;
+  text-shadow:0 0 12px rgba(168,85,247,.22)!important;
+}
+html[data-theme=ultraviolet] body.gx .list .row:hover .ttl,
+html[data-theme=ultraviolet] body.gx .qrow:hover .qtitle{
+  color:#e9d5ff!important;
+  text-shadow:0 0 8px rgba(168,85,247,.25)!important;
+}
+html[data-theme=ultraviolet] body.gx .btn.primary,
+html[data-theme=ultraviolet] body.gx .playbtn{
+  text-shadow:0 1px 0 rgba(255,255,255,.15)!important;
+}
+html[data-theme=ultraviolet] body.gx .app::after{
+  content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% 20%,rgba(168,85,247,.06),transparent 55%),radial-gradient(ellipse at 80% 80%,rgba(217,70,239,.05),transparent 50%);
+  mix-blend-mode:screen;
+}
+
+/* Kakashi theme text effects */
+html[data-theme=earth] body.gx h1,
+html[data-theme=earth] body.gx .gx-hero-title,
+html[data-theme=earth] body.gx .phead h1{
+  background:linear-gradient(90deg,#e0f7ff 0%,#8be9ff 20%,#4fc3ff 40%,#7c9cff 60%,#e0f7ff 80%,#8be9ff 100%)!important;
+  background-size:220% auto!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  animation:uvShimmer 6s linear infinite, uvGlow 3.6s ease-in-out infinite alternate!important;
+  text-shadow:none!important;
+  filter:drop-shadow(0 0 14px rgba(79,195,255,.28));
+}
+html[data-theme=earth] body.gx .brand b,
+html[data-theme=earth] body.gx .ys-topbrand b,
+html[data-theme=earth] body.gx .gx-dj-score{
+  background:linear-gradient(90deg,#dbeafe,#4fc3ff,#8be9ff,#7c9cff,#dbeafe)!important;
+  background-size:240% auto!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  animation:uvShimmer 5s linear infinite!important;
+  filter:drop-shadow(0 0 12px rgba(79,195,255,.4));
+}
+html[data-theme=earth] body.gx h2,html[data-theme=earth] body.gx h3,html[data-theme=earth] body.gx .gx-dj-title,html[data-theme=earth] body.gx .chead h2{color:#dff4ff!important;text-shadow:0 0 10px rgba(79,195,255,.3),0 0 28px rgba(124,156,255,.12)!important}
+html[data-theme=earth] body.gx #nav button.on,html[data-theme=earth] body.gx .chip.on,html[data-theme=earth] body.gx .gx-k{text-shadow:0 0 10px rgba(139,233,255,.45)!important}
+html[data-theme=earth] body.gx .pnow .ttl,html[data-theme=earth] body.gx .np-title,html[data-theme=earth] body.gx #npTitle{color:#e6faff!important;text-shadow:0 0 12px rgba(79,195,255,.22)!important}
+html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body.gx .qrow:hover .qtitle{color:#dff4ff!important;text-shadow:0 0 8px rgba(79,195,255,.25)!important}
 
 </style>
 <script id="yisus-gx-engine">
@@ -14702,6 +14803,7 @@ html[data-theme=ultraviolet] body.gx .gx-buf i{background:linear-gradient(90deg,
   }
   function setPlayStatus(msg, kind){
     ensureStatusUi();
+    startUvFx();
     const el=document.getElementById('gxPlayStatus'); if(!el) return;
     el.textContent = msg||'';
     el.dataset.kind = kind||'';
@@ -14893,13 +14995,133 @@ html[data-theme=ultraviolet] body.gx .gx-buf i{background:linear-gradient(90deg,
 
   function installUltraVioletTheme(){
     try{
-      if(Array.isArray(window.THEMES) && !window.THEMES.find(t=>t.id==='ultraviolet')){
-        window.THEMES.unshift({id:'ultraviolet',n:'Ultraviolet',e:'🟣',c:'#a855f7',c2:'#12001f',d:'Morado y negro premium, neón y profundidad',fx:'cosmic',g:'Premium'});
-      }
+      var uv={id:'ultraviolet',n:'Ultraviolet',e:'🟣',c:'#a855f7',c2:'#12001f',d:'Morado y negro premium, neón y profundidad',fx:'cosmic',g:'Premium'};
+      var arr = window.THEMES || (typeof THEMES!=='undefined' ? THEMES : null);
+      if(Array.isArray(arr) && !arr.find(function(t){return t.id==='ultraviolet';})) arr.unshift(uv);
+      if(Array.isArray(window.THEMES) && window.THEMES!==arr && !window.THEMES.find(function(t){return t.id==='ultraviolet';})) window.THEMES.unshift(uv);
+      if(typeof window.renderThemes==='function') window.renderThemes();
     }catch(e){}
   }
+  window.GX.installUltraVioletTheme = installUltraVioletTheme;
+  function ensureUltraTheme(){
+    try{
+      var uv={id:'ultraviolet',n:'Ultraviolet',e:'🟣',c:'#a855f7',c2:'#12001f',d:'Morado y negro premium, neón y profundidad',fx:'cosmic',g:'Premium'};
+      var arr = window.THEMES || (typeof THEMES!=='undefined'?THEMES:null);
+      if(Array.isArray(arr) && !arr.find(function(t){return t.id==='ultraviolet';})) arr.unshift(uv);
+    }catch(e){}
+  }
+  if(typeof window.renderThemes==='function' && !window.renderThemes.__gxUV){
+    var _rt=window.renderThemes; var wrt=function(){ ensureUltraTheme(); return _rt.apply(this,arguments); }; wrt.__gxUV=true; window.renderThemes=wrt;
+  }
+
+
+  /* Theme video/canvas backgrounds */
+  var UVFX = {c:null,ctx:null,raf:0,t:0,parts:[],v:null,vOk:false,vTheme:null};
+  var THEME_VIDEOS = {
+    ultraviolet: {src:'ultraviolet-miku-purple.mp4', opacity:0.55},
+    earth: {src:'kakashi-hatake.mp4', opacity:0.52}
+  };
+  function activeThemeId(){ return document.documentElement.getAttribute('data-theme')||''; }
+  function uvActive(){ return activeThemeId()==='ultraviolet'; }
+  function themeVideoCfg(){ return THEME_VIDEOS[activeThemeId()] || null; }
+  function ensureUvVideo(){
+    if(UVFX.v) return UVFX.v;
+    var v=document.createElement('video');
+    v.id='gxUvVideo';
+    v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; v.preload='auto';
+    v.setAttribute('muted',''); v.setAttribute('loop',''); v.setAttribute('autoplay',''); v.setAttribute('playsinline','');
+    v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;display:none';
+    v.addEventListener('playing',function(){ UVFX.vOk=true; });
+    v.addEventListener('canplay',function(){ UVFX.vOk=true; var cfg=themeVideoCfg(); if(cfg && UVFX.vTheme===activeThemeId()) v.play().catch(function(){}); });
+    v.addEventListener('error',function(){ UVFX.vOk=false; });
+    document.body.appendChild(v);
+    UVFX.v=v;
+    return v;
+  }
+  function syncThemeVideo(){
+    var cfg=themeVideoCfg();
+    var v=ensureUvVideo();
+    if(!cfg){ v.style.display='none'; v.style.opacity='0'; UVFX.vOk=false; UVFX.vTheme=null; try{v.pause();}catch(e){} return; }
+    if(UVFX.vTheme !== activeThemeId()){
+      UVFX.vTheme = activeThemeId();
+      UVFX.vOk = false;
+      v.removeAttribute('src'); v.load();
+      v.src = cfg.src;
+      v.load();
+      v.play().catch(function(){});
+    }
+  }
+  function ensureUvCanvas(){
+    ensureUvVideo();
+    if(UVFX.c) return;
+    var c=document.createElement('canvas'); c.id='gxUvFx'; c.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.9';
+    document.body.appendChild(c);
+    UVFX.c=c; UVFX.ctx=c.getContext('2d');
+    resizeUv(); window.addEventListener('resize', resizeUv);
+    for(var i=0;i<42;i++) UVFX.parts.push({x:Math.random(),y:Math.random(),r:Math.random()*2+0.6,v:Math.random()*0.00025+0.00008,a:Math.random()*6.28});
+  }
+  function resizeUv(){ if(!UVFX.c) return; var d=Math.min(2,window.devicePixelRatio||1); UVFX.c.width=Math.floor(innerWidth*d); UVFX.c.height=Math.floor(innerHeight*d); UVFX.ctx.setTransform(d,0,0,d,0,0); }
+  function drawSkull(ctx,cx,cy,s,t){
+    ctx.save(); ctx.translate(cx,cy); ctx.scale(s,s);
+    ctx.strokeStyle='rgba(168,85,247,.32)'; ctx.lineWidth=2.2; ctx.fillStyle='rgba(30,8,50,.18)';
+    ctx.beginPath();
+    ctx.moveTo(0,-120);
+    ctx.bezierCurveTo(70,-120,110,-70,110,-10);
+    ctx.bezierCurveTo(110,35,92,65,68,82);
+    ctx.lineTo(68,120); ctx.lineTo(40,102); ctx.lineTo(20,120); ctx.lineTo(0,102); ctx.lineTo(-20,120); ctx.lineTo(-40,102); ctx.lineTo(-68,120);
+    ctx.lineTo(-68,82);
+    ctx.bezierCurveTo(-92,65,-110,35,-110,-10);
+    ctx.bezierCurveTo(-110,-70,-70,-120,0,-120);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    function eye(ex,ey){
+      var pulse = 0.55 + Math.sin(t*0.003 + ex*0.02)*0.25;
+      var g = ctx.createRadialGradient(ex,ey,2,ex,ey,28);
+      g.addColorStop(0,'rgba(233,213,255,'+(0.95*pulse)+')');
+      g.addColorStop(0.35,'rgba(168,85,247,'+(0.75*pulse)+')');
+      g.addColorStop(1,'rgba(168,85,247,0)');
+      ctx.fillStyle=g; ctx.beginPath(); ctx.arc(ex,ey,28,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(245,235,255,'+(0.9*pulse)+')'; ctx.beginPath(); ctx.ellipse(ex,ey,10,14,0,0,Math.PI*2); ctx.fill();
+      ctx.fillStyle='rgba(60,0,100,'+(.8*pulse)+')'; ctx.beginPath(); ctx.ellipse(ex,ey,4,8,0,0,Math.PI*2); ctx.fill();
+    }
+    eye(-34,-18); eye(34,-18);
+    ctx.strokeStyle='rgba(192,132,252,.35)'; ctx.beginPath(); ctx.moveTo(0,10); ctx.lineTo(-10,34); ctx.lineTo(10,34); ctx.closePath(); ctx.stroke();
+    ctx.strokeStyle='rgba(168,85,247,.18)'; for(var i=-48;i<=48;i+=24){ ctx.beginPath(); ctx.moveTo(i,82); ctx.lineTo(i,104); ctx.stroke(); }
+    ctx.restore();
+  }
+  function uvFrame(ts){
+    if(!UVFX.c || !UVFX.ctx) return;
+    syncThemeVideo();
+    var cfg = themeVideoCfg();
+    var v = UVFX.v;
+    var vPlaying = !!(v && UVFX.vOk && !v.paused && !v.ended && v.readyState >= 2);
+    if(v){
+      v.style.display = cfg ? 'block' : 'none';
+      v.style.opacity = (cfg && (vPlaying || UVFX.vOk)) ? String(cfg.opacity) : '0';
+    }
+    var showSkull = uvActive() && !vPlaying && !(v && UVFX.vOk);
+    if(!showSkull){ UVFX.c.style.display='none'; UVFX.raf=requestAnimationFrame(uvFrame); return; }
+    UVFX.c.style.display='block';
+    var ctx=UVFX.ctx, w=innerWidth, h=innerHeight;
+    ctx.clearRect(0,0,w,h);
+    var bg=ctx.createRadialGradient(w*0.5,h*0.45,10,w*0.5,h*0.5,Math.max(w,h)*0.7);
+    bg.addColorStop(0,'rgba(35,8,60,.18)'); bg.addColorStop(1,'rgba(0,0,0,0)');
+    ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+    UVFX.parts.forEach(function(p){
+      p.y -= p.v * (16); p.a += 0.002;
+      if(p.y < -0.05) { p.y=1.05; p.x=Math.random(); }
+      var x = p.x*w + Math.sin(p.a)*18;
+      var y = p.y*h;
+      ctx.fillStyle='rgba(168,85,247,'+(0.12+p.r*0.05)+')';
+      ctx.beginPath(); ctx.arc(x,y,p.r,0,Math.PI*2); ctx.fill();
+    });
+    var s = Math.min(w,h) / 900;
+    drawSkull(ctx, w*0.78, h*0.52, Math.max(0.55, Math.min(1.1,s*1.15)), ts||0);
+    UVFX.raf=requestAnimationFrame(uvFrame);
+  }
+  function startUvFx(){ ensureUvCanvas(); if(!UVFX.raf) UVFX.raf=requestAnimationFrame(uvFrame); }
 
   function boot() {
+    startUvFx();
     injectIntro();
     injectLogos();
     injectBackground();
