@@ -15029,7 +15029,7 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     var v=document.createElement('video');
     v.id='gxUvVideo';
     v.muted=true; v.loop=true; v.autoplay=true; v.playsInline=true; v.preload='auto';
-    v.setAttribute('muted',''); v.setAttribute('loop',''); v.setAttribute('autoplay',''); v.setAttribute('playsinline','');
+    v.setAttribute('muted',''); v.setAttribute('loop',''); v.setAttribute('autoplay',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
     v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;display:none';
     v.addEventListener('playing',function(){ UVFX.vOk=true; });
     v.addEventListener('canplay',function(){ UVFX.vOk=true; var cfg=themeVideoCfg(); if(cfg && UVFX.vTheme===activeThemeId()) v.play().catch(function(){}); });
@@ -15118,7 +15118,19 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     drawSkull(ctx, w*0.78, h*0.52, Math.max(0.55, Math.min(1.1,s*1.15)), ts||0);
     UVFX.raf=requestAnimationFrame(uvFrame);
   }
-  function startUvFx(){ ensureUvCanvas(); if(!UVFX.raf) UVFX.raf=requestAnimationFrame(uvFrame); }
+  function startUvFx(){
+    ensureUvCanvas();
+    if(!UVFX.raf) UVFX.raf=requestAnimationFrame(uvFrame);
+    if(!UVFX._gesture){
+      UVFX._gesture=true;
+      var retry=function(){
+        var cfg=themeVideoCfg(); var v=UVFX.v;
+        if(cfg && v){ v.muted=true; v.setAttribute('muted',''); v.play().catch(function(){}); }
+      };
+      ['touchstart','click','keydown'].forEach(function(ev){ document.addEventListener(ev,retry,{passive:true}); });
+      document.addEventListener('visibilitychange',function(){ if(!document.hidden) retry(); });
+    }
+  }
 
   function boot() {
     startUvFx();
