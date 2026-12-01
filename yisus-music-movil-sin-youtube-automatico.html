@@ -11649,6 +11649,1156 @@ body.gx .ys-topbrand{gap:9px!important}
   #gxIntro .gxi-mark .gx-m-outline,#gxIntro .gxi-mark .gx-m-y{stroke-dashoffset:0}
 }
 
+
+/* ==========================================================================
+   CORRECCIÓN TÁCTIL MÓVIL — botones estables, sin deformación ni toques fantasma
+   ========================================================================== */
+
+/* 1) Base táctil: todos los interactivos */
+body.gx button,
+body.gx .btn,
+body.gx .chip,
+body.gx .icon-btn,
+body.gx .playbtn,
+body.gx .th,
+body.gx .thc,
+body.gx .tg,
+body.gx .gx-q,
+body.gx .gx-top-toggle,
+body.gx .gx-remix-btn,
+body.gx .gx-cv-play,
+body.gx .ys-more-item,
+body.gx .ys45-mobile-nav button,
+body.gx .ys-searchjump,
+body.gx .ys-m-ai,
+body.gx .ys-now-expand,
+body.gx #padFab,
+body.gx .padfab,
+body.gx .sel-name,
+body.gx .sound-mode-card,
+body.gx .ys-theme-card,
+body.gx .ys-chip,
+body.gx .mode-switch button,
+body.gx .srcgrid .btn,
+body.gx .row,
+body.gx a[href]{
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:rgba(198,255,61,.12)!important;
+  -webkit-touch-callout:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+}
+
+/* inputs de rango: sin selección, pero permitiendo arrastre horizontal */
+body.gx input[type=range]{
+  touch-action:pan-x!important;
+  -webkit-touch-callout:none!important;
+  -webkit-user-select:none!important;
+  user-select:none!important;
+}
+/* campos de texto sí deben permitir selección/edición */
+body.gx input:not([type=range]):not([type=checkbox]):not([type=radio]),
+body.gx textarea,
+body.gx [contenteditable="true"]{
+  -webkit-user-select:text!important;
+  user-select:text!important;
+  -webkit-touch-callout:default!important;
+}
+
+/* 2) Sin deformación por transform en hover/active/focus */
+body.gx button:hover,
+body.gx button:active,
+body.gx button:focus,
+body.gx .btn:hover,
+body.gx .btn:active,
+body.gx .btn:focus,
+body.gx .chip:hover,
+body.gx .chip:active,
+body.gx .icon-btn:hover,
+body.gx .icon-btn:active,
+body.gx .playbtn:hover,
+body.gx .playbtn:active,
+body.gx .th:hover,
+body.gx .th:active,
+body.gx .thc:hover,
+body.gx .thc:active,
+body.gx .tg:hover,
+body.gx .tg:active,
+body.gx .gx-q:hover,
+body.gx .gx-q:active,
+body.gx .gx-top-toggle:hover,
+body.gx .gx-top-toggle:active,
+body.gx .gx-remix-btn:hover,
+body.gx .gx-remix-btn:active,
+body.gx .gx-cv-play:hover,
+body.gx .gx-cv-play:active,
+body.gx .ys-more-item:hover,
+body.gx .ys-more-item:active,
+body.gx .ys45-mobile-nav button:hover,
+body.gx .ys45-mobile-nav button:active,
+body.gx .ys-searchjump:hover,
+body.gx .ys-searchjump:active,
+body.gx .ys-m-ai:hover,
+body.gx .ys-m-ai:active,
+body.gx .ys-now-expand:hover,
+body.gx .ys-now-expand:active,
+body.gx #padFab:hover,
+body.gx #padFab:active,
+body.gx .padfab:hover,
+body.gx .padfab:active,
+body.gx .sel-name:hover,
+body.gx .sel-name:active,
+body.gx .sound-mode-card:hover,
+body.gx .sound-mode-card:active,
+body.gx .ys-theme-card:hover,
+body.gx .ys-theme-card:active,
+body.gx .ys-chip:hover,
+body.gx .ys-chip:active,
+body.gx .mode-switch button:hover,
+body.gx .mode-switch button:active,
+body.gx #nav button:hover,
+body.gx #nav button:active,
+body.gx .row:hover,
+body.gx .row:active{
+  transform:none!important;
+  -webkit-transform:none!important;
+}
+
+/* 3) Feedback táctil sin cambio de tamaño */
+body.gx .btn:active,
+body.gx .chip:active,
+body.gx .icon-btn:active,
+body.gx .playbtn:active,
+body.gx .gx-q:active,
+body.gx .gx-top-toggle:active,
+body.gx .gx-remix-btn:active,
+body.gx .ys-more-item:active,
+body.gx .ys45-mobile-nav button:active,
+body.gx .ys-searchjump:active,
+body.gx .ys-m-ai:active,
+body.gx .ys-now-expand:active,
+body.gx #padFab:active,
+body.gx .ys-theme-card:active,
+body.gx .ys-chip:active,
+body.gx .mode-switch button:active,
+body.gx #nav button:active{
+  filter:brightness(.88)!important;
+  opacity:.92!important;
+  transition-duration:.06s!important;
+}
+body.gx .btn.primary:active{
+  filter:brightness(.93)!important;
+  opacity:1!important;
+}
+
+/* 4) No animar transform en interactivos (evita el "rebote" al soltar) */
+body.gx button,
+body.gx .btn,
+body.gx .chip,
+body.gx .icon-btn,
+body.gx .playbtn,
+body.gx .gx-q,
+body.gx .gx-top-toggle,
+body.gx .gx-remix-btn,
+body.gx .gx-cv-play,
+body.gx .ys-more-item,
+body.gx .ys45-mobile-nav button,
+body.gx .ys-searchjump,
+body.gx .ys-m-ai,
+body.gx .ys-now-expand,
+body.gx #padFab,
+body.gx .padfab{
+  transition-property:background,background-color,border-color,color,box-shadow,opacity,filter!important;
+  transition-duration:.16s!important;
+}
+
+/* 5) En pantallas táctiles, matar hover "pegajoso" */
+@media (hover:none), (pointer:coarse){
+  body.gx .btn:hover,
+  body.gx .chip:hover,
+  body.gx .icon-btn:hover,
+  body.gx .playbtn:hover,
+  body.gx .gx-q:hover,
+  body.gx .gx-top-toggle:hover,
+  body.gx .gx-remix-btn:hover,
+  body.gx .ys-more-item:hover,
+  body.gx .ys45-mobile-nav button:hover,
+  body.gx .ys-searchjump:hover,
+  body.gx .ys-m-ai:hover,
+  body.gx .ys-now-expand:hover,
+  body.gx #padFab:hover,
+  body.gx .ys-theme-card:hover,
+  body.gx .ys-chip:hover,
+  body.gx .mode-switch button:hover,
+  body.gx #nav button:hover,
+  body.gx .row:hover,
+  body.gx .th:hover,
+  body.gx .thc:hover,
+  body.gx .tg:hover,
+  body.gx .sel-name:hover,
+  body.gx .sound-mode-card:hover,
+  body.gx .srcgrid .btn:hover{
+    transform:none!important;
+    -webkit-transform:none!important;
+  }
+  body.gx .ys45-mobile-nav button.active{
+    background:linear-gradient(180deg,rgba(198,255,61,.24),rgba(198,255,61,.1))!important;
+    color:var(--gx-lime)!important;
+    filter:none!important;
+    opacity:1!important;
+  }
+}
+
+/* 6) Tamaños táctiles mínimos en móvil */
+@media (max-width:760px){
+  body.gx .gx-top-toggle,
+  body.gx .ys-searchjump,
+  body.gx #ys69-cmdjump,
+  body.gx .ys39-compact-toggle,
+  body.gx .ys-m-ai,
+  body.gx .ys-m-close,
+  body.gx .ys-now-close,
+  body.gx .ys-more-close,
+  body.gx #padFab,
+  body.gx .padfab{
+    min-width:44px!important;
+    min-height:44px!important;
+  }
+  body.gx .ys-topbar .gx-top-toggle,
+  body.gx .ys-topbar .ys-searchjump,
+  body.gx .ys-topbar #ys69-cmdjump{
+    width:44px!important;
+    height:44px!important;
+    padding:0!important;
+  }
+  body.gx .gx-top-toggle span{display:none!important}
+  body.gx .ys-searchjump{font-size:0!important;gap:0!important}
+  body.gx .ys-searchjump span:first-child,
+  body.gx .ys-searchjump svg{font-size:18px!important;margin:0!important}
+  body.gx .ys-searchjump kbd{display:none!important}
+
+  body.gx .ys45-mobile-nav button{
+    min-height:52px!important;
+    min-width:0!important;
+    padding:8px 2px 6px!important;
+    border-radius:10px!important;
+    overflow:hidden!important;
+  }
+  body.gx .ys45-mobile-nav button svg{
+    width:22px!important;height:22px!important;flex:none!important;
+  }
+  body.gx .ys45-mobile-nav button small{
+    max-width:100%!important;
+    overflow:hidden!important;
+    text-overflow:ellipsis!important;
+    white-space:nowrap!important;
+    line-height:1.1!important;
+  }
+  body.gx .ys45-mobile-nav button.active{
+    transform:none!important;
+    box-shadow:inset 0 -2px 0 var(--gx-lime),0 0 0 1px rgba(198,255,61,.22)!important;
+  }
+
+  body.gx #padFab,
+  body.gx .padfab{
+    bottom:calc(168px + env(safe-area-inset-bottom))!important;
+    right:14px!important;
+    z-index:274!important;
+    width:48px!important;height:48px!important;
+    border-radius:12px!important;
+  }
+  body.gx #djpad{
+    bottom:calc(224px + env(safe-area-inset-bottom))!important;
+    right:14px!important;
+    z-index:274!important;
+  }
+
+  body.gx .ys-more-item{
+    min-height:88px!important;
+    padding:14px 12px!important;
+  }
+  body.gx .ys-more-actions .btn,
+  body.gx .ys-now-actions .btn{
+    min-height:46px!important;
+  }
+  body.gx .chip{
+    min-height:40px!important;
+    padding:8px 12px!important;
+  }
+  body.gx .row .rx .icon-btn{
+    width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+  }
+
+  body.gx .hinfo h1,
+  body.gx .hinfo p,
+  body.gx .phead h1,
+  body.gx .phead p,
+  body.gx .row .rt b,
+  body.gx .row .rt span,
+  body.gx .gx-q b,
+  body.gx .gx-q small{
+    -webkit-user-select:none!important;
+    user-select:none!important;
+  }
+}
+
+body.gx .ys45-mobile-nav{
+  pointer-events:auto!important;
+  touch-action:manipulation!important;
+}
+
+body.gx .ys45-mobile-nav button.active,
+body.gx .ys45-mobile-nav button.active:hover,
+body.gx .ys45-mobile-nav button.active:active{
+  transform:none!important;
+}
+
+/* parche táctil adicional */
+@media(max-width:760px){
+  body.gx .btn{min-height:44px!important}
+  body.gx .btn.sm{min-height:38px!important}
+  body.gx .ys-now-expand{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  body.gx .pbar .playbtn,body.gx #bPlay{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  body.gx #bPrev,body.gx #bNext,body.gx .pbar .icon-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  body.gx .pseek input[type=range],body.gx #seek{height:32px!important;min-height:32px!important}
+  body.gx .ys-more-actions .btn{min-height:44px!important}
+}
+
+/* parche táctil adicional */
+@media(max-width:760px){
+  body.gx .btn{min-height:44px!important}
+  body.gx .btn.sm{min-height:38px!important}
+  body.gx .ys-now-expand{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  body.gx .pbar .playbtn,body.gx #bPlay{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  body.gx #bPrev,body.gx #bNext,body.gx .pbar .icon-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important}
+  body.gx .pseek input[type=range],body.gx #seek{height:32px!important;min-height:32px!important}
+  body.gx .ys-more-actions .btn{min-height:44px!important}
+}
+
+@media(max-width:760px){
+  body.gx #p-home .btn,
+  body.gx #p-home #openAIMix,
+  body.gx .aimix-card .btn,
+  body.gx #hStart,
+  body.gx #hSave{min-height:44px!important;height:auto!important}
+  body.gx #seek,
+  body.gx .pseek input[type=range]{min-height:44px!important;height:44px!important}
+  body.gx #p-home .aimix-card{margin-bottom:18px!important}
+}
+
+@media(max-width:760px){
+  body.gx #p-home .hact .btn,
+  body.gx #p-home .hact #hStart,
+  body.gx #p-home .hact #hSave{min-height:44px!important;height:auto!important;padding:10px 12px!important}
+  body.gx #p-home #openAIMix,
+  body.gx .aimix-card .btn{min-height:44px!important}
+  body.gx #seek,
+  body.gx .pseek input[type=range]{min-height:44px!important;height:44px!important}
+  body.gx #p-home .aimix-card{margin-bottom:96px!important}
+}
+
+/* === NO-DEFORM FINAL: máxima prioridad, PC + móvil, todos los temas === */
+body.gx button:hover,
+body.gx button:active,
+body.gx button:focus,
+body.gx button:focus-visible,
+body.gx .btn:hover,
+body.gx .btn:active,
+body.gx .btn:focus,
+body.gx .btn:focus-visible,
+body.gx .chip:hover,
+body.gx .chip:active,
+body.gx .chip:focus,
+body.gx .chip:focus-visible,
+body.gx .icon-btn:hover,
+body.gx .icon-btn:active,
+body.gx .icon-btn:focus,
+body.gx .icon-btn:focus-visible,
+body.gx .playbtn:hover,
+body.gx .playbtn:active,
+body.gx .playbtn:focus,
+body.gx .playbtn:focus-visible,
+body.gx .tg:hover,
+body.gx .tg:active,
+body.gx .tg:focus,
+body.gx .tg:focus-visible,
+body.gx .th:hover,
+body.gx .th:active,
+body.gx .th:focus,
+body.gx .th:focus-visible,
+body.gx .thc:hover,
+body.gx .thc:active,
+body.gx .thc:focus,
+body.gx .thc:focus-visible,
+body.gx .gx-q:hover,
+body.gx .gx-q:active,
+body.gx .gx-q:focus,
+body.gx .gx-q:focus-visible,
+body.gx .gx-top-toggle:hover,
+body.gx .gx-top-toggle:active,
+body.gx .gx-top-toggle:focus,
+body.gx .gx-top-toggle:focus-visible,
+body.gx .gx-remix-btn:hover,
+body.gx .gx-remix-btn:active,
+body.gx .gx-remix-btn:focus,
+body.gx .gx-remix-btn:focus-visible,
+body.gx .gx-cv-play:hover,
+body.gx .gx-cv-play:active,
+body.gx .gx-cv-play:focus,
+body.gx .gx-cv-play:focus-visible,
+body.gx .ys-more-item:hover,
+body.gx .ys-more-item:active,
+body.gx .ys-more-item:focus,
+body.gx .ys-more-item:focus-visible,
+body.gx .ys45-mobile-nav button:hover,
+body.gx .ys45-mobile-nav button:active,
+body.gx .ys45-mobile-nav button:focus,
+body.gx .ys45-mobile-nav button:focus-visible,
+body.gx .ys-searchjump:hover,
+body.gx .ys-searchjump:active,
+body.gx .ys-searchjump:focus,
+body.gx .ys-searchjump:focus-visible,
+body.gx .ys-m-ai:hover,
+body.gx .ys-m-ai:active,
+body.gx .ys-m-ai:focus,
+body.gx .ys-m-ai:focus-visible,
+body.gx .ys-now-expand:hover,
+body.gx .ys-now-expand:active,
+body.gx .ys-now-expand:focus,
+body.gx .ys-now-expand:focus-visible,
+body.gx #padFab:hover,
+body.gx #padFab:active,
+body.gx #padFab:focus,
+body.gx #padFab:focus-visible,
+body.gx .padfab:hover,
+body.gx .padfab:active,
+body.gx .padfab:focus,
+body.gx .padfab:focus-visible,
+body.gx .sel-name:hover,
+body.gx .sel-name:active,
+body.gx .sel-name:focus,
+body.gx .sel-name:focus-visible,
+body.gx .sound-mode-card:hover,
+body.gx .sound-mode-card:active,
+body.gx .sound-mode-card:focus,
+body.gx .sound-mode-card:focus-visible,
+body.gx .ys-theme-card:hover,
+body.gx .ys-theme-card:active,
+body.gx .ys-theme-card:focus,
+body.gx .ys-theme-card:focus-visible,
+body.gx .ys-chip:hover,
+body.gx .ys-chip:active,
+body.gx .ys-chip:focus,
+body.gx .ys-chip:focus-visible,
+body.gx .mode-switch button:hover,
+body.gx .mode-switch button:active,
+body.gx .mode-switch button:focus,
+body.gx .mode-switch button:focus-visible,
+body.gx #nav button:hover,
+body.gx #nav button:active,
+body.gx #nav button:focus,
+body.gx #nav button:focus-visible,
+body.gx .row:hover,
+body.gx .row:active,
+body.gx .row:focus,
+body.gx .row:focus-visible,
+body.gx .srcgrid .btn:hover,
+body.gx .srcgrid .btn:active,
+body.gx .srcgrid .btn:focus,
+body.gx .srcgrid .btn:focus-visible,
+body.gx .ys-now-controls button:hover,
+body.gx .ys-now-controls button:active,
+body.gx .ys-now-controls button:focus,
+body.gx .ys-now-controls button:focus-visible,
+body.gx .ys-now-actions .btn:hover,
+body.gx .ys-now-actions .btn:active,
+body.gx .ys-now-actions .btn:focus,
+body.gx .ys-now-actions .btn:focus-visible,
+body.gx .ys-qrow:hover,
+body.gx .ys-qrow:active,
+body.gx .ys-qrow:focus,
+body.gx .ys-qrow:focus-visible,
+body.gx .pctrl button:hover,
+body.gx .pctrl button:active,
+body.gx .pctrl button:focus,
+body.gx .pctrl button:focus-visible,
+body.gx .pbar button:hover,
+body.gx .pbar button:active,
+body.gx .pbar button:focus,
+body.gx .pbar button:focus-visible,
+body.gx #hero .btn:hover,
+body.gx #hero .btn:active,
+body.gx #hero .btn:focus,
+body.gx #hero .btn:focus-visible,
+html[data-theme] body.gx button:hover,
+html[data-theme] body.gx button:active,
+html[data-theme] body.gx button:focus,
+html[data-theme] body.gx button:focus-visible,
+html[data-theme] body.gx .btn:hover,
+html[data-theme] body.gx .btn:active,
+html[data-theme] body.gx .btn:focus,
+html[data-theme] body.gx .btn:focus-visible,
+html[data-theme] body.gx .chip:hover,
+html[data-theme] body.gx .chip:active,
+html[data-theme] body.gx .chip:focus,
+html[data-theme] body.gx .chip:focus-visible,
+html[data-theme] body.gx .icon-btn:hover,
+html[data-theme] body.gx .icon-btn:active,
+html[data-theme] body.gx .icon-btn:focus,
+html[data-theme] body.gx .icon-btn:focus-visible,
+html[data-theme] body.gx .playbtn:hover,
+html[data-theme] body.gx .playbtn:active,
+html[data-theme] body.gx .playbtn:focus,
+html[data-theme] body.gx .playbtn:focus-visible,
+html[data-theme] body.gx .tg:hover,
+html[data-theme] body.gx .tg:active,
+html[data-theme] body.gx .tg:focus,
+html[data-theme] body.gx .tg:focus-visible,
+html[data-theme] body.gx .th:hover,
+html[data-theme] body.gx .th:active,
+html[data-theme] body.gx .th:focus,
+html[data-theme] body.gx .th:focus-visible,
+html[data-theme] body.gx .thc:hover,
+html[data-theme] body.gx .thc:active,
+html[data-theme] body.gx .thc:focus,
+html[data-theme] body.gx .thc:focus-visible,
+html[data-theme] body.gx .gx-q:hover,
+html[data-theme] body.gx .gx-q:active,
+html[data-theme] body.gx .gx-q:focus,
+html[data-theme] body.gx .gx-q:focus-visible,
+html[data-theme] body.gx .gx-top-toggle:hover,
+html[data-theme] body.gx .gx-top-toggle:active,
+html[data-theme] body.gx .gx-top-toggle:focus,
+html[data-theme] body.gx .gx-top-toggle:focus-visible,
+html[data-theme] body.gx .gx-remix-btn:hover,
+html[data-theme] body.gx .gx-remix-btn:active,
+html[data-theme] body.gx .gx-remix-btn:focus,
+html[data-theme] body.gx .gx-remix-btn:focus-visible,
+html[data-theme] body.gx .gx-cv-play:hover,
+html[data-theme] body.gx .gx-cv-play:active,
+html[data-theme] body.gx .gx-cv-play:focus,
+html[data-theme] body.gx .gx-cv-play:focus-visible,
+html[data-theme] body.gx .ys-more-item:hover,
+html[data-theme] body.gx .ys-more-item:active,
+html[data-theme] body.gx .ys-more-item:focus,
+html[data-theme] body.gx .ys-more-item:focus-visible,
+html[data-theme] body.gx .ys45-mobile-nav button:hover,
+html[data-theme] body.gx .ys45-mobile-nav button:active,
+html[data-theme] body.gx .ys45-mobile-nav button:focus,
+html[data-theme] body.gx .ys45-mobile-nav button:focus-visible,
+html[data-theme] body.gx .ys-searchjump:hover,
+html[data-theme] body.gx .ys-searchjump:active,
+html[data-theme] body.gx .ys-searchjump:focus,
+html[data-theme] body.gx .ys-searchjump:focus-visible,
+html[data-theme] body.gx .ys-m-ai:hover,
+html[data-theme] body.gx .ys-m-ai:active,
+html[data-theme] body.gx .ys-m-ai:focus,
+html[data-theme] body.gx .ys-m-ai:focus-visible,
+html[data-theme] body.gx .ys-now-expand:hover,
+html[data-theme] body.gx .ys-now-expand:active,
+html[data-theme] body.gx .ys-now-expand:focus,
+html[data-theme] body.gx .ys-now-expand:focus-visible,
+html[data-theme] body.gx #padFab:hover,
+html[data-theme] body.gx #padFab:active,
+html[data-theme] body.gx #padFab:focus,
+html[data-theme] body.gx #padFab:focus-visible,
+html[data-theme] body.gx .padfab:hover,
+html[data-theme] body.gx .padfab:active,
+html[data-theme] body.gx .padfab:focus,
+html[data-theme] body.gx .padfab:focus-visible,
+html[data-theme] body.gx .sel-name:hover,
+html[data-theme] body.gx .sel-name:active,
+html[data-theme] body.gx .sel-name:focus,
+html[data-theme] body.gx .sel-name:focus-visible,
+html[data-theme] body.gx .sound-mode-card:hover,
+html[data-theme] body.gx .sound-mode-card:active,
+html[data-theme] body.gx .sound-mode-card:focus,
+html[data-theme] body.gx .sound-mode-card:focus-visible,
+html[data-theme] body.gx .ys-theme-card:hover,
+html[data-theme] body.gx .ys-theme-card:active,
+html[data-theme] body.gx .ys-theme-card:focus,
+html[data-theme] body.gx .ys-theme-card:focus-visible,
+html[data-theme] body.gx .ys-chip:hover,
+html[data-theme] body.gx .ys-chip:active,
+html[data-theme] body.gx .ys-chip:focus,
+html[data-theme] body.gx .ys-chip:focus-visible,
+html[data-theme] body.gx .mode-switch button:hover,
+html[data-theme] body.gx .mode-switch button:active,
+html[data-theme] body.gx .mode-switch button:focus,
+html[data-theme] body.gx .mode-switch button:focus-visible,
+html[data-theme] body.gx #nav button:hover,
+html[data-theme] body.gx #nav button:active,
+html[data-theme] body.gx #nav button:focus,
+html[data-theme] body.gx #nav button:focus-visible,
+html[data-theme] body.gx .row:hover,
+html[data-theme] body.gx .row:active,
+html[data-theme] body.gx .row:focus,
+html[data-theme] body.gx .row:focus-visible,
+html[data-theme] body.gx .srcgrid .btn:hover,
+html[data-theme] body.gx .srcgrid .btn:active,
+html[data-theme] body.gx .srcgrid .btn:focus,
+html[data-theme] body.gx .srcgrid .btn:focus-visible,
+html[data-theme] body.gx .ys-now-controls button:hover,
+html[data-theme] body.gx .ys-now-controls button:active,
+html[data-theme] body.gx .ys-now-controls button:focus,
+html[data-theme] body.gx .ys-now-controls button:focus-visible,
+html[data-theme] body.gx .ys-now-actions .btn:hover,
+html[data-theme] body.gx .ys-now-actions .btn:active,
+html[data-theme] body.gx .ys-now-actions .btn:focus,
+html[data-theme] body.gx .ys-now-actions .btn:focus-visible,
+html[data-theme] body.gx .ys-qrow:hover,
+html[data-theme] body.gx .ys-qrow:active,
+html[data-theme] body.gx .ys-qrow:focus,
+html[data-theme] body.gx .ys-qrow:focus-visible,
+html[data-theme] body.gx .pctrl button:hover,
+html[data-theme] body.gx .pctrl button:active,
+html[data-theme] body.gx .pctrl button:focus,
+html[data-theme] body.gx .pctrl button:focus-visible,
+html[data-theme] body.gx .pbar button:hover,
+html[data-theme] body.gx .pbar button:active,
+html[data-theme] body.gx .pbar button:focus,
+html[data-theme] body.gx .pbar button:focus-visible,
+html[data-theme] body.gx #hero .btn:hover,
+html[data-theme] body.gx #hero .btn:active,
+html[data-theme] body.gx #hero .btn:focus,
+html[data-theme] body.gx #hero .btn:focus-visible,
+html body.gx button:hover,
+html body.gx button:active,
+html body.gx button:focus,
+html body.gx button:focus-visible,
+html body.gx .btn:hover,
+html body.gx .btn:active,
+html body.gx .btn:focus,
+html body.gx .btn:focus-visible,
+html body.gx .chip:hover,
+html body.gx .chip:active,
+html body.gx .chip:focus,
+html body.gx .chip:focus-visible,
+html body.gx .icon-btn:hover,
+html body.gx .icon-btn:active,
+html body.gx .icon-btn:focus,
+html body.gx .icon-btn:focus-visible,
+html body.gx .playbtn:hover,
+html body.gx .playbtn:active,
+html body.gx .playbtn:focus,
+html body.gx .playbtn:focus-visible,
+html body.gx .tg:hover,
+html body.gx .tg:active,
+html body.gx .tg:focus,
+html body.gx .tg:focus-visible,
+html body.gx .th:hover,
+html body.gx .th:active,
+html body.gx .th:focus,
+html body.gx .th:focus-visible,
+html body.gx .thc:hover,
+html body.gx .thc:active,
+html body.gx .thc:focus,
+html body.gx .thc:focus-visible,
+html body.gx .gx-q:hover,
+html body.gx .gx-q:active,
+html body.gx .gx-q:focus,
+html body.gx .gx-q:focus-visible,
+html body.gx .gx-top-toggle:hover,
+html body.gx .gx-top-toggle:active,
+html body.gx .gx-top-toggle:focus,
+html body.gx .gx-top-toggle:focus-visible,
+html body.gx .gx-remix-btn:hover,
+html body.gx .gx-remix-btn:active,
+html body.gx .gx-remix-btn:focus,
+html body.gx .gx-remix-btn:focus-visible,
+html body.gx .gx-cv-play:hover,
+html body.gx .gx-cv-play:active,
+html body.gx .gx-cv-play:focus,
+html body.gx .gx-cv-play:focus-visible,
+html body.gx .ys-more-item:hover,
+html body.gx .ys-more-item:active,
+html body.gx .ys-more-item:focus,
+html body.gx .ys-more-item:focus-visible,
+html body.gx .ys45-mobile-nav button:hover,
+html body.gx .ys45-mobile-nav button:active,
+html body.gx .ys45-mobile-nav button:focus,
+html body.gx .ys45-mobile-nav button:focus-visible,
+html body.gx .ys-searchjump:hover,
+html body.gx .ys-searchjump:active,
+html body.gx .ys-searchjump:focus,
+html body.gx .ys-searchjump:focus-visible,
+html body.gx .ys-m-ai:hover,
+html body.gx .ys-m-ai:active,
+html body.gx .ys-m-ai:focus,
+html body.gx .ys-m-ai:focus-visible,
+html body.gx .ys-now-expand:hover,
+html body.gx .ys-now-expand:active,
+html body.gx .ys-now-expand:focus,
+html body.gx .ys-now-expand:focus-visible,
+html body.gx #padFab:hover,
+html body.gx #padFab:active,
+html body.gx #padFab:focus,
+html body.gx #padFab:focus-visible,
+html body.gx .padfab:hover,
+html body.gx .padfab:active,
+html body.gx .padfab:focus,
+html body.gx .padfab:focus-visible,
+html body.gx .sel-name:hover,
+html body.gx .sel-name:active,
+html body.gx .sel-name:focus,
+html body.gx .sel-name:focus-visible,
+html body.gx .sound-mode-card:hover,
+html body.gx .sound-mode-card:active,
+html body.gx .sound-mode-card:focus,
+html body.gx .sound-mode-card:focus-visible,
+html body.gx .ys-theme-card:hover,
+html body.gx .ys-theme-card:active,
+html body.gx .ys-theme-card:focus,
+html body.gx .ys-theme-card:focus-visible,
+html body.gx .ys-chip:hover,
+html body.gx .ys-chip:active,
+html body.gx .ys-chip:focus,
+html body.gx .ys-chip:focus-visible,
+html body.gx .mode-switch button:hover,
+html body.gx .mode-switch button:active,
+html body.gx .mode-switch button:focus,
+html body.gx .mode-switch button:focus-visible,
+html body.gx #nav button:hover,
+html body.gx #nav button:active,
+html body.gx #nav button:focus,
+html body.gx #nav button:focus-visible,
+html body.gx .row:hover,
+html body.gx .row:active,
+html body.gx .row:focus,
+html body.gx .row:focus-visible,
+html body.gx .srcgrid .btn:hover,
+html body.gx .srcgrid .btn:active,
+html body.gx .srcgrid .btn:focus,
+html body.gx .srcgrid .btn:focus-visible,
+html body.gx .ys-now-controls button:hover,
+html body.gx .ys-now-controls button:active,
+html body.gx .ys-now-controls button:focus,
+html body.gx .ys-now-controls button:focus-visible,
+html body.gx .ys-now-actions .btn:hover,
+html body.gx .ys-now-actions .btn:active,
+html body.gx .ys-now-actions .btn:focus,
+html body.gx .ys-now-actions .btn:focus-visible,
+html body.gx .ys-qrow:hover,
+html body.gx .ys-qrow:active,
+html body.gx .ys-qrow:focus,
+html body.gx .ys-qrow:focus-visible,
+html body.gx .pctrl button:hover,
+html body.gx .pctrl button:active,
+html body.gx .pctrl button:focus,
+html body.gx .pctrl button:focus-visible,
+html body.gx .pbar button:hover,
+html body.gx .pbar button:active,
+html body.gx .pbar button:focus,
+html body.gx .pbar button:focus-visible,
+html body.gx #hero .btn:hover,
+html body.gx #hero .btn:active,
+html body.gx #hero .btn:focus,
+html body.gx #hero .btn:focus-visible{
+  transform:none!important;
+  -webkit-transform:none!important;
+  scale:1!important;
+  translate:none!important;
+  rotate:none!important;
+}
+body.gx button:active, body.gx .btn:active, body.gx .chip:active, body.gx .icon-btn:active,
+body.gx .playbtn:active, body.gx .tg:active, body.gx .gx-q:active, body.gx .ys-more-item:active,
+body.gx .ys45-mobile-nav button:active, body.gx .ys-now-controls button:active,
+body.gx .ys-now-actions .btn:active, body.gx .ys-qrow:active, body.gx #hero .btn:active,
+html[data-theme] body.gx button:active, html[data-theme] body.gx .btn:active, html[data-theme] body.gx .chip:active,
+html[data-theme] body.gx .icon-btn:active, html[data-theme] body.gx .playbtn:active, html[data-theme] body.gx .ys-now-controls button:active,
+html[data-theme] body.gx .ys-now-actions .btn:active, html[data-theme] body.gx .ys45-mobile-nav button:active {
+  filter:brightness(.88)!important;
+  opacity:.92!important;
+  box-shadow:none!important;
+}
+body.gx .btn.primary:active, html[data-theme] body.gx .btn.primary:active { filter:brightness(.93)!important; opacity:1!important; box-shadow:none!important; }
+@media(hover:none),(pointer:coarse){
+  body.gx button:hover,
+body.gx button:active,
+body.gx button:focus,
+body.gx button:focus-visible,
+body.gx .btn:hover,
+body.gx .btn:active,
+body.gx .btn:focus,
+body.gx .btn:focus-visible,
+body.gx .chip:hover,
+body.gx .chip:active,
+body.gx .chip:focus,
+body.gx .chip:focus-visible,
+body.gx .icon-btn:hover,
+body.gx .icon-btn:active,
+body.gx .icon-btn:focus,
+body.gx .icon-btn:focus-visible,
+body.gx .playbtn:hover,
+body.gx .playbtn:active,
+body.gx .playbtn:focus,
+body.gx .playbtn:focus-visible,
+body.gx .tg:hover,
+body.gx .tg:active,
+body.gx .tg:focus,
+body.gx .tg:focus-visible,
+body.gx .th:hover,
+body.gx .th:active,
+body.gx .th:focus,
+body.gx .th:focus-visible,
+body.gx .thc:hover,
+body.gx .thc:active,
+body.gx .thc:focus,
+body.gx .thc:focus-visible,
+body.gx .gx-q:hover,
+body.gx .gx-q:active,
+body.gx .gx-q:focus,
+body.gx .gx-q:focus-visible,
+body.gx .gx-top-toggle:hover,
+body.gx .gx-top-toggle:active,
+body.gx .gx-top-toggle:focus,
+body.gx .gx-top-toggle:focus-visible,
+body.gx .gx-remix-btn:hover,
+body.gx .gx-remix-btn:active,
+body.gx .gx-remix-btn:focus,
+body.gx .gx-remix-btn:focus-visible,
+body.gx .gx-cv-play:hover,
+body.gx .gx-cv-play:active,
+body.gx .gx-cv-play:focus,
+body.gx .gx-cv-play:focus-visible,
+body.gx .ys-more-item:hover,
+body.gx .ys-more-item:active,
+body.gx .ys-more-item:focus,
+body.gx .ys-more-item:focus-visible,
+body.gx .ys45-mobile-nav button:hover,
+body.gx .ys45-mobile-nav button:active,
+body.gx .ys45-mobile-nav button:focus,
+body.gx .ys45-mobile-nav button:focus-visible,
+body.gx .ys-searchjump:hover,
+body.gx .ys-searchjump:active,
+body.gx .ys-searchjump:focus,
+body.gx .ys-searchjump:focus-visible,
+body.gx .ys-m-ai:hover,
+body.gx .ys-m-ai:active,
+body.gx .ys-m-ai:focus,
+body.gx .ys-m-ai:focus-visible,
+body.gx .ys-now-expand:hover,
+body.gx .ys-now-expand:active,
+body.gx .ys-now-expand:focus,
+body.gx .ys-now-expand:focus-visible,
+body.gx #padFab:hover,
+body.gx #padFab:active,
+body.gx #padFab:focus,
+body.gx #padFab:focus-visible,
+body.gx .padfab:hover,
+body.gx .padfab:active,
+body.gx .padfab:focus,
+body.gx .padfab:focus-visible,
+body.gx .sel-name:hover,
+body.gx .sel-name:active,
+body.gx .sel-name:focus,
+body.gx .sel-name:focus-visible,
+body.gx .sound-mode-card:hover,
+body.gx .sound-mode-card:active,
+body.gx .sound-mode-card:focus,
+body.gx .sound-mode-card:focus-visible,
+body.gx .ys-theme-card:hover,
+body.gx .ys-theme-card:active,
+body.gx .ys-theme-card:focus,
+body.gx .ys-theme-card:focus-visible,
+body.gx .ys-chip:hover,
+body.gx .ys-chip:active,
+body.gx .ys-chip:focus,
+body.gx .ys-chip:focus-visible,
+body.gx .mode-switch button:hover,
+body.gx .mode-switch button:active,
+body.gx .mode-switch button:focus,
+body.gx .mode-switch button:focus-visible,
+body.gx #nav button:hover,
+body.gx #nav button:active,
+body.gx #nav button:focus,
+body.gx #nav button:focus-visible,
+body.gx .row:hover,
+body.gx .row:active,
+body.gx .row:focus,
+body.gx .row:focus-visible,
+body.gx .srcgrid .btn:hover,
+body.gx .srcgrid .btn:active,
+body.gx .srcgrid .btn:focus,
+body.gx .srcgrid .btn:focus-visible,
+body.gx .ys-now-controls button:hover,
+body.gx .ys-now-controls button:active,
+body.gx .ys-now-controls button:focus,
+body.gx .ys-now-controls button:focus-visible,
+body.gx .ys-now-actions .btn:hover,
+body.gx .ys-now-actions .btn:active,
+body.gx .ys-now-actions .btn:focus,
+body.gx .ys-now-actions .btn:focus-visible,
+body.gx .ys-qrow:hover,
+body.gx .ys-qrow:active,
+body.gx .ys-qrow:focus,
+body.gx .ys-qrow:focus-visible,
+body.gx .pctrl button:hover,
+body.gx .pctrl button:active,
+body.gx .pctrl button:focus,
+body.gx .pctrl button:focus-visible,
+body.gx .pbar button:hover,
+body.gx .pbar button:active,
+body.gx .pbar button:focus,
+body.gx .pbar button:focus-visible,
+body.gx #hero .btn:hover,
+body.gx #hero .btn:active,
+body.gx #hero .btn:focus,
+body.gx #hero .btn:focus-visible { transform:none!important; -webkit-transform:none!important; }
+}
+\n/* allbuttons applied marker */\n
+/* ===== GX ALL BUTTONS OVERRIDE — estable, sin deformación, estilo unificado ===== */
+body.gx button,
+body.gx .btn,
+body.gx .chip,
+body.gx .icon-btn,
+body.gx .playbtn,
+body.gx .tg,
+body.gx .thc,
+body.gx .ys-more-item,
+body.gx .ys45-mobile-nav button,
+body.gx .gx-q,
+body.gx .gx-top-toggle,
+body.gx .gx-remix-btn,
+body.gx .ys-searchjump,
+body.gx .ys-m-ai,
+body.gx .ys-now-expand,
+body.gx #padFab,
+body.gx .padfab,
+body.gx .mode-switch button,
+body.gx .sound-mode-card,
+body.gx .ys-theme-card,
+body.gx .ys-chip,
+body.gx .sel-name,
+body.gx .srcgrid .btn,
+body.gx [data-ys-act],
+body.gx [data-ys-page],
+body.gx [data-direct-page]{
+  appearance:none!important;
+  -webkit-appearance:none!important;
+  transform:none!important;-webkit-transform:none!important;scale:1!important;translate:none!important;rotate:none!important;
+  transition:background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease,filter .16s ease,box-shadow .16s ease!important;
+  box-shadow:none!important;
+  text-shadow:none!important;
+  filter:none;
+  -webkit-tap-highlight-color:transparent!important;
+  touch-action:manipulation!important;
+  user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important;
+  font-family:var(--gx-mono)!important;
+  letter-spacing:.06em!important;
+}
+body.gx .btn,
+body.gx .ys-now-actions .btn,
+body.gx #hero .btn,
+body.gx .srcgrid .btn{
+  min-height:44px!important;
+  padding:10px 14px!important;
+  border-radius:10px!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.03))!important;
+  color:var(--gx-tx)!important;
+  font-size:11px!important;
+  font-weight:600!important;
+}
+body.gx .btn.primary,
+body.gx .ys-now-actions .btn.primary{
+  background:linear-gradient(180deg,rgba(198,255,61,.98),rgba(150,220,20,.96))!important;
+  color:#081003!important;
+  border-color:rgba(198,255,61,.8)!important;
+  font-weight:700!important;
+}
+body.gx .btn.danger,
+body.gx .ys-now-actions .btn.danger{
+  background:rgba(255,101,115,.08)!important;
+  color:#ff9baa!important;
+  border-color:rgba(255,101,115,.28)!important;
+}
+body.gx .icon-btn,
+body.gx .ys-now-controls button:not(.ys-nc-main){
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+  padding:0!important;border-radius:12px!important;
+  border:1px solid rgba(255,255,255,.12)!important;
+  background:rgba(255,255,255,.045)!important;
+  color:var(--gx-tx)!important;
+  display:inline-grid!important;place-items:center!important;
+}
+body.gx .playbtn,
+body.gx .ys-now-controls .ys-nc-main{
+  width:56px!important;height:56px!important;min-width:56px!important;min-height:56px!important;
+  border-radius:16px!important;padding:0!important;
+  border:1px solid rgba(198,255,61,.7)!important;
+  background:linear-gradient(180deg,rgba(198,255,61,.98),rgba(150,220,20,.96))!important;
+  color:#081003!important;
+  display:inline-grid!important;place-items:center!important;
+}
+body.gx .chip,
+body.gx .tg,
+body.gx .ys-chip{
+  min-height:40px!important;padding:8px 12px!important;border-radius:999px!important;
+  border:1px solid rgba(255,255,255,.14)!important;
+  background:rgba(255,255,255,.04)!important;color:var(--gx-mut)!important;
+  font-size:10px!important;
+}
+body.gx .chip.on, body.gx .tg.on, body.gx .ys-chip.on, body.gx .ys45-mobile-nav button.active{
+  background:rgba(198,255,61,.14)!important;color:var(--gx-lime)!important;border-color:rgba(198,255,61,.45)!important;
+}
+body.gx button::before,body.gx button::after,
+body.gx .btn::before,body.gx .btn::after,
+body.gx .chip::before,body.gx .chip::after,
+body.gx .icon-btn::before,body.gx .icon-btn::after,
+body.gx .playbtn::before,body.gx .playbtn::after{
+  animation:none!important;
+  transition:none!important;
+}
+body.gx button:hover,body.gx button:active,body.gx button:focus,
+body.gx .btn:hover,body.gx .btn:active,body.gx .btn:focus,
+body.gx .chip:hover,body.gx .chip:active,
+body.gx .icon-btn:hover,body.gx .icon-btn:active,
+body.gx .playbtn:hover,body.gx .playbtn:active,
+body.gx .tg:hover,body.gx .tg:active,
+body.gx .ys-more-item:hover,body.gx .ys-more-item:active,
+body.gx .ys45-mobile-nav button:hover,body.gx .ys45-mobile-nav button:active,
+body.gx .ys-now-controls button:hover,body.gx .ys-now-controls button:active,
+body.gx .ys-now-actions .btn:hover,body.gx .ys-now-actions .btn:active,
+body.gx .ys-qrow:hover,body.gx .ys-qrow:active,
+html[data-theme] body.gx button:hover,html[data-theme] body.gx button:active,
+html[data-theme] body.gx .btn:hover,html[data-theme] body.gx .btn:active,
+html[data-theme] body.gx .icon-btn:hover,html[data-theme] body.gx .icon-btn:active,
+html[data-theme] body.gx .playbtn:hover,html[data-theme] body.gx .playbtn:active,
+html[data-theme] body.gx .chip:hover,html[data-theme] body.gx .chip:active,
+html[data-theme] body.gx .ys-now-controls button:hover,html[data-theme] body.gx .ys-now-controls button:active,
+html[data-theme] body.gx .ys-now-actions .btn:hover,html[data-theme] body.gx .ys-now-actions .btn:active,
+html[data-theme] body.gx .ys45-mobile-nav button:hover,html[data-theme] body.gx .ys45-mobile-nav button:active{
+  transform:none!important;-webkit-transform:none!important;scale:1!important;translate:none!important;rotate:none!important;
+}
+body.gx button:active,body.gx .btn:active,body.gx .chip:active,body.gx .icon-btn:active,body.gx .playbtn:active,
+body.gx .tg:active,body.gx .ys-more-item:active,body.gx .ys45-mobile-nav button:active,body.gx .ys-now-controls button:active,
+body.gx .ys-now-actions .btn:active,body.gx .ys-qrow:active{
+  filter:brightness(.86)!important;opacity:.92!important;
+}
+body.gx .btn.primary:active,body.gx .playbtn:active,body.gx .ys-now-controls .ys-nc-main:active{filter:brightness(.92)!important;opacity:1!important}
+@media(max-width:760px){
+  body.gx .btn, body.gx .ys-now-actions .btn, body.gx #hero .btn{min-height:44px!important;font-size:11px!important}
+  body.gx .ys45-mobile-nav button{min-height:52px!important;border-radius:12px!important}
+  body.gx .ys-now-controls button:not(.ys-nc-main){width:48px!important;height:48px!important}
+  body.gx .ys-now-controls .ys-nc-main{width:72px!important;height:72px!important;border-radius:22px!important}
+}
+
+/* biblioteca aleatorio fix */
+body.gx #shuffleSavedList, body.gx #playSavedList{min-height:44px!important;padding:10px 14px!important;font-size:11px!important;display:inline-flex!important;align-items:center!important;gap:8px!important;white-space:nowrap!important}
+body.gx #shuffleSavedList{background:rgba(198,255,61,.12)!important;color:var(--gx-lime)!important;border-color:rgba(198,255,61,.45)!important}
+@media(max-width:760px){
+  body.gx #p-library .chead, body.gx #p-library .phead{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
+  body.gx #p-library .tools{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important;width:100%!important}
+  body.gx #p-library .tools .btn, body.gx #p-library .tools button{width:100%!important;min-width:0!important;justify-content:center!important}
+}
+
+/* NUCLEAR MOBILE BUTTON STABILITY */
+html body.gx button,
+html body.gx .btn,
+html body.gx .chip,
+html body.gx .icon-btn,
+html body.gx .playbtn,
+html body.gx .tg,
+html body.gx .ys-more-item,
+html body.gx .ys45-mobile-nav button,
+html body.gx .ys-now-controls button,
+html body.gx .ys-now-actions .btn,
+html body.gx .gx-q,
+html body.gx .gx-top-toggle,
+html body.gx .gx-remix-btn,
+html body.gx .ys-searchjump,
+html body.gx .ys-m-ai,
+html body.gx .ys-now-expand,
+html body.gx #padFab,
+html body.gx [data-ys-act],
+html body.gx [data-ys-page],
+html body.gx [data-direct-page],
+html body.gx [role="button"],
+html body.gx a.btn {
+  -webkit-transform:none!important;transform:none!important;scale:1!important;translate:none!important;rotate:none!important;
+  -webkit-backface-visibility:hidden!important;backface-visibility:hidden!important;
+  will-change:auto!important;
+  transition-property:background-color,border-color,color,opacity,filter,box-shadow!important;
+  transition-duration:.14s!important;
+  transition-timing-function:ease!important;
+  touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent!important;
+  -webkit-touch-callout:none!important;
+  -webkit-user-select:none!important;user-select:none!important;
+}
+html body.gx button:hover,html body.gx button:active,html body.gx button:focus,html body.gx button:focus-visible,
+html body.gx .btn:hover,html body.gx .btn:active,html body.gx .btn:focus,html body.gx .btn:focus-visible,
+html body.gx .chip:hover,html body.gx .chip:active,html body.gx .chip:focus,
+html body.gx .icon-btn:hover,html body.gx .icon-btn:active,html body.gx .icon-btn:focus,
+html body.gx .playbtn:hover,html body.gx .playbtn:active,html body.gx .playbtn:focus,
+html body.gx .tg:hover,html body.gx .tg:active,
+html body.gx .ys-more-item:hover,html body.gx .ys-more-item:active,
+html body.gx .ys45-mobile-nav button:hover,html body.gx .ys45-mobile-nav button:active,
+html body.gx .ys-now-controls button:hover,html body.gx .ys-now-controls button:active,
+html body.gx .ys-now-actions .btn:hover,html body.gx .ys-now-actions .btn:active,
+html body.gx .gx-q:hover,html body.gx .gx-q:active,
+html body.gx .gx-top-toggle:hover,html body.gx .gx-top-toggle:active,
+html body.gx .gx-remix-btn:hover,html body.gx .gx-remix-btn:active,
+html body.gx .ys-searchjump:hover,html body.gx .ys-searchjump:active,
+html body.gx .ys-m-ai:hover,html body.gx .ys-m-ai:active,
+html body.gx .ys-now-expand:hover,html body.gx .ys-now-expand:active,
+html body.gx #padFab:hover,html body.gx #padFab:active,
+html body.gx [data-ys-act]:hover,html body.gx [data-ys-act]:active,
+html body.gx [data-ys-page]:hover,html body.gx [data-ys-page]:active,
+html body.gx [data-direct-page]:hover,html body.gx [data-direct-page]:active,
+html body.gx [role="button"]:hover,html body.gx [role="button"]:active,
+html[data-theme] body.gx button:hover,html[data-theme] body.gx button:active,
+html[data-theme] body.gx .btn:hover,html[data-theme] body.gx .btn:active,
+html[data-theme] body.gx .icon-btn:hover,html[data-theme] body.gx .icon-btn:active,
+html[data-theme] body.gx .playbtn:hover,html[data-theme] body.gx .playbtn:active,
+html[data-theme] body.gx .ys45-mobile-nav button:hover,html[data-theme] body.gx .ys45-mobile-nav button:active,
+html[data-theme] body.gx .ys-now-controls button:hover,html[data-theme] body.gx .ys-now-controls button:active,
+html[data-theme] body.gx .ys-now-actions .btn:hover,html[data-theme] body.gx .ys-now-actions .btn:active,
+html[data-theme] body.gx .chip:hover,html[data-theme] body.gx .chip:active {
+  -webkit-transform:none!important;transform:none!important;scale:1!important;translate:none!important;rotate:none!important;
+  animation:none!important;
+}
+html body.gx button:active,html body.gx .btn:active,html body.gx .chip:active,html body.gx .icon-btn:active,
+html body.gx .playbtn:active,html body.gx .tg:active,html body.gx .ys-more-item:active,
+html body.gx .ys45-mobile-nav button:active,html body.gx .ys-now-controls button:active,
+html body.gx .ys-now-actions .btn:active,html body.gx .gx-q:active,html body.gx .gx-top-toggle:active,
+html body.gx .gx-remix-btn:active,html body.gx .ys-searchjump:active,html body.gx .ys-m-ai:active,
+html body.gx .ys-now-expand:active,html body.gx #padFab:active,html body.gx [data-ys-act]:active,
+html body.gx [data-ys-page]:active,html body.gx [data-direct-page]:active {
+  filter:brightness(.86)!important;opacity:.92!important;
+}
+html body.gx .btn.primary:active,html body.gx .playbtn:active,html body.gx .ys-now-controls .ys-nc-main:active { filter:brightness(.92)!important;opacity:1!important; }
+
+/* Kill ripples - causaban efecto de "deformación" al pulsar/deslizar */
+body.gx .rip,
+body.gx .ys-ripple,
+.rip,
+.ys-ripple{
+  display:none!important;
+  animation:none!important;
+  transform:none!important;
+  opacity:0!important;
+  width:0!important;height:0!important;
+}
+
+/* Active estable: sin cambio de sombra/tamaño/opacidad que parezca deformación */
+html body.gx button:active,html body.gx .btn:active,html body.gx .chip:active,html body.gx .icon-btn:active,
+html body.gx .playbtn:active,html body.gx .tg:active,html body.gx .ys-more-item:active,
+html body.gx .ys45-mobile-nav button:active,html body.gx .ys-now-controls button:active,
+html body.gx .ys-now-actions .btn:active,html body.gx .gx-q:active,html body.gx .gx-top-toggle:active,
+html body.gx .gx-remix-btn:active,html body.gx .ys-searchjump:active,html body.gx .ys-m-ai:active,
+html body.gx .ys-now-expand:active,html body.gx #padFab:active,html body.gx [data-ys-act]:active,
+html body.gx [data-ys-page]:active,html body.gx [data-direct-page]:active,html body.gx [role="button"]:active,
+html[data-theme] body.gx button:active,html[data-theme] body.gx .btn:active,html[data-theme] body.gx .icon-btn:active,
+html[data-theme] body.gx .playbtn:active,html[data-theme] body.gx .chip:active,html[data-theme] body.gx .ys45-mobile-nav button:active,
+html[data-theme] body.gx .ys-now-controls button:active,html[data-theme] body.gx .ys-now-actions .btn:active {
+  transform:none!important;-webkit-transform:none!important;scale:1!important;translate:none!important;rotate:none!important;
+  filter:brightness(.94)!important;
+  opacity:1!important;
+  box-shadow:inherit!important;
+}
+
 </style>
 <script id="yisus-gx-engine">
 /* ==========================================================================
@@ -12820,6 +13970,41 @@ body.gx .ys-topbrand{gap:9px!important}
   /* ------------------------------------------------------------------------
      ARRANQUE
      ------------------------------------------------------------------------ */
+
+  // Fix shuffle: Fisher-Yates, y asegurar aleatorio real en biblioteca
+  if (typeof window.shuffle === 'function') {
+    window.shuffle = function(a){
+      var arr = a.slice();
+      for (var i = arr.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = arr[i]; arr[i] = arr[j]; arr[j] = tmp;
+      }
+      return arr;
+    };
+  }
+  // Asegurar que el botón Aleatorio siempre mezcle de verdad
+  if (typeof window.playSavedList === 'function') {
+    var _playSavedList = window.playSavedList;
+    window.playSavedList = function(shuffleList, selectionId){
+      var r = _playSavedList.apply(this, arguments);
+      if (shuffleList && window.favoriteListMode && Array.isArray(window.favoriteTracks) && window.favoriteTracks.length > 1) {
+        // doble verificación: si por algún motivo quedó en orden original, remezclar
+        try {
+          var s = selectionId ? (S.sels||[]).find(function(x){return x.id===selectionId}) : (typeof sel==='function'?sel():null);
+          var orig = s && s.songs ? s.songs.map(function(t){return t.id}).join(',') : '';
+          var now = window.favoriteTracks.map(function(t){return t.id}).join(',');
+          if (orig && now === orig) {
+            window.favoriteTracks = window.shuffle(window.favoriteTracks);
+            window.favoriteIndex = 0;
+            if (window.favoriteTracks[0] && typeof window.playFresh === 'function') window.playFresh(window.favoriteTracks[0]);
+          }
+        } catch(e) {}
+      }
+      return r;
+    };
+  }
+
+  function bindShuffleFix(){ try{ var b=document.querySelector('#shuffleSavedList'); if(b) b.onclick=function(){ if(typeof window.playSavedList==='function') window.playSavedList(true); }; var b2=document.querySelector('#playSavedList'); if(b2) b2.onclick=function(){ if(typeof window.playSavedList==='function') window.playSavedList(false); }; }catch(e){} }
   function boot() {
     injectIntro();
     injectLogos();
