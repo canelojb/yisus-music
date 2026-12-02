@@ -6995,14 +6995,16 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
   banner.style.setProperty('--ys39-banner',profile.banner||'#5865f2');
   banner.style.setProperty('--ys39-accent',profile.accent||'#35e07a');
   // animated banner bg
-  var oldVid=banner.querySelector('.ys39-banner-video'); if(oldVid) oldVid.remove();
   banner.classList.remove('ys39-bg-ultraviolet','ys39-bg-kakashi','ys39-bg-aurora','ys39-bg-sunset','ys39-bg-cyber');
-  if(profile.bannerBg==='ultraviolet'||profile.bannerBg==='kakashi'){
-    var v=document.createElement('video'); v.className='ys39-banner-video'; v.src=profile.bannerBg==='ultraviolet'?'ultraviolet-miku-purple.mp4':'kakashi-hatake.mp4';
-    v.autoplay=true; v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
-    banner.insertBefore(v,banner.firstChild);
+  var wantVid=(profile.bannerBg==='ultraviolet'||profile.bannerBg==='kakashi')?(profile.bannerBg==='ultraviolet'?'ultraviolet-miku-purple.mp4':'kakashi-hatake.mp4'):'';
+  var oldVid=banner.querySelector('.ys39-banner-video');
+  if(!wantVid){ if(oldVid) oldVid.remove(); }
+  else {
+    var curSrc=oldVid?(oldVid.getAttribute('src')||''):'';
+    if(curSrc!==wantVid){ if(oldVid) oldVid.remove(); var v=document.createElement('video'); v.className='ys39-banner-video'; v.src=wantVid; v.autoplay=true; v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); banner.insertBefore(v,banner.firstChild); }
     banner.classList.add(profile.bannerBg==='ultraviolet'?'ys39-bg-ultraviolet':'ys39-bg-kakashi');
-  } else if(profile.bannerBg && profile.bannerBg!=='color'){ banner.classList.add('ys39-bg-'+profile.bannerBg); }
+  }
+  if(profile.bannerBg && profile.bannerBg!=='color' && !wantVid){ banner.classList.add('ys39-bg-'+profile.bannerBg); }
   // avatar frame
   var av=$39('ys39-avatar');
   av.textContent=profile.avatar?'':(profile.name||'Y').slice(0,1).toUpperCase();
@@ -7066,7 +7068,7 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
  document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='m'){e.preventDefault();compactBtn.click()}if(e.key==='?'&&!e.ctrlKey&&!e.metaKey){try{if(window.ys69OpenKeys)window.ys69OpenKeys();else toast39('Atajos: Ctrl+K paleta de comandos · Ctrl+M reproductor mini · Espacio reproducir/pausar')}catch(x){}}});
  paintProfile();renderDNA();
  // Repaint when the user opens the profile page, keeping counts current.
- var nav=document.getElementById('nav');if(nav)new MutationObserver(function(){if(document.getElementById('p-profile')?.classList.contains('on')){paintProfile();renderDNA()}}).observe(document.getElementById('main'),{subtree:true,attributes:true,attributeFilter:['class']});
+ var nav=document.getElementById('nav');var _pPainting=false;if(nav)new MutationObserver(function(){if(_pPainting)return;if(document.getElementById('p-profile')?.classList.contains('on')){_pPainting=true;try{paintProfile();renderDNA()}finally{_pPainting=false}}}).observe(document.getElementById('main'),{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 
