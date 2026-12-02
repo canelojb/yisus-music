@@ -8615,18 +8615,34 @@ try{ensurePanel();restoreChat();renderAIDnaPanel()}catch(e){}
  function injectGreeting(){
   var home=q('#p-home');
   if(!home||q('#ysMobileHello'))return;
-  var h=new Date().getHours();
-  var greet=h<6?'BUENAS NOCHES':h<12?'BUENOS DÍAS':h<20?'BUENAS TARDES':'BUENAS NOCHES';
-  var line=h<6?'La noche es tuya':h<12?'Empieza fuerte':h<20?'Sube el volumen':'Modo nocturno';
-  var date='';
-  try{date=new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'short'}).format(new Date()).toUpperCase()}catch(e){date='YISUS MUSIC'}
+  var prof={}; try{prof=JSON.parse(localStorage.getItem('yisus_profile_identity_v39')||'{}')}catch(e){}
+  var name=prof.name||'YISUS listener';
+  var avatar=prof.avatar||'';
+  var banner=prof.bannerImg||'';
+  var accent=prof.accent||'#35e07a';
   var d=document.createElement('div');
-  d.id='ysMobileHello';d.className='ys-m-hello';
-  var left=document.createElement('div');
-  left.innerHTML='<span class="ys-m-hi">'+greet+' · '+date+'</span><b>'+line+'</b>';
-  var b=document.createElement('button');b.type='button';b.className='ys-m-ai';b.setAttribute('aria-label','Abrir asistente musical');b.innerHTML='✧';
-  b.onclick=function(){go('ai');vibrate(8)};
-  d.appendChild(left);d.appendChild(b);
+  d.id='ysMobileHello';d.className='ys-m-hello ys-home-profilebar';
+  var bg=banner?('background-image:linear-gradient(90deg,rgba(0,0,0,.45),rgba(0,0,0,.15)),url("'+banner+'");background-size:cover;background-position:center;'):'background:linear-gradient(120deg,rgba(var(--rgb),.18),rgba(255,255,255,.03));';
+  d.style.cssText=bg+'border:1px solid rgba(var(--lt),.12);border-radius:18px;padding:14px;margin-bottom:14px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap';
+  var left=document.createElement('div'); left.style.cssText='display:flex;gap:12px;align-items:center;min-width:0';
+  var av=document.createElement('div'); av.style.cssText='width:54px;height:54px;border-radius:50%;flex:none;background:'+accent+';background-size:cover;background-position:center;display:grid;place-items:center;font-weight:900;color:#08110a;border:2px solid rgba(255,255,255,.25)';
+  if(avatar){ av.style.backgroundImage='url("'+avatar+'")'; av.textContent=''; } else { av.textContent=(name||'Y').slice(0,1).toUpperCase(); }
+  var meta=document.createElement('div'); meta.style.minWidth='0';
+  meta.innerHTML='<div style="font-size:10px;letter-spacing:.14em;color:var(--mut);font-weight:800">TU PERFIL</div><div style="font-size:20px;font-weight:900;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+(name.replace(/[&<>"]/g,''))+'</div><div style="font-size:12px;color:var(--mut)">Selección para empezar a escuchar</div>';
+  left.appendChild(av); left.appendChild(meta);
+  var right=document.createElement('div'); right.style.cssText='display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end';
+  var hist=(window.S&&S.hist)||[];
+  var map={};
+  hist.forEach(function(t){ var k=(t.artist||'').trim(); if(!k) return; if(!map[k]) map[k]={name:k,art:t.art||t.cover||'',n:0}; map[k].n++; if(!map[k].art && (t.art||t.cover)) map[k].art=t.art||t.cover; });
+  var top=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.n-a.n}).slice(0,5);
+  top.forEach(function(a){
+    var b=document.createElement('button'); b.type='button'; b.title=a.name; b.style.cssText='width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.18);background:#222 center/cover no-repeat;cursor:pointer;padding:0;flex:none';
+    if(a.art) b.style.backgroundImage='url("'+String(a.art).replace(/"/g,'&quot;')+'")';
+    b.onclick=function(){ try{ if(typeof goPage==='function') goPage('search'); var qin=document.getElementById('q'); if(qin){ qin.value=a.name; qin.dispatchEvent(new Event('input',{bubbles:true})); } }catch(e){} };
+    right.appendChild(b);
+  });
+  if(!top.length){ var hint=document.createElement('span'); hint.style.cssText='font-size:12px;color:var(--mut)'; hint.textContent='Escucha música para ver tus artistas aquí'; right.appendChild(hint); }
+  d.appendChild(left); d.appendChild(right);
   home.insertBefore(d,home.firstChild);
  }
 
