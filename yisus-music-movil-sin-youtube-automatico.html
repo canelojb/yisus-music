@@ -6924,18 +6924,9 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
      var blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='yisus-adn-musical.json';a.click();setTimeout(function(){URL.revokeObjectURL(url)},1200);toast38('Perfil ADN exportado');
    }
  });
- function profileCard(){
-   var profile=document.getElementById('p-profile');if(!profile||profile.querySelector('.ys38-identity'))return;
-   var st={};try{st=JSON.parse(localStorage.getItem('yisus_studio_v1')||'{}')}catch(e){}
-   var name=st.name||'Tu identidad musical',status=st.status||'Explorando nuevos sonidos',bio=st.bio||'Este es tu espacio. Dale forma desde el Estudio de personalización.';
-   var hero=document.createElement('div');hero.className='ys38-identity';hero.innerHTML='<div class="ys38-banner" style="--profile-accent:'+( /^#[0-9a-f]{6}$/i.test(st.bannerC||'')?st.bannerC:'#5865f2')+'"></div><div class="ys38-id-content"><div class="ys38-avatar">'+safe((name.trim()[0]||'Y').toUpperCase())+'</div><div class="ys38-id-main"><span class="ys38-eyebrow">YISUS MEMBER CARD</span><h2 class="ys38-name"></h2><div class="ys38-status"></div><p class="ys38-bio"></p></div><button type="button" class="ys38-edit">✦ EDITAR IDENTIDAD</button></div><div class="ys38-id-stats"><span><b class="ys38-list-count">0</b> listas</span><span><b class="ys38-song-count">0</b> canciones guardadas</span><span><b class="ys38-level">1</b> nivel</span></div>';
-   hero.querySelector('.ys38-name').textContent=name;hero.querySelector('.ys38-status').textContent='● '+status;hero.querySelector('.ys38-bio').textContent=bio;
-   var head=profile.querySelector('.phead');if(head)head.insertAdjacentElement('afterend',hero);else profile.insertBefore(hero,profile.firstChild);
-   hero.querySelector('.ys38-edit').addEventListener('click',function(){var target=profile.querySelector('.stu')||document.getElementById('stPanel');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});else toast38('Busca el Estudio de personalización en tu perfil.')});
- }
- function refreshProfile(){var hero=document.querySelector('.ys38-identity'),s=state();if(!hero||!s)return;var st={};try{st=JSON.parse(localStorage.getItem('yisus_studio_v1')||'{}')}catch(e){};var name=st.name||'Tu identidad musical';hero.querySelector('.ys38-avatar').textContent=(name.trim()[0]||'Y').toUpperCase();hero.querySelector('.ys38-name').textContent=name;hero.querySelector('.ys38-status').textContent='● '+(st.status||'Explorando nuevos sonidos');hero.querySelector('.ys38-bio').textContent=st.bio||'Este es tu espacio. Dale forma desde el Estudio de personalización.';hero.querySelector('.ys38-banner').style.setProperty('--profile-accent',/^#[0-9a-f]{6}$/i.test(st.bannerC||'')?st.bannerC:'#5865f2');hero.querySelector('.ys38-list-count').textContent=(s.sels||[]).length;hero.querySelector('.ys38-song-count').textContent=(s.sels||[]).reduce(function(n,x){return n+(x.songs||[]).length},0);hero.querySelector('.ys38-level').textContent=typeof window.level==='function'?window.level():1;}
- if(typeof window.renderProfile==='function'){var rp=window.renderProfile;window.renderProfile=function(){rp();profileCard();refreshProfile()}}
- profileCard();refreshProfile();
+   function profileCard(){/* limpieza */}
+  function refreshProfile(){/* limpieza */}
+  var _ys38old=document.querySelector(".ys38-identity"); if(_ys38old) _ys38old.remove();
  function themeStage(){var grid=document.getElementById('themeGrid');if(!grid||grid.parentNode.querySelector('.ys38-theme-stage'))return;var stage=document.createElement('div');stage.className='ys38-theme-stage';stage.innerHTML='<div><span class="ys38-eyebrow">LIVE THEME PREVIEW</span><h3>Tu sala, tus reglas.</h3><p>Vista previa de la identidad visual que tienes activa.</p></div><div class="ys38-theme-preview"><div class="ys38-preview-top"><i></i><i></i><i></i><span>YISUS / PLAYER INTERFACE</span></div><div class="ys38-preview-body"><div class="ys38-preview-cover">♫</div><div><b>Midnight session</b><small>Personaliza la experiencia</small><div class="ys38-preview-bars"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="ys38-theme-bottom"><span class="ys38-theme-name">Tema activo</span><button type="button" data-theme-copy>Copiar paleta</button></div></div>';
    grid.insertAdjacentElement('beforebegin',stage);
    stage.querySelector('[data-theme-copy]').addEventListener('click',function(){var cs=getComputedStyle(document.documentElement),rgb=(cs.getPropertyValue('--rgb')||'88,101,242').trim(),bg=cs.getPropertyValue('--bg').trim();var hex='#'+rgb.split(',').map(function(v){return Math.max(0,Math.min(255,+v||0)).toString(16).padStart(2,'0')}).join('');var out='Acento: '+hex+'\nFondo: '+bg; if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(out).then(function(){toast38('Paleta copiada')}).catch(function(){toast38(out)});else toast38(out)});
@@ -7065,9 +7056,27 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
   if($39('ysNpArt')) $39('ysNpArt').style.backgroundImage=(npBg&&npBg!=='none')?npBg:'';
   var seek=document.querySelector('#seek'); if($39('ysNpFill')&&seek) $39('ysNpFill').style.width=(seek.value||0)+'%';
 }
- function openEditor(){ $39('ys39-editor').classList.remove('hide');$39('ys39-name').focus() }
- function closeEditor(){ $39('ys39-editor').classList.add('hide') }
- $39('ys39-edit').addEventListener('click',openEditor);$39('ys39-cancel').addEventListener('click',closeEditor);
+ var _pSnap=null;
+ function openEditor(){ _pSnap=JSON.parse(JSON.stringify(profile)); $39('ys39-editor').classList.remove('hide');$39('ys39-name').focus() }
+ function closeEditor(revert){ if(revert&&_pSnap){ profile=_pSnap; paintProfile(); } $39('ys39-editor').classList.add('hide'); }
+ $39('ys39-edit').addEventListener('click',function(){openEditor()});
+ $39('ys39-cancel').addEventListener('click',function(){closeEditor(true)});
+ // live preview
+ function previewProfile(){
+  profile.name=$39('ys39-name').value.trim().slice(0,28)||'YISUS listener';
+  profile.status=$39('ys39-status').value;
+  profile.bio=$39('ys39-bio').value.trim().slice(0,120);
+  profile.banner=$39('ys39-banner-color').value;
+  profile.bannerBg=$39('ys39-banner-bg')?$39('ys39-banner-bg').value:'color';
+  profile.frame=$39('ys39-frame')?$39('ys39-frame').value:'none';
+  profile.accent=$39('ys39-accent')?$39('ys39-accent').value:'#35e07a';
+  profile.fx=$39('ys39-fx')?$39('ys39-fx').value:'none';
+  profile.nameFx=$39('ys39-namefx')?$39('ys39-namefx').value:'none';
+  profile.badge=$39('ys39-badge')?$39('ys39-badge').value:'';
+  paintProfile();
+ }
+ ['ys39-name','ys39-bio'].forEach(function(id){ var el=$39(id); if(el) el.addEventListener('input',previewProfile); });
+ ['ys39-status','ys39-banner-bg','ys39-frame','ys39-accent','ys39-fx','ys39-namefx','ys39-badge','ys39-banner-color'].forEach(function(id){ var el=$39(id); if(el){ el.addEventListener('change',previewProfile); el.addEventListener('input',previewProfile); } });
  $39('ys39-save').addEventListener('click',function(){
   profile.name=$39('ys39-name').value.trim().slice(0,28)||'YISUS listener';
   profile.status=$39('ys39-status').value;
@@ -7079,7 +7088,7 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
   profile.fx=$39('ys39-fx')?$39('ys39-fx').value:'none';
   profile.nameFx=$39('ys39-namefx')?$39('ys39-namefx').value:'none';
   profile.badge=$39('ys39-badge')?$39('ys39-badge').value:'';
-  write(PROFILE_KEY,profile);paintProfile();closeEditor();toast39('Identidad guardada en este dispositivo');
+  write(PROFILE_KEY,profile);paintProfile();closeEditor(false);_pSnap=null;toast39('Identidad guardada en este dispositivo');
  });
  $39('ys39-avatar-file').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast39('Elige un archivo de imagen');return}if(f.size>8*1024*1024){toast39('La imagen pesa demasiado. Máximo 8 MB.');e.target.value='';return}var url=URL.createObjectURL(f),img=new Image();img.onload=function(){var c=document.createElement('canvas'),max=420,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);profile.avatar=c.toDataURL('image/jpeg',.78);write(PROFILE_KEY,profile);paintProfile();URL.revokeObjectURL(url);toast39('Avatar actualizado')};img.onerror=function(){URL.revokeObjectURL(url);toast39('No se pudo leer esa imagen')};img.src=url});
 
@@ -15298,7 +15307,7 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     v.style.cssText='position:fixed;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;z-index:0;opacity:0;transition:opacity .6s ease;display:none';
     v.addEventListener('playing',function(){ UVFX.vOk=true; });
     v.addEventListener('canplay',function(){ UVFX.vOk=true; var cfg=themeVideoCfg(); if(cfg && UVFX.vTheme===activeThemeId()) v.play().catch(function(){}); });
-    v.addEventListener('error',function(){ UVFX.vOk=false; });
+    v.addEventListener('error',function(){ UVFX.vOk=false; if(!UVFX._errNotified){ UVFX._errNotified=true; try{ if(typeof toast==='function') toast('No se encontró el video del fondo. Coloca el MP4 en la misma carpeta del HTML.'); }catch(e){} } });
     document.body.appendChild(v);
     UVFX.v=v;
     return v;
