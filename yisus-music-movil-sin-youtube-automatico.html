@@ -6152,21 +6152,11 @@ async function cardPNG(){
   x.fillStyle=o['--dim'];x.font='700 18px sans-serif';x.textAlign='right';x.fillText('YISUS MUSIC',W-40,H-14);
   c.toBlob(function(b){var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='mi-perfil-yisus.png';a.click();toast('Tarjeta descargada')});
 }
-/* ---------- montaje del Estudio en la pagina de Perfil ---------- */
+/* Estudio / perfil antiguo desactivado por petición del usuario */
 var prof=document.getElementById('p-profile');
-if(prof){
-  var c1=el('div','card stp','');c1.id='stCard';
-  var c2=el('div','card stu','<div class="chead"><h2>Estudio de personalización</h2></div><p class="sub">Avatar, marco, tema propio, fondo, formas y tipografía. Todo se guarda en este dispositivo.</p><div id="stPanel"></div>');
-  var head=prof.querySelector('.phead');if(head)head.parentNode.insertBefore(c1,head.nextSibling);else prof.appendChild(c1);
-  var after=prof.querySelector('#rankBox');var rc=after?after.closest('.card'):null;(rc||c1).parentNode.insertBefore(c2,(rc||c1).nextSibling);
-}
-/* repinta el estudio cuando se abre la pagina de Perfil */
-function paintStudio(){try{renderCard();renderStudio()}catch(e){}}
-var _gp=window.goPage;
-if(typeof _gp==='function')window.goPage=function(n){var r=_gp.apply(this,arguments);if(n==='profile')setTimeout(paintStudio,60);return r};
+function paintStudio(){/* desactivado */}
 paintLook();paintBg();
-if(ST.active){CT.fx=ST.theme.fx;setTimeout(function(){applyTheme('custom')},50)}
-paintStudio();
+if(typeof ST!=='undefined' && ST.active){CT.fx=ST.theme.fx;setTimeout(function(){try{applyTheme('custom')}catch(e){}},50)}
 })();
 
 
