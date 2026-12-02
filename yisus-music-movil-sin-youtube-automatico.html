@@ -7068,7 +7068,7 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
  document.addEventListener('keydown',function(e){if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='m'){e.preventDefault();compactBtn.click()}if(e.key==='?'&&!e.ctrlKey&&!e.metaKey){try{if(window.ys69OpenKeys)window.ys69OpenKeys();else toast39('Atajos: Ctrl+K paleta de comandos · Ctrl+M reproductor mini · Espacio reproducir/pausar')}catch(x){}}});
  paintProfile();renderDNA();
  // Repaint when the user opens the profile page, keeping counts current.
- var nav=document.getElementById('nav');var _pPainting=false;if(nav)new MutationObserver(function(){if(_pPainting)return;if(document.getElementById('p-profile')?.classList.contains('on')){_pPainting=true;try{paintProfile();renderDNA()}finally{_pPainting=false}}}).observe(document.getElementById('main'),{subtree:true,attributes:true,attributeFilter:['class']});
+ var nav=document.getElementById('nav');var _pPainting=false;if(nav)new MutationObserver(function(){if(_pPainting)return;if(document.getElementById('p-profile')?.classList.contains('on')){_pPainting=true;try{paintProfile();renderDNA()}finally{setTimeout(function(){_pPainting=false;},0)}}}).observe(document.getElementById('main'),{subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
 
