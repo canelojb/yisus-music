@@ -1788,48 +1788,103 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
 
   <!-- BIBLIOTECA -->
   <section class="page" id="p-library">
-    <div class="phead"><h1>Biblioteca</h1><span class="sub" id="libCount"></span></div>
-    <div class="card">
-      <div class="chips" id="sels"></div>
-      <div class="tools">
-        <button class="btn sm" id="newSel"><i data-ic="plus"></i><span>Nueva selección</span></button>
-        <button class="btn sm" id="renSel"><i data-ic="edit"></i><span>Renombrar</span></button>
-        <button class="btn sm danger" id="delSel"><i data-ic="trash"></i><span>Borrar</span></button>
-        <button class="btn sm" id="shareSel"><i data-ic="share"></i><span>Compartir con un código</span></button>
-        <button class="btn sm" id="codeSel"><i data-ic="download"></i><span>Tengo un código</span></button>
-        <button class="btn sm primary" id="playSel"><i data-ic="play" data-fill></i><span>Escuchar esta selección</span></button>
+    <style>
+      #p-library .lib-hero{display:grid;grid-template-columns:1.3fr .9fr;gap:16px;margin-bottom:16px}
+      #p-library .lib-panel{position:relative;overflow:hidden;border-radius:22px;border:1px solid rgba(var(--lt),.1);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));padding:20px}
+      #p-library .lib-k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-weight:800;margin-bottom:8px}
+      #p-library .lib-title{font-family:var(--fd,inherit);font-size:clamp(30px,4vw,46px);line-height:.95;letter-spacing:-.04em;margin:0}
+      #p-library .lib-sub{color:var(--mut);font-size:13px;margin:10px 0 0;max-width:60ch}
+      #p-library .lib-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+      #p-library .lib-stat{padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(var(--lt),.08)}
+      #p-library .lib-stat b{display:block;font-size:24px;font-family:var(--fd,inherit);line-height:1;color:var(--g)}
+      #p-library .lib-stat span{display:block;font-size:11px;color:var(--mut);margin-top:6px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+      #p-library .lib-hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+      #p-library .lib-hero-actions .btn{border-radius:12px}
+      #p-library .lib-sel-card .chead h2,#p-library .lib-block .chead h2{font-size:14px}
+      #p-library .lib-sel-card{margin-top:0}
+      #p-library #sels.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;overflow:visible;padding:0}
+      #p-library #sels .sel-item{display:flex!important;flex-direction:column;align-items:stretch;gap:8px;width:auto!important;max-width:none!important;margin:0;padding:12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(var(--lt),.1)}
+      #p-library #sels .sel-item.active{border-color:rgba(var(--rgb),.45);background:linear-gradient(145deg,rgba(var(--rgb),.14),rgba(255,255,255,.03));box-shadow:0 10px 28px rgba(0,0,0,.12)}
+      #p-library #sels .sel-name{width:100%;min-width:0;white-space:normal!important;text-align:left!important;padding:0!important;border:0!important;background:transparent!important}
+      #p-library #sels .sel-name b{font-size:14px;max-width:none!important;white-space:normal!important}
+      #p-library #sels .sel-name small{font-size:11px;color:var(--mut)!important}
+      #p-library #sels .sel-play{width:100%;justify-content:center;border-radius:10px}
+      #p-library .lib-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+      #p-library .lib-tools .btn{border-radius:11px}
+      #p-library .lib-main-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:16px;margin-top:16px}
+      #p-library .lib-block{margin-top:0;min-width:0}
+      #p-library .lib-block .list,#p-library .lib-block .tiles{margin-top:12px}
+      #p-library #artists.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+      #p-library #songs.list .row{border-radius:14px}
+      #p-library .lib-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+      #p-library .lib-export .tools .btn,#p-library .lib-week .tools .btn{border-radius:11px}
+      #p-library .lib-empty-hint{font-size:13px;color:var(--mut);line-height:1.5;padding:12px 0}
+      @media(max-width:980px){#p-library .lib-hero,#p-library .lib-main-grid,#p-library .lib-bottom{grid-template-columns:1fr}}
+      @media(max-width:650px){#p-library .lib-stats{grid-template-columns:repeat(3,minmax(0,1fr))}#p-library .lib-stat b{font-size:20px}#p-library #sels.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
+
+    <div class="lib-hero">
+      <div class="lib-panel">
+        <div class="lib-k">Tu biblioteca</div>
+        <h1 class="lib-title">Tu mundo musical</h1>
+        <p class="lib-sub">Organiza selecciones, artistas y canciones guardadas. Todo lo que te gusta, en un solo lugar.</p>
+        <div class="lib-stats">
+          <div class="lib-stat"><b id="libStatSels">0</b><span>Selecciones</span></div>
+          <div class="lib-stat"><b id="libStatArts">0</b><span>Artistas</span></div>
+          <div class="lib-stat"><b id="libStatSongs">0</b><span>Canciones</span></div>
+        </div>
+        <div class="lib-hero-actions">
+          <button class="btn primary" id="playSel"><i data-ic="play" data-fill></i><span>Escuchar esta selección</span></button>
+          <button class="btn" id="newSel"><i data-ic="plus"></i><span>Nueva selección</span></button>
+        </div>
       </div>
-      <h3>Ánimo de esta selección</h3>
-      <div class="chips" id="moodTag"></div>
-    </div>
-
-    <div class="card">
-      <div class="chead"><h2>Exportar para otros reproductores</h2></div>
-      <p class="sub">Archivo CSV con título y artista de cada canción guardada. Lo puedes subir a servicios como Soundiiz o TuneMyMusic para llevarlo a Spotify, YouTube Music, Apple Music y otros.</p>
-      <div class="tools">
-        <button class="btn" id="csvSel"><i data-ic="download"></i><span>CSV de esta selección</span></button>
-        <button class="btn" id="csvAll"><i data-ic="download"></i><span>CSV de todas las selecciones</span></button>
-        <button class="btn" id="csvArt"><i data-ic="download"></i><span>CSV de artistas</span></button>
+      <div class="lib-panel lib-sel-card card" style="margin-top:0">
+        <div class="chead"><h2>Selecciones</h2><span class="sub" id="libCount"></span></div>
+        <div class="chips" id="sels"></div>
+        <div class="lib-tools tools">
+          <button class="btn sm" id="renSel"><i data-ic="edit"></i><span>Renombrar</span></button>
+          <button class="btn sm danger" id="delSel"><i data-ic="trash"></i><span>Borrar</span></button>
+          <button class="btn sm" id="shareSel"><i data-ic="share"></i><span>Compartir código</span></button>
+          <button class="btn sm" id="codeSel"><i data-ic="download"></i><span>Tengo un código</span></button>
+        </div>
+        <h3 style="margin-top:14px">Ánimo de esta selección</h3>
+        <div class="chips" id="moodTag"></div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="chead"><h2 id="artTitle">Artistas</h2>
-        <button class="btn sm" id="suggest"><i data-ic="sparkles"></i><span>Sugerir artistas parecidos</span></button></div>
-      <div class="sug" id="sug"></div>
-      <div class="tiles" id="artists"></div>
+    <div class="lib-main-grid">
+      <div class="card lib-block">
+        <div class="chead"><h2 id="artTitle">Artistas</h2>
+          <button class="btn sm" id="suggest"><i data-ic="sparkles"></i><span>Sugerir parecidos</span></button></div>
+        <p class="sub">Artistas guardados en la selección actual. Añade más desde Buscar o deja que YISUS sugiera.</p>
+        <div class="sug" id="sug"></div>
+        <div class="tiles" id="artists"></div>
+      </div>
+
+      <div class="card lib-block">
+        <div class="chead"><h2 id="songTitle">Canciones</h2><div class="tools"><button class="btn sm primary" id="playSavedList" type="button">▶ Reproducir</button><button class="btn sm" id="shuffleSavedList" type="button">🔀 Aleatorio</button></div></div>
+        <p class="sub">Tus canciones guardadas. Reproduce la lista completa o en aleatorio.</p>
+        <div class="list" id="songs"></div>
+      </div>
     </div>
 
-    <div class="card">
-      <div class="chead"><h2 id="songTitle">Canciones</h2><div class="tools"><button class="btn sm primary" id="playSavedList" type="button">▶ Reproducir lista</button><button class="btn sm" id="shuffleSavedList" type="button">🔀 Aleatorio</button></div></div>
-      <div class="list" id="songs"></div>
-    </div>
+    <div class="lib-bottom">
+      <div class="card lib-block lib-export">
+        <div class="chead"><h2>Exportar biblioteca</h2></div>
+        <p class="sub">Lleva tu música a otros reproductores con CSV (Soundiiz, TuneMyMusic, etc.).</p>
+        <div class="tools">
+          <button class="btn sm" id="csvSel"><i data-ic="download"></i><span>CSV selección</span></button>
+          <button class="btn sm" id="csvAll"><i data-ic="download"></i><span>CSV todo</span></button>
+          <button class="btn sm" id="csvArt"><i data-ic="download"></i><span>CSV artistas</span></button>
+        </div>
+      </div>
 
-    <div class="card">
-      <div class="chead"><h2>Tu semana</h2></div>
-      <p class="sub" style="margin-bottom:8px">Una tarjeta con lo que has escuchado en 7 días, para guardar o compartir.</p>
-      <div class="tools"><button class="btn primary" id="weekGo"><span>Generar tarjeta</span></button></div>
-      <div id="weekWrap" class="hide" style="margin-top:10px"><canvas id="weekCv" width="1080" height="1350"></canvas><div class="tools"><button class="btn" id="weekDl"><span>Descargar PNG</span></button><button class="btn" id="weekShare"><span>Compartir</span></button></div></div>
+      <div class="card lib-block lib-week">
+        <div class="chead"><h2>Tu semana</h2></div>
+        <p class="sub" style="margin-bottom:8px">Genera una tarjeta con lo que has escuchado en 7 días para guardar o compartir.</p>
+        <div class="tools"><button class="btn primary" id="weekGo"><span>Generar tarjeta</span></button></div>
+        <div id="weekWrap" class="hide" style="margin-top:10px"><canvas id="weekCv" width="1080" height="1350"></canvas><div class="tools"><button class="btn" id="weekDl"><span>Descargar PNG</span></button><button class="btn" id="weekShare"><span>Compartir</span></button></div></div>
+      </div>
     </div>
   </section>
 
@@ -15667,6 +15722,35 @@ body.gx #homeListen #moods .chip{min-height:64px!important;border-radius:16px!im
 body.gx #homeListen #moods .chip.on{background:rgba(var(--rgb),.12)!important;border-color:rgba(var(--rgb),.4)!important}
 body.gx #homeListen .hl-moods{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
 @media(max-width:650px){body.gx #homeListen .hl-moods{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.gx #homeListen #sources.chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
+
+<script id="lib-stats-js">
+(function(){
+  function $(id){return document.getElementById(id)}
+  function upd(){
+    if(!window.S) return;
+    var sels=(S.sels||[]);
+    var a=0,s=0;
+    sels.forEach(function(x){ a+=(x.artists||[]).length; s+=(x.songs||[]).length; });
+    var e1=$('libStatSels'),e2=$('libStatArts'),e3=$('libStatSongs');
+    if(e1) e1.textContent=String(sels.length);
+    if(e2) e2.textContent=String(a);
+    if(e3) e3.textContent=String(s);
+  }
+  document.addEventListener('DOMContentLoaded',function(){ upd(); setInterval(upd,2000); });
+})();
+</script>
+
+<style id="lib-pro-override">
+body.gx #p-library #sels.chips, body.gx #p-library #sels{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))!important;overflow:visible!important;flex-wrap:wrap!important;gap:10px!important;padding:0!important}
+body.gx #p-library #sels .sel-item{display:flex!important;flex-direction:column!important;align-items:stretch!important;width:auto!important;max-width:none!important;margin:0!important}
+body.gx #p-library .lib-tools.tools{display:flex!important;flex-wrap:wrap!important;gap:8px!important;grid-template-columns:none!important}
+body.gx #p-library .lib-tools.tools .btn, body.gx #p-library .lib-tools.tools button{width:auto!important}
+body.gx #p-library .lib-hero-actions{display:flex!important;flex-wrap:wrap!important;gap:10px!important}
+body.gx #p-library .lib-hero-actions .btn{width:auto!important}
+body.gx #p-library .lib-main-grid .tools, body.gx #p-library .lib-bottom .tools{display:flex!important;flex-wrap:wrap!important;gap:8px!important;grid-template-columns:none!important}
+body.gx #p-library .lib-main-grid .tools .btn, body.gx #p-library .lib-bottom .tools .btn{width:auto!important}
+@media(max-width:650px){body.gx #p-library #sels.chips, body.gx #p-library #sels{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 </body>
 </html>
