@@ -1859,6 +1859,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
       <div class="card lib-block">
         <div class="chead"><h2 id="songTitle">Canciones</h2><div class="tools"><button class="btn sm primary" id="playSavedList" type="button">▶ Reproducir</button><button class="btn sm" id="shuffleSavedList" type="button">🔀 Aleatorio</button></div></div>
         <p class="sub">Tus canciones guardadas. Reproduce la lista completa o en aleatorio.</p>
+        <input id="songFilter" class="field" type="search" placeholder="Filtrar canciones en esta lista..." style="margin:10px 0 0;width:100%">
         <div class="list" id="songs"></div>
       </div>
     </div>
@@ -3210,10 +3211,18 @@ async function daily(){
 function renderQueue(){
   var b=$('queue');b.innerHTML='';
   if(!queue.length){b.innerHTML='<div class="empty">La cola está vacía. Elige una selección arriba y aquí verás lo que viene.</div>';return}
-  queue.forEach(function(t){
-    b.appendChild(trackRow(t,{sub:t.why,
+  queue.forEach(function(t,i){
+    var row=trackRow(t,{sub:(t.why? t.why+' · ':'')+'#'+(i+1)+' en cola',
       play:function(){queue=queue.filter(function(x){return x.id!==t.id});play(t)},
-      remove:function(){bumpW(t.artistId,-.5);save();queue=queue.filter(function(q){return q.id!==t.id});renderQueue()},removeTitle:'Quitar de la cola'}));
+      remove:function(){bumpW(t.artistId,-.5);save();queue=queue.filter(function(q){return q.id!==t.id});renderQueue()},removeTitle:'Quitar de la cola'});
+    var rx=row.querySelector('.rx');
+    if(rx){
+      var up=document.createElement('button'); up.className='icon-btn'; up.title='Reproducir siguiente'; up.setAttribute('aria-label','Reproducir siguiente');
+      up.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4l10 8-10 8V4z"></path><path d="M19 5v14"></path></svg>';
+      up.onclick=function(ev){ ev.stopPropagation(); queue=queue.filter(function(x){return x.id!==t.id}); queue.unshift(t); renderQueue(); try{toast('Se reproducirá siguiente: '+t.title)}catch(e){} };
+      rx.insertBefore(up, rx.lastChild || null);
+    }
+    b.appendChild(row);
   });
 }
 function renderHist(){
@@ -15789,6 +15798,88 @@ body.gx #p-library .lib-main-grid .tools .btn, body.gx #p-library .lib-bottom .t
 #hqRecent .rx{display:flex;align-items:center;gap:6px;flex:none}
 #hqRecent .icon-btn{width:34px;height:34px;display:inline-grid;place-items:center;border-radius:10px;border:1px solid rgba(var(--lt),.12);background:rgba(255,255,255,.04);color:var(--tx);cursor:pointer}
 #hqRecent .icon-btn svg{width:16px;height:16px;display:block}
+</style>
+
+<script id="improve5-js">
+(function(){
+  function $(id){return document.getElementById(id)}
+  function safeParse(s){try{return JSON.parse(s)}catch(e){return null}}
+  // Library filter
+  function applySongFilter(){
+    var q=($('songFilter')||{}).value||''; q=q.toLowerCase().trim();
+    var rows=document.querySelectorAll('#songs .row');
+    rows.forEach(function(r){ var t=r.textContent.toLowerCase(); r.style.display=!q||t.indexOf(q)>=0?'':'none'; });
+  }
+  document.addEventListener('input',function(e){ if(e.target && e.target.id==='songFilter') applySongFilter(); });
+  // hook renderSel to reapply filter
+  var _rs=null;
+  function hookRenderSel(){
+    if(typeof window.renderSel==='function' && !window.renderSel.__filt){
+      _rs=window.renderSel;
+      var w=function(){ var out=_rs.apply(this,arguments); try{applySongFilter()}catch(e){} return out; };
+      w.__filt=true; window.renderSel=w;
+    }
+  }
+  setInterval(hookRenderSel,1500); hookRenderSel();
+
+  // Session resume
+  var KEY='yisus_last_session_v1';
+  function saveSession(){
+    try{
+      if(!window.S) return;
+      var cur=window.cur||null;
+      var q=(window.queue||[]).slice(0,30);
+      var pos=0; try{ var a=window.audio; if(a) pos=a.currentTime||0; }catch(e){}
+      var data={t:Date.now(), cur:cur, queue:q, pos:pos, curId: window.S.cur||null};
+      localStorage.setItem(KEY, JSON.stringify(data));
+    }catch(e){}
+  }
+  setInterval(saveSession,5000);
+  window.addEventListener('beforeunload',saveSession);
+  document.addEventListener('visibilitychange',function(){ if(document.hidden) saveSession(); });
+
+  function tryResume(){
+    var d=safeParse(localStorage.getItem(KEY)||''); if(!d||!d.cur) return;
+    // don't autoplay; just restore queue and show resume toast
+    try{ if(Array.isArray(d.queue) && window.queue && !window.queue.length) window.queue=d.queue; }catch(e){}
+    try{ if(typeof window.renderQueue==='function') window.renderQueue(); }catch(e){}
+    var msg='Tienes una sesión guardada: '+(d.cur.title||'canción')+' — '+(d.cur.artist||'');
+    if(typeof window.toast==='function') window.toast(msg);
+    // add resume button once
+    if(document.getElementById('resumeBtn')) return;
+    var btn=document.createElement('button');
+    btn.id='resumeBtn'; btn.className='btn primary sm'; btn.style.cssText='position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.35)';
+    btn.textContent='▶ Continuar sesión';
+    btn.onclick=function(){ try{ if(typeof window.play==='function') window.play(d.cur); else if(typeof window.playFresh==='function') window.playFresh(d.cur); setTimeout(function(){ try{ if(window.audio && d.pos) window.audio.currentTime=d.pos; }catch(e){} },1200); }catch(e){} btn.remove(); };
+    document.body.appendChild(btn);
+    setTimeout(function(){ if(btn.parentNode) btn.remove(); },15000);
+  }
+  document.addEventListener('DOMContentLoaded',function(){ setTimeout(tryResume,1800); });
+
+  // Lazy images
+  function lazyAll(root){
+    (root||document).querySelectorAll('img:not([loading])').forEach(function(img){ img.loading='lazy'; img.decoding='async'; });
+  }
+  lazyAll(document);
+  var mo=new MutationObserver(function(muts){ muts.forEach(function(m){ (m.addedNodes||[]).forEach(function(n){ if(n.nodeType===1){ if(n.tagName==='IMG') { n.loading='lazy'; n.decoding='async'; } lazyAll(n); } }); }); });
+  mo.observe(document.documentElement,{childList:true,subtree:true});
+})();
+</script>
+
+<style id="improve5-css">
+/* mobile polish */
+@media(max-width:760px){
+  .btn,.icon-btn,.chip,button{min-height:40px}
+  .pbar{padding-bottom:calc(10px + env(safe-area-inset-bottom))!important}
+  .main{padding-bottom:calc(170px + env(safe-area-inset-bottom))!important}
+  .card{border-radius:18px}
+  #queue .row .rx .icon-btn{width:36px;height:36px}
+  #songFilter{font-size:16px}
+}
+img{max-width:100%;height:auto}
+.list .row .cv{background-color:rgba(255,255,255,.04)}
+/* smoother feel */
+.card,.btn,.chip,.row,.hl-artist,.sel-item{transition:transform .16s ease, border-color .16s ease, background .16s ease, opacity .16s ease}
 </style>
 </body>
 </html>
