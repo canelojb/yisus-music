@@ -1819,6 +1819,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
           <label>Fondo del banner
             <select id="ys39-banner-bg">
               <option value="color">Color sólido</option>
+              <option value="image">Imagen personalizada</option>
               <option value="ultraviolet">Ultraviolet (animado)</option>
               <option value="kakashi">Kakashi (animado)</option>
               <option value="aurora">Aurora</option>
@@ -1826,6 +1827,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
               <option value="cyber">Cyber</option>
             </select>
           </label>
+          <label>Imagen del banner<input type="file" id="ys39-banner-file" accept="image/*"></label>
           <label>Marco de avatar
             <select id="ys39-frame">
               <option value="none">Sin marco</option>
@@ -1834,6 +1836,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
               <option value="fire">Fuego</option>
               <option value="ice">Hielo</option>
               <option value="pixel">Pixel</option>
+              <option value="rainbow">Arcoíris</option>
             </select>
           </label>
           <label>Color de acento<input type="color" id="ys39-accent" value="#35e07a"></label>
@@ -1843,6 +1846,22 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
               <option value="glow">Glow</option>
               <option value="pulse">Pulso</option>
               <option value="spark">Partículas</option>
+            </select>
+          </label>
+          <label>Brillo del nombre
+            <select id="ys39-namefx">
+              <option value="none">Normal</option>
+              <option value="glow">Glow</option>
+              <option value="rainbow">Arcoíris</option>
+            </select>
+          </label>
+          <label>Insignia del perfil
+            <select id="ys39-badge">
+              <option value="">Sin insignia</option>
+              <option value="VIP">VIP</option>
+              <option value="CREATOR">CREATOR</option>
+              <option value="NITRO">NITRO</option>
+              <option value="OG">OG</option>
             </select>
           </label>
         </div>
@@ -6972,8 +6991,11 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
 @keyframes ysSpark{to{transform:translateY(-42px)}}
 .ys39-editor-grid{grid-template-columns:1fr 1fr}
 @media(max-width:700px){.ys39-editor-grid{grid-template-columns:1fr}}
-</style>
-
+.ys39-banner.ys39-bg-image{background-size:cover!important;background-position:center!important}
+.ys39-avatar.ys39-frame-rainbow{box-shadow:0 0 0 3px #fff,0 0 0 6px #ff4fd8,0 0 0 9px #00f0ff,0 0 24px rgba(255,79,216,.45)}
+.ys39-name-glow{text-shadow:0 0 12px color-mix(in srgb,var(--ys39-accent) 70%,#fff),0 0 28px color-mix(in srgb,var(--ys39-accent) 35%,transparent)}
+.ys39-name-rainbow{background:linear-gradient(90deg,#ff4fd8,#ffd54a,#35e07a,#00f0ff,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+.ys39-badge-chip{display:inline-flex;align-items:center;margin-left:8px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;color:#08110a;background:linear-gradient(90deg,var(--ys39-accent),#fff);vertical-align:middle;box-shadow:0 0 14px rgba(var(--rgb),.25)}
 </style>
 <script id="yisus-v39-signature-studio-js">
 (function(){
@@ -6984,18 +7006,18 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
  function write(key,val){try{localStorage.setItem(key,JSON.stringify(val));return true}catch(e){return false}}
  function toast39(msg){if(typeof window.toast==='function')window.toast(msg);else alert(msg)}
   var PROFILE_KEY='yisus_profile_identity_v39';
- var profile=read(PROFILE_KEY,{name:'YISUS listener',status:'ONLINE',bio:'Tu música. Tu identidad. Tu espacio.',banner:'#5865f2',avatar:'',pin:'',bannerBg:'color',frame:'none',accent:'#35e07a',fx:'none'});
+ var profile=read(PROFILE_KEY,{name:'YISUS listener',status:'ONLINE',bio:'Tu música. Tu identidad. Tu espacio.',banner:'#5865f2',avatar:'',pin:'',bannerBg:'color',bannerImg:'',frame:'none',accent:'#35e07a',fx:'none',nameFx:'none',badge:''});
  function currentTrack(){var title=($39('bTitle')?.textContent||$39('title')?.textContent||'').trim(),artist=($39('bArtist')?.textContent||$39('artist')?.textContent||'').trim();if(!title||/nada sonando|elige de dónde/i.test(title))return '';return title+(artist?' — '+artist:'')}
  function paintProfile(){if(!$39('ys39-profile'))return;
-  profile.bannerBg=profile.bannerBg||'color';profile.frame=profile.frame||'none';profile.accent=profile.accent||'#35e07a';profile.fx=profile.fx||'none';
+  profile.bannerBg=profile.bannerBg||'color';profile.bannerImg=profile.bannerImg||'';profile.frame=profile.frame||'none';profile.accent=profile.accent||'#35e07a';profile.fx=profile.fx||'none';profile.nameFx=profile.nameFx||'none';profile.badge=profile.badge||'';
   $39('ys39-name-view').textContent=profile.name||'YISUS listener';
   $39('ys39-status-view').textContent='● '+(profile.status||'ONLINE');
   $39('ys39-bio-view').textContent=profile.bio||'Tu música. Tu identidad. Tu espacio.';
   var banner=$39('ys39-banner');
   banner.style.setProperty('--ys39-banner',profile.banner||'#5865f2');
   banner.style.setProperty('--ys39-accent',profile.accent||'#35e07a');
-  // animated banner bg
-  banner.classList.remove('ys39-bg-ultraviolet','ys39-bg-kakashi','ys39-bg-aurora','ys39-bg-sunset','ys39-bg-cyber');
+  banner.classList.remove('ys39-bg-ultraviolet','ys39-bg-kakashi','ys39-bg-aurora','ys39-bg-sunset','ys39-bg-cyber','ys39-bg-image');
+  banner.style.backgroundImage='';
   var wantVid=(profile.bannerBg==='ultraviolet'||profile.bannerBg==='kakashi')?(profile.bannerBg==='ultraviolet'?'ultraviolet-miku-purple.mp4':'kakashi-hatake.mp4'):'';
   var oldVid=banner.querySelector('.ys39-banner-video');
   if(!wantVid){ if(oldVid) oldVid.remove(); }
@@ -7004,17 +7026,28 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
     if(curSrc!==wantVid){ if(oldVid) oldVid.remove(); var v=document.createElement('video'); v.className='ys39-banner-video'; v.src=wantVid; v.autoplay=true; v.muted=true; v.loop=true; v.playsInline=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); banner.insertBefore(v,banner.firstChild); }
     banner.classList.add(profile.bannerBg==='ultraviolet'?'ys39-bg-ultraviolet':'ys39-bg-kakashi');
   }
-  if(profile.bannerBg && profile.bannerBg!=='color' && !wantVid){ banner.classList.add('ys39-bg-'+profile.bannerBg); }
-  // avatar frame
+  if(profile.bannerBg==='image' && profile.bannerImg){
+    banner.classList.add('ys39-bg-image');
+    banner.style.backgroundImage='linear-gradient(180deg,rgba(0,0,0,.08),rgba(0,0,0,.35)),url("'+profile.bannerImg+'")';
+    banner.style.backgroundSize='cover'; banner.style.backgroundPosition='center';
+  } else if(profile.bannerBg && profile.bannerBg!=='color' && !wantVid && profile.bannerBg!=='image'){
+    banner.classList.add('ys39-bg-'+profile.bannerBg);
+  }
   var av=$39('ys39-avatar');
   av.textContent=profile.avatar?'':(profile.name||'Y').slice(0,1).toUpperCase();
   av.style.backgroundImage=profile.avatar?'url("'+profile.avatar+'")':'';
   av.className='ys39-avatar ys39-frame-'+(profile.frame||'none');
-  // profile fx
   var card=$39('ys39-profile');
   card.classList.remove('ys39-fx-glow','ys39-fx-pulse','ys39-fx-spark');
   if(profile.fx && profile.fx!=='none') card.classList.add('ys39-fx-'+profile.fx);
   card.style.setProperty('--ys39-accent',profile.accent||'#35e07a');
+  // name fx & badge
+  var nameEl=$39('ys39-name-view');
+  nameEl.classList.remove('ys39-name-glow','ys39-name-rainbow');
+  if(profile.nameFx==='glow') nameEl.classList.add('ys39-name-glow');
+  if(profile.nameFx==='rainbow') nameEl.classList.add('ys39-name-rainbow');
+  var oldBadge=nameEl.querySelector('.ys39-badge-chip'); if(oldBadge) oldBadge.remove();
+  if(profile.badge){ var b=document.createElement('span'); b.className='ys39-badge-chip'; b.textContent=profile.badge; nameEl.appendChild(b); }
   // form values
   if($39('ys39-banner-color')) $39('ys39-banner-color').value=profile.banner||'#5865f2';
   if($39('ys39-name')) $39('ys39-name').value=profile.name||'';
@@ -7024,6 +7057,8 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
   if($39('ys39-frame')) $39('ys39-frame').value=profile.frame||'none';
   if($39('ys39-accent')) $39('ys39-accent').value=profile.accent||'#35e07a';
   if($39('ys39-fx')) $39('ys39-fx').value=profile.fx||'none';
+  if($39('ys39-namefx')) $39('ys39-namefx').value=profile.nameFx||'none';
+  if($39('ys39-badge')) $39('ys39-badge').value=profile.badge||'';
   $39('ys39-pin-view').textContent=profile.pin?'♫ '+profile.pin:'♫ Todavía no has fijado una canción';
   var stats=window.S||{};
   $39('ys39-stat-likes').textContent=stats.likes||0;
@@ -7052,9 +7087,13 @@ button:active,.btn:active,.icon-btn:active{transform:scale(.97)!important}
   profile.frame=$39('ys39-frame')?$39('ys39-frame').value:'none';
   profile.accent=$39('ys39-accent')?$39('ys39-accent').value:'#35e07a';
   profile.fx=$39('ys39-fx')?$39('ys39-fx').value:'none';
+  profile.nameFx=$39('ys39-namefx')?$39('ys39-namefx').value:'none';
+  profile.badge=$39('ys39-badge')?$39('ys39-badge').value:'';
   write(PROFILE_KEY,profile);paintProfile();closeEditor();toast39('Identidad guardada en este dispositivo');
  });
  $39('ys39-avatar-file').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast39('Elige un archivo de imagen');return}if(f.size>8*1024*1024){toast39('La imagen pesa demasiado. Máximo 8 MB.');e.target.value='';return}var url=URL.createObjectURL(f),img=new Image();img.onload=function(){var c=document.createElement('canvas'),max=420,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);profile.avatar=c.toDataURL('image/jpeg',.78);write(PROFILE_KEY,profile);paintProfile();URL.revokeObjectURL(url);toast39('Avatar actualizado')};img.onerror=function(){URL.revokeObjectURL(url);toast39('No se pudo leer esa imagen')};img.src=url});
+
+ $39('ys39-banner-file').addEventListener('change',function(e){var f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){toast39('Elige un archivo de imagen');return}if(f.size>10*1024*1024){toast39('Imagen muy grande. Máximo 10 MB.');e.target.value='';return}var url=URL.createObjectURL(f),img=new Image();img.onload=function(){var c=document.createElement('canvas'),max=1400,scale=Math.min(1,max/Math.max(img.width,img.height));c.width=Math.round(img.width*scale);c.height=Math.round(img.height*scale);c.getContext('2d').drawImage(img,0,0,c.width,c.height);profile.bannerImg=c.toDataURL('image/jpeg',.82);profile.bannerBg='image';write(PROFILE_KEY,profile);paintProfile();URL.revokeObjectURL(url);toast39('Banner actualizado')};img.onerror=function(){URL.revokeObjectURL(url);toast39('No se pudo leer esa imagen')};img.src=url});
  $39('ys39-pin').addEventListener('click',function(){var t=currentTrack();if(!t){toast39('Pon una canción antes de fijarla');return}profile.pin=t;write(PROFILE_KEY,profile);paintProfile();toast39('Canción fijada en tu perfil')});
  $39('ys39-share').addEventListener('click',async function(){var text='🎧 '+profile.name+' · YISUS MUSIC\n'+(profile.bio||'')+'\nEstado: '+profile.status+(profile.pin?'\nCanción fijada: '+profile.pin:'');try{if(navigator.share)await navigator.share({title:'Mi perfil YISUS MUSIC',text:text});else if(navigator.clipboard){await navigator.clipboard.writeText(text);toast39('Perfil copiado para compartir')}else toast39(text)}catch(e){if(e.name!=='AbortError')toast39('No se pudo compartir desde este navegador')}});
  function renderDNA(){var d=(window.S&&S.dna)||{artists:{},terms:{},positive:0,negative:0};var terms=Object.entries(d.terms||{}).filter(function(x){return x[1]>0}).sort(function(a,b){return b[1]-a[1]});$39('ys39-positive').textContent=d.positive||0;$39('ys39-negative').textContent=d.negative||0;$39('ys39-traits').textContent=terms.length;$39('ys39-stat-feedback').textContent=(d.positive||0)+(d.negative||0);var box=$39('ys39-traits-list');if(!terms.length){box.innerHTML='<p>Aún faltan señales positivas. Guarda canciones que te gusten y descarta las que no encajen.</p>';return}var max=Math.max.apply(null,terms.map(function(x){return x[1]}));box.innerHTML=terms.slice(0,8).map(function(x){var w=Math.max(8,Math.round(x[1]/max*100));return '<div class="ys39-trait"><b>'+String(x[0]).replace(/[&<>"']/g,'')+'</b><small>'+x[1]+' puntos de afinidad</small><i style="--w:'+w+'%"></i></div>'}).join('')}
