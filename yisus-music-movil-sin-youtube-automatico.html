@@ -1526,6 +1526,18 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
       <button class="btn primary" id="openAIMix">✦ Abrir DJ IA</button>
     </div>
 
+    <div class="card" id="homeQuick" style="margin-top:16px">
+      <div class="chead"><h2>Tu sesión rápida</h2><span class="sub">Accesos directos</span></div>
+      <div class="tools" style="margin-top:0">
+        <button class="btn sm" id="hqContinue"><i data-ic="play" data-fill></i><span>Seguir escuchando</span></button>
+        <button class="btn sm" id="hqDiscover"><i data-ic="sparkles"></i><span>Descubrir</span></button>
+        <button class="btn sm" id="hqNews"><i data-ic="sparkles"></i><span>Novedades</span></button>
+        <button class="btn sm" id="hqSearch"><i data-ic="search"></i><span>Buscar</span></button>
+        <button class="btn sm" id="hqQueue"><i data-ic="list"></i><span>Cola</span></button>
+      </div>
+      <div class="list" id="hqRecent" style="margin-top:10px"></div>
+    </div>
+
     <div class="srcgrid" style="margin-top:16px">
       <div class="card">
         <div class="chead"><h2>Escuchar desde</h2></div>
@@ -1585,7 +1597,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
       <div class="chead"><h2>Fondos animados destacados</h2><span class="sub">Se muestran en la app con los temas Ultraviolet y Kakashi</span></div>
       <div class="news-grid">
         <article class="news-card">
-          <video class="news-bg" src="ultraviolet-miku-purple.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <video class="news-bg" data-src="ultraviolet-miku-purple.mp4" autoplay muted loop playsinline preload="none"></video>
           <div class="news-shade"></div>
           <div class="news-body">
             <div class="news-k">Fondo animado · Tema</div>
@@ -1599,7 +1611,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
         </article>
 
         <article class="news-card">
-          <video class="news-bg" src="kakashi-hatake.mp4" autoplay muted loop playsinline preload="metadata"></video>
+          <video class="news-bg" data-src="kakashi-hatake.mp4" autoplay muted loop playsinline preload="none"></video>
           <div class="news-shade"></div>
           <div class="news-body">
             <div class="news-k">Fondo animado · Tema</div>
@@ -1620,12 +1632,23 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
     </div>
     <script>
       (function(){
+        function loadNewsBg(){
+          document.querySelectorAll('#p-news .news-bg[data-src]').forEach(function(v){
+            if(v.dataset.loaded) return;
+            v.src=v.dataset.src; v.dataset.loaded='1'; v.load();
+          });
+        }
         function playNewsBg(){
+          loadNewsBg();
           document.querySelectorAll('#p-news .news-bg').forEach(function(v){
             if(!v) return;
             v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
             var p=v.play(); if(p&&p.catch) p.catch(function(){});
           });
+        }
+        if('IntersectionObserver' in window){
+          var io=new IntersectionObserver(function(entries){ entries.forEach(function(e){ if(e.isIntersecting){ loadNewsBg(); playNewsBg(); } }); },{threshold:.15});
+          document.querySelectorAll('#p-news .news-bg').forEach(function(v){ io.observe(v); });
         }
         playNewsBg();
         document.addEventListener('DOMContentLoaded',playNewsBg);
@@ -15471,6 +15494,35 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
   }
 })();
 
+</script>
+
+<script id="home-quick-js">
+(function(){
+  function $(id){return document.getElementById(id)}
+  function renderHomeQuick(){
+    var box=$('hqRecent'); if(!box||!window.S) return;
+    var hist=(S.hist||[]).slice(0,5);
+    box.innerHTML='';
+    if(!hist.length){ box.innerHTML='<div class="empty">Aún no hay historial. Busca una canción o usa Discovery.</div>'; return; }
+    hist.forEach(function(t){
+      var row=document.createElement('div'); row.className='row';
+      var art=(t.art||t.cover||'').replace(/"/g,'&quot;');
+      row.innerHTML='<div class="cv" style="'+(art?'background-image:url("'+art+'")':'')+'"></div><div class="rt"><b>'+esc(t.title||'')+'</b><span>'+esc(t.artist||'')+'</span></div><div class="rx"><button class="icon-btn" title="Reproducir"><i data-ic="play" data-fill></i></button></div>';
+      row.querySelector('button').onclick=function(){ if(typeof playTrack==='function') playTrack(t); else if(typeof window.play==='function') window.play(t); };
+      box.appendChild(row);
+    });
+    if(typeof applyIcons==='function') applyIcons(box);
+  }
+  document.addEventListener('DOMContentLoaded',function(){
+    var c=$('hqContinue'); if(c) c.onclick=function(){ var h=(window.S&&S.hist||[])[0]; if(h){ if(typeof playTrack==='function') playTrack(h); else if(typeof window.play==='function') window.play(h); } else if(typeof toast==='function') toast('Aún no hay historial para continuar.'); };
+    var d=$('hqDiscover'); if(d) d.onclick=function(){ if(typeof goPage==='function') goPage('discover'); else document.querySelector('[data-page="discover"]')?.click(); };
+    var n=$('hqNews'); if(n) n.onclick=function(){ if(typeof goPage==='function') goPage('news'); else document.querySelector('[data-page="news"]')?.click(); };
+    var s=$('hqSearch'); if(s) s.onclick=function(){ if(typeof goPage==='function') goPage('search'); else document.querySelector('[data-page="search"]')?.click(); };
+    var q=$('hqQueue'); if(q) q.onclick=function(){ var el=document.getElementById('queue'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); };
+    renderHomeQuick();
+    setInterval(renderHomeQuick, 4000);
+  });
+})();
 </script>
 </body>
 </html>
