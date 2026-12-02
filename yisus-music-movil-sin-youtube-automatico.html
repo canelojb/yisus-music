@@ -1852,6 +1852,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
         <div class="chead"><h2 id="artTitle">Artistas</h2>
           <button class="btn sm" id="suggest"><i data-ic="sparkles"></i><span>Sugerir parecidos</span></button></div>
         <p class="sub">Artistas guardados en la selección actual. Añade más desde Buscar o deja que YISUS sugiera.</p>
+        <input id="artistFilter" class="field" type="search" placeholder="Filtrar artistas..." style="margin:10px 0 0;width:100%">
         <div class="sug" id="sug"></div>
         <div class="tiles" id="artists"></div>
       </div>
@@ -1859,7 +1860,14 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
       <div class="card lib-block">
         <div class="chead"><h2 id="songTitle">Canciones</h2><div class="tools"><button class="btn sm primary" id="playSavedList" type="button">▶ Reproducir</button><button class="btn sm" id="shuffleSavedList" type="button">🔀 Aleatorio</button></div></div>
         <p class="sub">Tus canciones guardadas. Reproduce la lista completa o en aleatorio.</p>
-        <input id="songFilter" class="field" type="search" placeholder="Filtrar canciones en esta lista..." style="margin:10px 0 0;width:100%">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+          <input id="songFilter" class="field" type="search" placeholder="Filtrar canciones..." style="flex:1;min-width:180px">
+          <select id="songSort" class="field" style="width:auto;min-width:170px">
+            <option value="recent">Más recientes</option>
+            <option value="az">A-Z</option>
+            <option value="artist">Artista</option>
+          </select>
+        </div>
         <div class="list" id="songs"></div>
       </div>
     </div>
@@ -2174,6 +2182,7 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
   <div class="pcover" id="pcover"></div>
   <div class="ptitle" id="ptitle"></div>
   <div class="partist" id="partist"></div>
+  <div id="pNextUp" style="margin-top:14px;font-size:13px;color:rgba(255,255,255,.72);text-align:center;max-width:90vw"></div>
   <div class="pctl"><button class="btn" id="pPrev" aria-label="Anterior"><i data-ic="prev"></i></button><button class="btn" id="pPlay" aria-label="Reproducir o pausar"></button><button class="btn" id="pNext" aria-label="Siguiente"><i data-ic="next"></i></button></div>
 </div>
 
@@ -2528,10 +2537,14 @@ function renderSels(){
 }
 function renderSel(){
   var s=sel();
-  $('artTitle').textContent='Artistas de «'+s.name+'»';$('songTitle').textContent='Canciones de «'+s.name+'»';
+  $('artTitle').textContent='Artistas de «'+s.name+'» ('+s.artists.length+')';
+  $('songTitle').textContent='Canciones de «'+s.name+'» ('+s.songs.length+')';
   var A=$('artists');A.innerHTML='';
-  if(!s.artists.length)A.innerHTML='<div class="empty" style="grid-column:1/-1">Todavía no hay artistas. Búscalos en Buscar o pulsa «Sugerir artistas parecidos».</div>';
-  s.artists.forEach(function(a){
+  var af=(($('artistFilter')||{}).value||'').toLowerCase().trim();
+  var arts=(s.artists||[]).filter(function(a){ return !af || (a.name||'').toLowerCase().indexOf(af)>=0; });
+  if(!s.artists.length)A.innerHTML='<div class="empty" style="grid-column:1/-1">Todavía no hay artistas. <br><button class="btn sm primary" style="margin-top:10px" onclick="goPage(\'search\')">Buscar artistas</button></div>';
+  else if(!arts.length)A.innerHTML='<div class="empty" style="grid-column:1/-1">No hay artistas que coincidan con el filtro.</div>';
+  arts.forEach(function(a){
     var d=el('div','tile'),cv=el('div','cv round');bg(cv,a.pic);cv.title='Ver ficha';cv.onclick=function(){openArtist(a)};
     var nm=el('b',null,esc(a.name));nm.title=a.name;nm.onclick=function(){openArtist(a)};
     var r=el('button','tb l',ic('radio'));r.title='Radio de '+a.name;r.setAttribute('aria-label',r.title);r.onclick=function(){startRadio(a)};
@@ -2540,8 +2553,13 @@ function renderSel(){
     d.appendChild(cv);d.appendChild(nm);d.appendChild(r);d.appendChild(x);A.appendChild(d);
   });
   var G=$('songs');G.innerHTML='';
-  if(!s.songs.length)G.innerHTML='<div class="empty">Todavía no hay canciones. Guarda las que te gusten con «Añadir».</div>';
-  s.songs.forEach(function(t){
+  var sort=(($('songSort')||{}).value)||'recent';
+  var songs=s.songs.slice();
+  if(sort==='az') songs.sort(function(a,b){return (a.title||'').localeCompare(b.title||'');});
+  if(sort==='artist') songs.sort(function(a,b){return (a.artist||'').localeCompare(b.artist||'') || (a.title||'').localeCompare(b.title||'');});
+  if(sort==='recent') songs=s.songs.slice().reverse();
+  if(!s.songs.length)G.innerHTML='<div class="empty">Todavía no hay canciones. <br><button class="btn sm primary" style="margin-top:10px" onclick="goPage(\'search\')">Buscar música</button></div>';
+  songs.forEach(function(t){
     G.appendChild(trackRow(t,{forceSel:s,play:function(){playFresh(t)},pop:false,save:false}));
   });
   renderMoodTag();
@@ -2915,6 +2933,8 @@ function paintNow(t){
   ['hSave','hDis','hRadio','hLyr'].forEach(function(i){$(i).classList.remove('hide')});$('hStart').classList.add('hide');
   $('hlink').classList.remove('hide');$('yt').href='https://www.youtube.com/results?search_query='+encodeURIComponent(t.artist+' '+t.title);
   $('ptitle').textContent=t.title;$('partist').textContent=t.artist;bg($('pcover'),t.art);$('party').style.setProperty('--pc',cssUrl(t.art));
+  var nx=(window.queue&&queue[0])?queue[0]:null;
+  var pu=$('pNextUp'); if(pu) pu.textContent=nx?('Siguiente: '+nx.title+' — '+nx.artist):'';
   document.title=t.title+' · YISUS MUSIC';
   paintSaveState();renderSources();fxOnTrack(t);
 }
@@ -3210,11 +3230,18 @@ async function daily(){
 /* ---------- cola e historial ---------- */
 function renderQueue(){
   var b=$('queue');b.innerHTML='';
-  if(!queue.length){b.innerHTML='<div class="empty">La cola está vacía. Elige una selección arriba y aquí verás lo que viene.</div>';return}
+  if(!queue.length){b.innerHTML='<div class="empty">La cola está vacía. Elige una selección arriba y aquí verás lo que viene.</div><div style="margin-top:10px"><button class="btn sm primary" onclick="goPage(\'search\')">Buscar música</button></div>';return}
   queue.forEach(function(t,i){
     var row=trackRow(t,{sub:(t.why? t.why+' · ':'')+'#'+(i+1)+' en cola',
       play:function(){queue=queue.filter(function(x){return x.id!==t.id});play(t)},
       remove:function(){bumpW(t.artistId,-.5);save();queue=queue.filter(function(q){return q.id!==t.id});renderQueue()},removeTitle:'Quitar de la cola'});
+    row.draggable=true; row.style.cursor='grab';
+    row.dataset.qi=String(i);
+    row.addEventListener('dragstart',function(e){ e.dataTransfer.setData('text/plain',String(i)); row.style.opacity='.45'; });
+    row.addEventListener('dragend',function(){ row.style.opacity=''; });
+    row.addEventListener('dragover',function(e){ e.preventDefault(); row.style.outline='1px solid rgba(var(--rgb),.45)'; });
+    row.addEventListener('dragleave',function(){ row.style.outline=''; });
+    row.addEventListener('drop',function(e){ e.preventDefault(); row.style.outline=''; var from=Number(e.dataTransfer.getData('text/plain')); var to=Number(row.dataset.qi); if(isNaN(from)||isNaN(to)||from===to) return; var item=queue.splice(from,1)[0]; queue.splice(to,0,item); renderQueue(); });
     var rx=row.querySelector('.rx');
     if(rx){
       var up=document.createElement('button'); up.className='icon-btn'; up.title='Reproducir siguiente'; up.setAttribute('aria-label','Reproducir siguiente');
@@ -3227,7 +3254,7 @@ function renderQueue(){
 }
 function renderHist(){
   var b=$('hist');if(!b)return;b.innerHTML='';
-  if(!S.hist.length){b.innerHTML='<div class="empty">Todavía no has escuchado nada.</div>';return}
+  if(!S.hist.length){b.innerHTML='<div class="empty">Todavía no has escuchado nada.<br><button class="btn sm primary" style="margin-top:10px" onclick="goPage(\'search\')">Buscar música</button></div>';return}
   S.hist.forEach(function(t,i){b.appendChild(trackRow(t,{now:i===0&&!!cur,play:function(){playFresh(t)}}))});
 }
 
@@ -15675,7 +15702,7 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     var s=$('hqSearch'); if(s) s.onclick=function(){ if(typeof goPage==='function') goPage('search'); else document.querySelector('[data-page="search"]')?.click(); };
     var q=$('hqQueue'); if(q) q.onclick=function(){ var el=document.getElementById('queue'); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); };
     renderHomeQuick();
-    setInterval(renderHomeQuick, 4000);
+    setInterval(function(){ if(!document.hidden) renderHomeQuick(); }, 4000);
   });
 })();
 </script>
@@ -15740,7 +15767,7 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
   }
   document.addEventListener('DOMContentLoaded',function(){
     renderHLArtists();
-    setInterval(renderHLArtists,2500);
+    setInterval(function(){ if(!document.hidden) renderHLArtists(); },2500);
     document.addEventListener('click',function(e){ if(e.target && e.target.closest && e.target.closest('#sels,.sel-item,.sel-name,.chip')) setTimeout(renderHLArtists,80); },true);
   });
 })();
@@ -15770,7 +15797,7 @@ body.gx #homeListen .hl-moods{display:grid!important;grid-template-columns:repea
     if(e2) e2.textContent=String(a);
     if(e3) e3.textContent=String(s);
   }
-  document.addEventListener('DOMContentLoaded',function(){ upd(); setInterval(upd,2000); });
+  document.addEventListener('DOMContentLoaded',function(){ upd(); setInterval(function(){ if(!document.hidden) upd(); },2000); });
 })();
 </script>
 
@@ -15820,7 +15847,7 @@ body.gx #p-library .lib-main-grid .tools .btn, body.gx #p-library .lib-bottom .t
       w.__filt=true; window.renderSel=w;
     }
   }
-  setInterval(hookRenderSel,1500); hookRenderSel();
+  setInterval(function(){ if(!document.hidden) hookRenderSel(); },1500); hookRenderSel();
 
   // Session resume
   var KEY='yisus_last_session_v1';
@@ -15834,7 +15861,7 @@ body.gx #p-library .lib-main-grid .tools .btn, body.gx #p-library .lib-bottom .t
       localStorage.setItem(KEY, JSON.stringify(data));
     }catch(e){}
   }
-  setInterval(saveSession,5000);
+  setInterval(function(){ if(!document.hidden) saveSession(); },5000);
   window.addEventListener('beforeunload',saveSession);
   document.addEventListener('visibilitychange',function(){ if(document.hidden) saveSession(); });
 
@@ -15877,9 +15904,21 @@ body.gx #p-library .lib-main-grid .tools .btn, body.gx #p-library .lib-bottom .t
   #songFilter{font-size:16px}
 }
 img{max-width:100%;height:auto}
+#p-radar,#p-duel,#p-guess,#p-room,#p-ai{content-visibility:auto;contain-intrinsic-size:1px 600px}
 .list .row .cv{background-color:rgba(255,255,255,.04)}
 /* smoother feel */
 .card,.btn,.chip,.row,.hl-artist,.sel-item{transition:transform .16s ease, border-color .16s ease, background .16s ease, opacity .16s ease}
 </style>
+
+<script id="lib-filter-hook">
+(function(){
+  document.addEventListener('input',function(e){
+    if(e.target && e.target.id==='artistFilter'){ try{ if(typeof renderSel==='function') renderSel(); }catch(e){} }
+  });
+  document.addEventListener('change',function(e){
+    if(e.target && e.target.id==='songSort'){ try{ if(typeof renderSel==='function') renderSel(); }catch(e){} }
+  });
+})();
+</script>
 </body>
 </html>
