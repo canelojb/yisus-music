@@ -1598,6 +1598,21 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
         <div class="news-item"><b>Corrección aplicada</b><span>Se activó la clase <code>gx</code> en el arranque para que los estilos transparentes de estos temas permitan ver el fondo animado.</span></div>
       </div>
     </div>
+    <script>
+      (function(){
+        function playNewsBg(){
+          document.querySelectorAll('#p-news .news-bg').forEach(function(v){
+            if(!v) return;
+            v.muted=true; v.defaultMuted=true; v.setAttribute('muted','');
+            var p=v.play(); if(p&&p.catch) p.catch(function(){});
+          });
+        }
+        playNewsBg();
+        document.addEventListener('DOMContentLoaded',playNewsBg);
+        ['click','touchstart','keydown'].forEach(function(ev){ document.addEventListener(ev,playNewsBg,{passive:true}); });
+        document.addEventListener('visibilitychange',function(){ if(!document.hidden) playNewsBg(); });
+      })();
+    </script>
   </section>
 
   <!-- YISUS DISCOVERY -->
@@ -6983,7 +6998,7 @@ img,video,canvas,svg{max-width:100%} .page,.card,.panel,.box,.grid>*{min-width:0
  .ys-topbar{position:sticky!important;top:0!important;margin:0 -12px 14px!important;padding:10px 12px!important;min-height:58px!important;display:flex!important;align-items:center!important;gap:10px!important;background:rgba(6,8,7,.94)!important;backdrop-filter:blur(18px)!important;z-index:300!important;border-bottom:1px solid var(--line)!important}
  .ys-topbrand{font-size:13px!important;min-width:0!important}.ys-topbrand small,.ys-edition{display:none!important}.ys-topright{margin-left:auto!important;min-width:0!important}.ys-searchjump{padding:8px 10px!important;font-size:11px!important}.ys-searchjump kbd{display:none!important}
  .ys45-menu{width:38px;height:38px;flex:none;display:grid;place-items:center;border:1px solid var(--line2);border-radius:12px;background:var(--s2);color:var(--g);font-size:20px}
- .ys45-mobile-nav{position:fixed;left:7px;right:7px;bottom:calc(88px + env(safe-area-inset-bottom));height:58px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:4px;background:rgba(10,15,12,.96);border:1px solid var(--line2);border-radius:17px;z-index:280;box-shadow:0 8px 30px #0008;backdrop-filter:blur(18px)}
+ .ys45-mobile-nav{position:fixed;left:7px;right:7px;bottom:calc(88px + env(safe-area-inset-bottom));height:auto;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px;padding:4px;background:rgba(10,15,12,.96);border:1px solid var(--line2);border-radius:17px;z-index:280;box-shadow:0 8px 30px #0008;backdrop-filter:blur(18px)}
  .ys45-mobile-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;border-radius:11px;color:var(--mut);font-size:8px;font-weight:800;min-width:0;touch-action:manipulation;line-height:1.1}
  .ys45-mobile-nav button span:first-child{font-size:16px;line-height:1.1}.ys45-mobile-nav button.active{color:var(--g);background:var(--gbg)}
  .pbar{position:fixed!important;left:0!important;right:0!important;bottom:0!important;width:100%!important;min-height:80px!important;height:auto!important;display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;align-items:center!important;gap:3px 8px!important;padding:8px 11px calc(8px + env(safe-area-inset-bottom))!important;background:rgba(8,12,9,.98)!important;border-top:1px solid var(--gline)!important;box-shadow:0 -12px 38px #0009!important;z-index:400!important;}
@@ -7018,9 +7033,9 @@ img,video,canvas,svg{max-width:100%} .page,.card,.panel,.box,.grid>*{min-width:0
   if(!nav){nav=document.createElement('nav');nav.className='ys45-mobile-nav';document.body.appendChild(nav)}
   // Todas las secciones principales quedan visibles: ya no hay botón «Más» ni menú intermedio.
   var items=[
-   ['home','⌂','Inicio'],['search','⌕','Buscar'],['discover','✦','Discovery'],['sound','♫','Sonido'],
-   ['library','▤','Biblioteca'],['local','▣','Mi música'],['radar','◈','Radar'],['duel','🏆','Duelo'],
-   ['guess','🎧','Adivina'],['room','◉','Sala'],['ai','✧','Asistente'],['settings','⚙','Ajustes']
+   ['home','⌂','Inicio'],['news','✦','Novedades'],['search','⌕','Buscar'],['discover','✦','Discovery'],
+   ['sound','♫','Sonido'],['library','▤','Biblioteca'],['local','▣','Mi música'],['radar','◈','Radar'],
+   ['duel','🏆','Duelo'],['guess','🎧','Adivina'],['room','◉','Sala'],['ai','✧','Asistente'],['settings','⚙','Ajustes']
   ];
   nav.innerHTML=items.map(function(x){return '<button type="button" data-direct-page="'+x[0]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>'}).join('');
   if(side){side.classList.remove('mobile-open');if(window.matchMedia('(max-width: 760px)').matches){side.style.transform='translateX(-110%)';side.style.pointerEvents='none';side.style.visibility='hidden'}else{side.style.transform='';side.style.pointerEvents='';side.style.visibility=''}}
