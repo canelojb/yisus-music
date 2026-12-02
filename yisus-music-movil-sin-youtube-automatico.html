@@ -1538,21 +1538,99 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
       <div class="list" id="hqRecent" style="margin-top:10px"></div>
     </div>
 
-    <div class="srcgrid" style="margin-top:16px">
-      <div class="card">
-        <div class="chead"><h2>Escuchar desde</h2></div>
-        <div class="chips" id="sources"></div>
-        <h3>Según tu ánimo</h3>
-        <div class="chips" id="moods"></div>
-        <div class="tools"><button class="btn sm" id="bDaily"><i data-ic="flame"></i><span>Canción del día</span></button></div>
-      </div>
-      <div class="card">
-        <div class="chead"><h2>Filtro de canciones quemadas</h2></div>
-        <div class="burn">
-          <div class="heat"></div>
-          <input type="range" class="rng js-under" min="0" max="100" aria-label="Filtro de canciones quemadas">
-          <div class="ends"><span>Todo vale</span><span>Solo poco sonadas</span></div>
-          <div class="readout js-undertxt"></div>
+    <style>
+      #homeListen .hl-grid{display:grid;grid-template-columns:1.35fr .95fr;gap:16px;margin-top:16px}
+      #homeListen .hl-card{position:relative;overflow:hidden;border-radius:20px;border:1px solid rgba(var(--lt),.1);background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.02));padding:18px}
+      #homeListen .hl-k{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--g);font-weight:800;margin-bottom:6px}
+      #homeListen .hl-title{font-family:var(--fd,inherit);font-size:28px;line-height:1;letter-spacing:-.03em;margin:0}
+      #homeListen .hl-sub{color:var(--mut);font-size:13px;margin:6px 0 0;max-width:52ch}
+      #homeListen .hl-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:14px}
+      #homeListen .hl-badge{font-size:11px;padding:6px 10px;border-radius:999px;background:rgba(var(--rgb),.1);border:1px solid rgba(var(--rgb),.18);color:var(--g);white-space:nowrap}
+      #homeListen .hl-sec{margin-top:14px}
+      #homeListen .hl-sec h3{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:0 0 10px;font-weight:800}
+      #homeListen #sources.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;overflow:visible;padding:0}
+      #homeListen #sources .chip{flex-direction:column;align-items:flex-start!important;text-align:left!important;gap:4px;min-height:74px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.035);border:1px solid rgba(var(--lt),.1);transition:transform .18s,border-color .18s,background .18s,box-shadow .18s}
+      #homeListen #sources .chip span{font-size:14px;font-weight:800;line-height:1.2}
+      #homeListen #sources .chip small{font-size:11px;color:var(--mut);font-weight:700}
+      #homeListen #sources .chip:hover{transform:translateY(-2px);border-color:rgba(var(--rgb),.28);background:rgba(var(--rgb),.06)}
+      #homeListen #sources .chip.on{background:linear-gradient(145deg,rgba(var(--rgb),.18),rgba(var(--rgb),.06));border-color:rgba(var(--rgb),.45);box-shadow:0 10px 30px rgba(0,0,0,.12)}
+      #homeListen #sources .chip.on span{color:var(--g)}
+      #homeListen .hl-moods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+      #homeListen #moods.chips{display:contents;overflow:visible;padding:0}
+      #homeListen #moods .chip{min-height:64px;border-radius:16px;padding:12px;align-items:flex-start!important;text-align:left!important;justify-content:center;gap:3px;background:rgba(255,255,255,.03);border:1px solid rgba(var(--lt),.1);font-weight:800}
+      #homeListen #moods .chip small{font-size:11px;color:var(--mut);font-weight:700}
+      #homeListen #moods .chip:hover{transform:translateY(-2px);border-color:rgba(var(--rgb),.25)}
+      #homeListen #moods .chip.on{background:rgba(var(--rgb),.12);border-color:rgba(var(--rgb),.4);color:var(--g)}
+      #homeListen .hl-artists{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:none}
+      #homeListen .hl-artists::-webkit-scrollbar{display:none}
+      #homeListen .hl-artist{flex:0 0 112px;width:112px;border-radius:16px;padding:10px;border:1px solid rgba(var(--lt),.1);background:rgba(255,255,255,.03);cursor:pointer;text-align:left;transition:transform .18s,border-color .18s}
+      #homeListen .hl-artist:hover{transform:translateY(-2px);border-color:rgba(var(--rgb),.3)}
+      #homeListen .hl-artist .av{width:100%;aspect-ratio:1/1;border-radius:14px;background:#1a1f1b center/cover no-repeat;margin-bottom:8px;border:1px solid rgba(255,255,255,.06)}
+      #homeListen .hl-artist b{display:block;font-size:12px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+      #homeListen .hl-artist span{display:block;font-size:10px;color:var(--mut);margin-top:2px}
+      #homeListen .hl-daily{margin-top:14px;display:flex;gap:10px;flex-wrap:wrap}
+      #homeListen .hl-daily .btn{border-radius:12px}
+      #homeListen .burn{background:rgba(255,255,255,.03);border:1px solid rgba(var(--lt),.08);border-radius:16px;padding:14px;margin-top:8px}
+      #homeListen .burn .heat{height:10px;border-radius:999px;background:linear-gradient(90deg,#47dbff,#c6ff3d,#ffc44d,#ff6aa8);opacity:.9}
+      #homeListen .burn .rng{margin-top:10px;width:100%}
+      #homeListen .burn .ends{display:flex;justify-content:space-between;font-size:11px;color:var(--mut);margin-top:8px}
+      #homeListen .burn .readout{display:inline-flex;margin-top:10px;padding:6px 10px;border-radius:999px;background:rgba(var(--rgb),.08);border:1px solid rgba(var(--rgb),.18);color:var(--g);font-size:11px;font-weight:700}
+      @media(max-width:980px){#homeListen .hl-grid{grid-template-columns:1fr}}
+      @media(max-width:650px){#homeListen .hl-title{font-size:24px}#homeListen .hl-moods{grid-template-columns:repeat(2,minmax(0,1fr))}#homeListen #sources.chips{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    </style>
+    <div id="homeListen">
+      <div class="hl-grid">
+        <div class="hl-card srcgrid-card-main">
+          <div class="hl-head">
+            <div>
+              <div class="hl-k">Escuchar desde</div>
+              <h2 class="hl-title">Elige tu vibra</h2>
+              <p class="hl-sub">Empieza por una lista, un ánimo o uno de tus artistas más escuchados.</p>
+            </div>
+            <div class="hl-badge">Inicio inteligente</div>
+          </div>
+
+          <div class="hl-sec">
+            <h3>Tus listas</h3>
+            <div class="chips" id="sources"></div>
+          </div>
+
+          <div class="hl-sec">
+            <h3>Según tu ánimo</h3>
+            <div class="hl-moods">
+              <div class="chips" id="moods"></div>
+            </div>
+          </div>
+
+          <div class="hl-sec">
+            <h3>Tus artistas más escuchados</h3>
+            <div class="hl-artists" id="hlArtists"></div>
+          </div>
+
+          <div class="hl-daily">
+            <button class="btn sm" id="bDaily"><i data-ic="flame"></i><span>Canción del día</span></button>
+          </div>
+        </div>
+
+        <div class="hl-card">
+          <div class="hl-head">
+            <div>
+              <div class="hl-k">Control</div>
+              <h2 class="hl-title" style="font-size:24px">A tu manera</h2>
+              <p class="hl-sub">Filtra lo muy repetido para descubrir más.</p>
+            </div>
+          </div>
+          <div class="chead" style="margin-bottom:0"><h2 style="font-size:14px;margin:0">Filtro de canciones quemadas</h2></div>
+          <div class="burn">
+            <div class="heat"></div>
+            <input type="range" class="rng js-under" min="0" max="100" aria-label="Filtro de canciones quemadas">
+            <div class="ends"><span>Todo vale</span><span>Solo poco sonadas</span></div>
+            <div class="readout js-undertxt"></div>
+          </div>
+          <div class="hl-sec" style="margin-top:18px">
+            <h3>Tip rápido</h3>
+            <div style="font-size:13px;color:var(--mut);line-height:1.5">Toca un artista para buscarlo al instante, o elige un ánimo para que YISUS prepare la sesión.</div>
+          </div>
         </div>
       </div>
     </div>
@@ -15540,5 +15618,55 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
   });
 })();
 </script>
+
+<script id="home-listen-js">
+(function(){
+  function $(id){return document.getElementById(id)}
+  function esc(s){return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function renderHLArtists(){
+    var box=$('hlArtists'); if(!box||!window.S) return;
+    var hist=(S.hist||[]);
+    var map={};
+    hist.forEach(function(t){
+      var k=(t.artist||'').trim(); if(!k) return;
+      if(!map[k]) map[k]={name:k,art:t.art||t.cover||'',n:0};
+      map[k].n++;
+      if(!map[k].art && (t.art||t.cover)) map[k].art=t.art||t.cover;
+    });
+    var top=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.n-a.n}).slice(0,8);
+    box.innerHTML='';
+    if(!top.length){
+      box.innerHTML='<div style="color:var(--mut);font-size:13px;padding:8px 0">Escucha canciones y aquí aparecerán tus artistas favoritos.</div>';
+      return;
+    }
+    top.forEach(function(a){
+      var b=document.createElement('button');
+      b.type='button'; b.className='hl-artist'; b.title=a.name;
+      var art=a.art?('background-image:url("'+String(a.art).replace(/"/g,'&quot;')+'")'):'';
+      b.innerHTML='<div class="av" style="'+art+'"></div><b>'+esc(a.name)+'</b><span>'+a.n+' reproducción'+(a.n===1?'':'es')+'</span>';
+      b.onclick=function(){
+        try{
+          if(typeof goPage==='function') goPage('search');
+          var qin=document.getElementById('q');
+          if(qin){ qin.value=a.name; qin.dispatchEvent(new Event('input',{bubbles:true})); qin.focus(); }
+        }catch(e){}
+      };
+      box.appendChild(b);
+    });
+  }
+  document.addEventListener('DOMContentLoaded',function(){ renderHLArtists(); setInterval(renderHLArtists,5000); });
+})();
+</script>
+
+<style id="home-listen-override">
+body.gx #homeListen #sources.chips, body.gx #p-home #homeListen #sources.chips{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))!important;overflow:visible!important;flex-wrap:wrap!important;padding:0!important;gap:10px!important}
+body.gx #homeListen #moods.chips, body.gx #p-home #homeListen #moods.chips{display:contents!important;overflow:visible!important;flex-wrap:wrap!important;padding:0!important}
+body.gx #homeListen #sources .chip{flex-direction:column!important;align-items:flex-start!important;text-align:left!important;min-height:74px!important;padding:12px 14px!important;border-radius:16px!important;background:rgba(255,255,255,.035)!important}
+body.gx #homeListen #sources .chip.on{background:linear-gradient(145deg,rgba(var(--rgb),.18),rgba(var(--rgb),.06))!important;border-color:rgba(var(--rgb),.45)!important;color:inherit!important}
+body.gx #homeListen #moods .chip{min-height:64px!important;border-radius:16px!important;padding:12px!important;align-items:flex-start!important;text-align:left!important;background:rgba(255,255,255,.03)!important}
+body.gx #homeListen #moods .chip.on{background:rgba(var(--rgb),.12)!important;border-color:rgba(var(--rgb),.4)!important}
+body.gx #homeListen .hl-moods{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important}
+@media(max-width:650px){body.gx #homeListen .hl-moods{grid-template-columns:repeat(2,minmax(0,1fr))!important}body.gx #homeListen #sources.chips{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+</style>
 </body>
 </html>
