@@ -7188,7 +7188,7 @@ img,video,canvas,svg{max-width:100%} .page,.card,.panel,.box,.grid>*{min-width:0
   var items=[
    ['home','⌂','Inicio'],['news','✦','Novedades'],['search','⌕','Buscar'],['discover','✦','Discovery'],
    ['sound','♫','Sonido'],['library','▤','Biblioteca'],['local','▣','Mi música'],['radar','◈','Radar'],
-   ['duel','🏆','Duelo'],['guess','🎧','Adivina'],['room','◉','Sala'],['ai','✧','Asistente'],['settings','⚙','Ajustes']
+   ['duel','🏆','Duelo'],['guess','🎧','Adivina'],['room','◉','Sala'],['ai','✧','Asistente'],['profile','♙','Perfil'],['settings','⚙','Ajustes']
   ];
   nav.innerHTML=items.map(function(x){return '<button type="button" data-direct-page="'+x[0]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>'}).join('');
   if(side){side.classList.remove('mobile-open');if(window.matchMedia('(max-width: 760px)').matches){side.style.transform='translateX(-110%)';side.style.pointerEvents='none';side.style.visibility='hidden'}else{side.style.transform='';side.style.pointerEvents='';side.style.visibility=''}}
@@ -8525,6 +8525,7 @@ try{ensurePanel();restoreChat();renderAIDnaPanel()}catch(e){}
   ['room','◉','Sala','Escuchar juntos'],
   ['ai','✧','Asistente','Tu ADN musical'],
 
+  ['profile','♙','Perfil','Tu identidad'],
   ['settings','⚙','Ajustes','Tema y opciones']
  ];
  var PRIMARY=['home','news','search','library','ai'];
