@@ -1890,6 +1890,16 @@ input:focus,select:focus,textarea:focus{outline:none!important;border-color:#829
         <div id="weekWrap" class="hide" style="margin-top:10px"><canvas id="weekCv" width="1080" height="1350"></canvas><div class="tools"><button class="btn" id="weekDl"><span>Descargar PNG</span></button><button class="btn" id="weekShare"><span>Compartir</span></button></div></div>
       </div>
     </div>
+
+    <div class="card lib-block" style="margin-top:16px">
+      <div class="chead"><h2>Transferir a otro dispositivo</h2></div>
+      <p class="sub">Crea un código completo con tu perfil y todas tus listas. Pégalo en otro dispositivo para traer todo.</p>
+      <div class="tools">
+        <button class="btn primary" id="fullExportCode"><i data-ic="share"></i><span>Crear código completo</span></button>
+        <button class="btn" id="fullImportCode"><i data-ic="download"></i><span>Pegar código completo</span></button>
+      </div>
+      <p class="sub" style="margin-top:10px;font-size:12px">Incluye perfil, listas, artistas, canciones guardadas y ajustes principales.</p>
+    </div>
   </section>
 
   <!-- ASISTENTE -->
@@ -15917,6 +15927,120 @@ img{max-width:100%;height:auto}
   });
   document.addEventListener('change',function(e){
     if(e.target && e.target.id==='songSort'){ try{ if(typeof renderSel==='function') renderSel(); }catch(e){} }
+  });
+})();
+</script>
+
+<script id="full-transfer-js">
+(function(){
+  function $(id){return document.getElementById(id)}
+  function toastMsg(m){ try{ if(typeof toast==='function') toast(m); else alert(m); }catch(e){ alert(m); } }
+  function b64e(s){ return btoa(unescape(encodeURIComponent(s))); }
+  function b64d(s){ return decodeURIComponent(escape(atob(s))); }
+
+  function getProfile(){
+    try{ return JSON.parse(localStorage.getItem('yisus_profile_identity_v39')||'null'); }catch(e){ return null; }
+  }
+  function getST(){
+    try{ return JSON.parse(localStorage.getItem('yisus_studio_v1')||'null'); }catch(e){ return null; }
+  }
+
+  function buildBundle(){
+    return {
+      v:2,
+      t:Date.now(),
+      profile:getProfile(),
+      studio:getST(),
+      S: window.S || null,
+      theme: document.documentElement.getAttribute('data-theme') || null
+    };
+  }
+
+  function copyText(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){return true}).catch(function(){return false});
+    }
+    return Promise.resolve(false);
+  }
+
+  function showCodeModal(code){
+    var m=document.getElementById('modal'), c=document.getElementById('modalBody');
+    if(!m||!c){ prompt('Copia este código:', code); return; }
+    m.className='modal'; c.innerHTML='';
+    var h=document.createElement('h2'); h.textContent='Código completo de transferencia';
+    var p=document.createElement('p'); p.className='sub'; p.textContent='Copia este código y pégalo en el otro dispositivo en “Pegar código completo”.';
+    var ta=document.createElement('textarea'); ta.className='field'; ta.style.cssText='width:100%;min-height:180px;margin-top:10px;font-size:12px'; ta.value=code;
+    var row=document.createElement('div'); row.className='tools'; row.style.marginTop='10px';
+    var copy=document.createElement('button'); copy.className='btn primary'; copy.textContent='Copiar código';
+    copy.onclick=function(){ ta.select(); copyText(code).then(function(ok){ toastMsg(ok?'Código copiado':'Seleccionado, cópialo manualmente'); }); };
+    var close=document.createElement('button'); close.className='btn'; close.textContent='Cerrar';
+    close.onclick=function(){ m.className='modal hide'; };
+    row.appendChild(copy); row.appendChild(close);
+    c.appendChild(h); c.appendChild(p); c.appendChild(ta); c.appendChild(row);
+    ta.focus(); ta.select();
+  }
+
+  function applyBundle(bundle){
+    if(!bundle || typeof bundle!=='object') throw new Error('Código inválido');
+    if(bundle.profile) localStorage.setItem('yisus_profile_identity_v39', JSON.stringify(bundle.profile));
+    if(bundle.studio) localStorage.setItem('yisus_studio_v1', JSON.stringify(bundle.studio));
+    if(bundle.S) {
+      localStorage.setItem('yisus_selecciones_v1', JSON.stringify(bundle.S));
+      window.S = bundle.S;
+    }
+    if(bundle.theme) {
+      try{ document.documentElement.setAttribute('data-theme', bundle.theme); localStorage.setItem('theme', bundle.theme); }catch(e){}
+    }
+    try{ if(typeof renderAll==='function') renderAll(); }catch(e){}
+    try{ if(typeof renderProfile==='function') renderProfile(); }catch(e){}
+    try{ if(typeof paintProfile==='function') paintProfile(); }catch(e){}
+    try{ if(typeof renderQueue==='function') renderQueue(); }catch(e){}
+    try{ if(typeof renderHist==='function') renderHist(); }catch(e){}
+    toastMsg('Transferencia completada. Perfil y listas importados.');
+  }
+
+  async function exportFull(){
+    var bundle=buildBundle();
+    var code='YR2:'+b64e(JSON.stringify(bundle));
+    var ok=await copyText(code);
+    if(ok) toastMsg('Código completo copiado. Pégalo en el otro dispositivo.');
+    showCodeModal(code);
+  }
+
+  async function importFull(){
+    var m=document.getElementById('modal'), c=document.getElementById('modalBody');
+    if(!m||!c){
+      var code=prompt('Pega aquí el código completo (YR2:...)');
+      if(!code) return;
+      code=code.trim();
+      if(code.indexOf('YR2:')!==0){ toastMsg('Ese código no es de transferencia completa (YR2).'); return; }
+      if(!confirm('Esto importará el perfil y las listas del código en este dispositivo. ¿Continuar?')) return;
+      try{ applyBundle(JSON.parse(b64d(code.slice(4)))); }catch(e){ toastMsg('No se pudo importar: '+(e.message||e)); }
+      return;
+    }
+    m.className='modal'; c.innerHTML='';
+    var h=document.createElement('h2'); h.textContent='Pegar código completo';
+    var p=document.createElement('p'); p.className='sub'; p.textContent='Pega el código YR2 de tu otro dispositivo. Esto importará perfil y listas.';
+    var ta=document.createElement('textarea'); ta.className='field'; ta.placeholder='YR2:...'; ta.style.cssText='width:100%;min-height:180px;margin-top:10px;font-size:12px';
+    var row=document.createElement('div'); row.className='tools'; row.style.marginTop='10px';
+    var go=document.createElement('button'); go.className='btn primary'; go.textContent='Importar';
+    go.onclick=function(){
+      var code=(ta.value||'').trim();
+      if(code.indexOf('YR2:')!==0){ toastMsg('Ese código no es válido (debe empezar por YR2:).'); return; }
+      if(!confirm('Esto importará el perfil y las listas del código en este dispositivo. ¿Continuar?')) return;
+      try{ applyBundle(JSON.parse(b64d(code.slice(4)))); m.className='modal hide'; }catch(e){ console.error(e); toastMsg('No se pudo importar: '+(e.message||e)); }
+    };
+    var close=document.createElement('button'); close.className='btn'; close.textContent='Cancelar';
+    close.onclick=function(){ m.className='modal hide'; };
+    row.appendChild(go); row.appendChild(close);
+    c.appendChild(h); c.appendChild(p); c.appendChild(ta); c.appendChild(row);
+    ta.focus();
+  }
+
+  document.addEventListener('DOMContentLoaded',function(){
+    var ex=$('fullExportCode'), im=$('fullImportCode');
+    if(ex) ex.onclick=exportFull;
+    if(im) im.onclick=importFull;
   });
 })();
 </script>
