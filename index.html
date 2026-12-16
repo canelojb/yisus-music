@@ -2082,7 +2082,7 @@ body::after{opacity:.045!important;background-size:72px 72px!important}
       <div class="lib-panel">
         <div class="lib-k">Tu biblioteca</div>
         <h1 class="lib-title">Tu música</h1>
-        <p class="lib-sub">Tus canciones y artistas guardados en un solo lugar. Pon una canción y YISUS seguir? con recomendaciones automáticas.</p>
+        <p class="lib-sub">Tus canciones y artistas guardados en un solo lugar. Pon una canción y YISUS seguirá con recomendaciones automáticas.</p>
         <div class="lib-stats">
           <div class="lib-stat" style="display:none"><b id="libStatSels">0</b><span>Listas</span></div>
           <div class="lib-stat"><b id="libStatArts">0</b><span>Artistas</span></div>
@@ -2525,7 +2525,7 @@ S.opt=Object.assign({under:70,dj:true,vol:80,full:false,ytKey:'',aiKey:'',aiMode
 delete S.opt.mix;
 S.sels.forEach(function(s){s.moods=s.moods||[];s.seen=s.seen||[];s.w=s.w||{};s.songs=s.songs||[];s.artists=s.artists||[]});
   // Migración: unificar selecciones en una sola biblioteca (concepto tipo Spotify)
-  if(S.sels.length>1){
+  if(false&&S.sels.length>1){
     var base=S.sels[0];
     for(var mi=1;mi<S.sels.length;mi++){
       var other=S.sels[mi];
@@ -7676,13 +7676,13 @@ img,video,canvas,svg{max-width:100%} .page,.card,.panel,.box,.grid>*{min-width:0
   var side=document.querySelector('.side');
   var nav=document.querySelector('.ys45-mobile-nav');
   if(!nav){nav=document.createElement('nav');nav.className='ys45-mobile-nav';document.body.appendChild(nav)}
-  // Todas las secciones principales quedan visibles: ya no hay botón «Más» ni menú intermedio.
+  // Navegaci?n m?vil directa (iconos limpios)
   var items=[
-   ['home','⌂','Inicio'],['news','✦','Novedades'],['search','⌕','Buscar'],['discover','✦','Discovery'],
-   ['sound','♫','Sonido'],['library','▤','Biblioteca'],['local','▣','Mi música'],['radar','◈','Radar'],
-   ['duel','🏆','Duelo'],['guess','🎧','Adivina'],['room','◉','Sala'],['ai','✧','Asistente'],['profile','♙','Perfil'],['settings','⚙','Ajustes']
+   ['home','?','Inicio'],['search','?','Buscar'],['library','?','Biblioteca'],['discover','?','Descubrir'],
+   ['sound','?','Sonido'],['radar','?','Radar'],['duel','?','Duelos'],['guess','?','Adivina'],
+   ['room','?','Sala'],['ai','?','Asistente'],['profile','?','Perfil'],['settings','?','Ajustes']
   ];
-  nav.innerHTML=items.map(function(x){return '<button type="button" data-direct-page="'+x[0]+'"><span>'+x[1]+'</span><small>'+x[2]+'</small></button>'}).join('');
+  nav.innerHTML=items.map(function(x){return '<button type="button" data-direct-page="'+x[0]+'"><span class="ys45-ic">'+x[1]+'</span><small>'+x[2]+'</small></button>'}).join('');
   if(side){side.classList.remove('mobile-open');if(window.matchMedia('(max-width: 760px)').matches){side.style.transform='translateX(-110%)';side.style.pointerEvents='none';side.style.visibility='hidden'}else{side.style.transform='';side.style.pointerEvents='';side.style.visibility=''}}
   var menu=document.querySelector('.ys45-menu');if(menu)menu.style.display='none';
   var scrim=document.querySelector('.ys45-scrim');if(scrim)scrim.style.display='none';
@@ -16962,5 +16962,362 @@ html body.gx.yp .side>.brand .brand-copy b,html body.gx.yp .side>.brand .brand-c
 @media(max-width:900px){html body.gx .brand.brand-anim svg.lgo{width:48px!important;height:68px!important}}
 @media(prefers-reduced-motion:reduce){#gxIntro .gxi-mark{animation:none!important}}
 </style>
+
+<style id="yisusMobileFix">
+/* ===== Mobile fix (ajustes finales) ===== */
+@media(max-width:900px){
+  html body.gx .app{grid-template-columns:minmax(0,1fr)!important}
+  html body.gx .main{padding:16px 14px calc(110px + env(safe-area-inset-bottom))!important}
+  html body.gx .side{
+    position:fixed!important;left:0!important;top:0!important;bottom:0!important;
+    width:min(290px,86vw)!important;min-width:0!important;height:100dvh!important;
+    overflow-y:auto!important;overflow-x:hidden!important;z-index:150!important;
+    transform:translateX(-110%);transition:transform .24s ease!important;
+    padding:18px 14px calc(24px + env(safe-area-inset-bottom))!important;
+    background:rgba(8,10,14,.98)!important;
+  }
+  html body.gx .side.mobile-open{transform:translateX(0)!important}
+  html body.gx .side>.brand{display:flex!important}
+  html body.gx .nav{display:flex!important;flex-direction:column!important;overflow:visible!important;gap:2px!important}
+  html body.gx .nav button{width:100%!important;justify-content:flex-start!important}
+  html body.gx .nav button span,.nav-more-toggle span{display:inline!important}
+  html body.gx .sidefoot,html body.gx .mode-label,html body.gx #visualModes{display:block!important}
+  html body.gx .ys-topbar{position:static!important;top:auto!important;margin:0 0 14px!important;padding:12px 0!important;min-height:auto!important;flex-wrap:wrap;gap:10px}
+  html body.gx .ys-topbrand small{display:none!important}
+  html body.gx .ys-topright{width:100%;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  html body.gx .ys-edition{display:none!important}
+  html body.gx .ys-searchjump{min-width:0;flex:1}
+  html body.gx .yp-top{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center}
+  html body.gx .yp-search{grid-column:1/-1;order:3;min-width:0;width:100%}
+  html body.gx .yp-notif{order:2;justify-self:end}
+  html body.gx .yp-user{order:1}
+  html body.gx #p-home>.hero{grid-template-columns:minmax(0,1fr)!important;gap:18px!important;padding:18px!important;min-height:0!important}
+  html body.gx #p-home .hcover{max-width:240px!important;width:100%!important;height:auto!important;aspect-ratio:1!important;margin:0 auto!important}
+  html body.gx .hinfo{max-width:none!important}
+  html body.gx .hero-title-wrap{gap:10px}
+  html body.gx .hact{gap:8px}
+  html body.gx .hact .btn{flex:1 1 calc(50% - 8px);justify-content:center}
+  html body.gx #hStart{flex-basis:100%}
+  html body.gx .gx-quick{grid-template-columns:1fr!important}
+  html body.gx .aimix-card{flex-direction:column;align-items:flex-start}
+  html body.gx .aimix-card>.btn{width:100%;justify-content:center}
+  html body.gx .yp-pl-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+  html body.gx .main{padding:12px 12px calc(118px + env(safe-area-inset-bottom))!important}
+  html body.gx #p-home>.hero{padding:14px!important;gap:14px!important}
+  html body.gx #p-home .hcover{max-width:200px!important}
+  html body.gx .hinfo h1{font-size:30px!important;line-height:1.08!important}
+  html body.gx .hartist{font-size:14px!important}
+  html body.gx .why{font-size:13px!important}
+  html body.gx .hero-ymark{width:28px;height:40px}
+  html body.gx .pbar{grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding:10px 10px calc(10px + env(safe-area-inset-bottom))!important}
+  html body.gx .pmid{min-width:0!important}
+  html body.gx .pright{display:none!important}
+  html body.gx .ptxt b{font-size:12px!important}
+  html body.gx .ptxt span{font-size:10px!important}
+  html body.gx .pseek span{font-size:10px}
+  html body.gx .playbtn{width:42px;height:42px}
+  html body.gx .yp-pl-grid{grid-template-columns:1fr 1fr!important;gap:10px}
+  html body.gx .aimix-copy h2{font-size:22px}
+  html body.gx .yp-sh h2{font-size:20px}
+}
+@media(max-width:390px){
+  html body.gx .yp-pl-grid{grid-template-columns:1fr!important}
+  html body.gx .hact .btn{flex-basis:100%}
+}
+</style>
+<style id="yisus-v2-css">
+/* ===== YISUS v2: móvil + listas en biblioteca ===== */
+html body.gx #ypPlaylists{display:none!important}
+.ys-lists{margin-top:16px}
+.ys-lists .chead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.ys-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;margin-top:12px}
+.ys-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:10px;border-radius:18px;background:rgba(255,255,255,.04);border:1px solid rgba(168,85,247,.16);cursor:pointer;text-align:left;color:inherit;min-width:0;transition:transform .18s,border-color .18s,background .18s}
+.ys-card:hover{transform:translateY(-2px);border-color:rgba(168,85,247,.5);background:rgba(168,85,247,.08)}
+.ys-card.on{border-color:#a855f7;background:rgba(168,85,247,.14);box-shadow:0 0 0 1px #a855f7 inset}
+.ys-cv{position:relative;aspect-ratio:1;border-radius:13px;background:linear-gradient(135deg,#1a0b33,#5b21b6 55%,#a855f7) center/cover;display:grid;place-items:center;overflow:hidden}
+.ys-cv.mos{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:0}
+.ys-cv.mos i{background:center/cover;display:block}
+.ys-cv svg{width:38%;height:38%;fill:none;stroke:#fff;stroke-width:1.8;opacity:.9}
+.ys-play{position:absolute;right:8px;bottom:8px;width:38px;height:38px;border-radius:50%;border:0;background:#a855f7;color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(124,58,237,.5);cursor:pointer}
+.ys-play svg{width:16px;height:16px;fill:#fff;stroke:none}
+.ys-meta{display:flex;align-items:center;gap:6px;min-width:0}
+.ys-meta div{min-width:0;flex:1}
+.ys-meta b{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ys-meta small{display:block;color:var(--mut);font-size:11px;margin-top:2px}
+.ys-mini{width:28px;height:28px;border-radius:9px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--mut);cursor:pointer;font-size:13px;line-height:1;flex:none}
+.ys-mini:hover{color:#fff;border-color:#a855f7}
+.ys-new .ys-cv{background:rgba(255,255,255,.03);border:1.5px dashed rgba(168,85,247,.5)}
+#ysPick{position:fixed;inset:0;z-index:99999;display:none;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+#ysPick.on{display:flex}
+#ysPick .box{width:min(480px,100%);max-height:78vh;overflow:auto;background:#0d0a16;border:1px solid rgba(168,85,247,.3);border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+#ysPick h3{margin:0 0 4px;font-size:16px}
+#ysPick p{margin:0 0 12px;color:var(--mut);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ysPick .it{display:flex;align-items:center;gap:12px;width:100%;padding:11px 10px;border-radius:14px;background:transparent;border:0;color:inherit;cursor:pointer;text-align:left;font-size:14px}
+#ysPick .it:hover{background:rgba(168,85,247,.1)}
+#ysPick .ck{width:22px;height:22px;border-radius:7px;border:1.5px solid rgba(255,255,255,.3);display:grid;place-items:center;font-size:13px;flex:none}
+#ysPick .it.on .ck{background:#a855f7;border-color:#a855f7;color:#fff}
+#ysPick .it small{margin-left:auto;color:var(--mut)}
+#ysPick .done{margin-top:10px;width:100%}
+@media(min-width:901px){#ysPick{align-items:center}#ysPick .box{border-radius:22px}}
+
+@media(max-width:900px){
+  html body.gx.yp footer.pbar{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-areas:"now ctl" "seek seek"!important;
+    align-items:center!important;gap:4px 10px!important;
+    padding:8px 12px calc(8px + env(safe-area-inset-bottom))!important;
+    height:auto!important;min-height:0!important}
+  html body.gx .pbar .pnow{grid-area:now;min-width:0!important;display:flex!important;align-items:center;gap:10px}
+  html body.gx .pbar .pcov{width:44px!important;height:44px!important;flex:none!important;border-radius:10px!important}
+  html body.gx .pbar .ptxt{min-width:0!important;flex:1!important}
+  html body.gx .pbar .ptxt b,html body.gx .pbar .ptxt span{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;max-width:100%!important}
+  html body.gx .pbar .pmid{display:contents!important}
+  html body.gx .pbar .pctrl{grid-area:ctl;display:flex!important;align-items:center;gap:6px!important;width:auto!important}
+  html body.gx .pbar #bDis,html body.gx .pbar #bParty,html body.gx .pbar #bPrev{display:none!important}
+  html body.gx .pbar #bSave{flex:none}
+  html body.gx .pbar .playbtn{width:42px!important;height:42px!important;flex:none!important}
+  html body.gx .pbar .pseek{grid-area:seek;display:flex!important;align-items:center;gap:8px;width:100%!important;min-width:0!important}
+  html body.gx .pbar .pseek input{flex:1;min-width:0;width:auto!important}
+  html body.gx .pbar .pright{display:none!important}
+  html body.gx .ys45-mobile-nav{bottom:calc(98px + env(safe-area-inset-bottom))!important;height:54px!important;display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:2px!important;padding:4px!important;left:8px!important;right:8px!important;overflow:hidden!important}
+  html body.gx .ys45-mobile-nav button{flex:none!important;width:auto!important;min-width:0!important;height:100%!important;font-size:9px!important;padding:0!important}
+  html body.gx .ys45-mobile-nav{transform:none!important;width:auto!important}
+  html body.gx .pbar .pseek input.rng,html body.gx .pbar #seek{height:6px!important;min-height:0!important;padding:0!important;margin:0!important;border-radius:6px!important;align-self:center}
+  html body.gx .gx-quick{grid-auto-flow:row!important;grid-auto-columns:auto!important;overflow:visible!important;scroll-snap-type:none!important;height:auto!important;align-items:stretch!important;grid-template-rows:none!important;grid-auto-rows:auto!important}
+  html body.gx .gx-quick-wrap{height:auto!important;overflow:visible!important}
+  html body.gx .gx-quick .gx-q{height:auto!important;min-height:0!important;aspect-ratio:auto!important;max-height:none!important;min-height:62px!important}
+  html body.gx .gx-q b{font-size:13px!important;line-height:1.2!important}
+  html body.gx .gx-q small{font-size:11px!important;line-height:1.25!important}
+  html body.gx .main{padding:12px 12px calc(176px + env(safe-area-inset-bottom))!important}
+  html body.gx #toast,html body.gx #undoBar{bottom:calc(168px + env(safe-area-inset-bottom))!important}
+  html body.gx #p-home #hero{display:flex!important;flex-direction:column!important;grid-template-columns:none!important;gap:14px!important;padding:16px!important;min-height:0!important;overflow:hidden}
+  html body.gx #p-home #hero .hcover{order:-1;width:min(220px,62vw)!important;max-width:none!important;height:auto!important;aspect-ratio:1!important;margin:0 auto!important}
+  html body.gx #p-home #hero .hinfo{width:100%!important;max-width:none!important;min-width:0!important}
+  html body.gx #p-home #hero .hinfo h1,html body.gx #p-home #hero .hero-title-wrap h1{font-size:clamp(22px,7vw,30px)!important;line-height:1.1!important;word-break:normal!important;overflow-wrap:anywhere}
+  html body.gx #p-home #hero .hero-ymark{display:none!important}
+  html body.gx #p-home #hero .kick,html body.gx #p-home #hero #kicker{font-size:10px!important;letter-spacing:.12em!important}
+  html body.gx #p-home #hero .hact{display:grid!important;grid-template-columns:1fr 1fr!important;gap:8px!important}
+  html body.gx #p-home #hero .hact .btn{width:100%!important;min-width:0!important;justify-content:center;padding:10px 8px!important;font-size:12px!important;white-space:normal!important;text-align:center}
+  html body.gx #p-home #hero #hStart{grid-column:1/-1}
+  html body.gx .gx-quick{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+  html body.gx .gx-quick .gx-q{min-width:0!important;padding:12px 10px!important}
+  html body.gx .gx-quick .gx-q *{white-space:normal!important;overflow-wrap:anywhere}
+  html body.gx .ys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body.gx #p-library .lib-hero-actions .btn{flex:1 1 calc(50% - 8px);justify-content:center}
+}
+#p-library .lib-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+
+</style>
+<script id="yisus-v2-js">
+(function(){
+'use strict';
+var $=function(i){return document.getElementById(i)};
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function g(n){try{return (0,eval)(n)}catch(e){return undefined}}
+
+/* ================= CANCIONES PARECIDAS ================= */
+var nextHead=null,nextAt=0,nextEmpty=false,navUntil=0;
+var _next=window.next,_prev=window.prev,_play=window.play,_view=window.view,_gather=window.gather,_score=window.score;
+window.next=function(){nextHead=(window.queue&&queue[0])||null;nextEmpty=!nextHead;nextAt=Date.now();return _next.apply(this,arguments)};
+window.prev=function(){navUntil=Date.now()+5000;return _prev.apply(this,arguments)};
+
+function canSeed(t){
+  if(!t||t._local||t._q||!t.id||!t.artistId)return false;
+  if(Date.now()<navUntil)return false;
+  if(t===nextHead||(nextEmpty&&Date.now()-nextAt<8000))return false;
+  if(typeof gameMode!=='undefined'&&gameMode)return false;
+  if(typeof localMode!=='undefined'&&localMode)return false;
+  if(typeof favoriteListMode!=='undefined'&&favoriteListMode)return false;
+  if(typeof roomRole!=='undefined'&&roomRole==='guest')return false;
+  if(over&&!over.seed)return false;
+  if(over&&over.seed&&String(over.seed.id)===String(t.id))return false;
+  return true;
+}
+window.play=function(t){
+  var r=_play.apply(this,arguments);
+  try{
+    if(canSeed(t)){
+      over={seed:t,name:'Parecidas a «'+(t.title||'esta canción')+'»'};
+      queue=[];
+      try{toast('Buscando canciones parecidas a «'+t.title+'»…')}catch(e){}
+      refill();
+    }
+  }catch(e){console.warn('YISUS similar:',e)}
+  return r;
+};
+window.view=function(){
+  if(over&&over.seed){var v=merge(S.sels,over.name);v.seedTrack=over.seed;return v}
+  return _view.apply(this,arguments);
+};
+window.score=function(t,v){return _score(t,v)+(t._sim||0)*1.6};
+
+function one(path){return jp(path,{}).then(function(d){return d&&!d.error?d:null}).catch(function(){return null})}
+function ovl(a,b){var n=0;a.forEach(function(x){if(b.indexOf(x)>=0)n++});return n}
+function bpmNear(a,b){
+  if(!a||!b)return 0;
+  var d=Math.min(Math.abs(a-b),Math.abs(a-b*2),Math.abs(a*2-b));
+  return Math.max(0,1-d/25);
+}
+async function simGather(v){
+  var seed=over.seed,aid=seed.artistId,sid=seed.id,sname=seed.title,all=new Map();
+  var sterms=dnaTerms(seed),sRank=seed.rank||0;
+  function add(list,sim,why){
+    list.forEach(function(t){
+      if(!t||String(t.id)===String(sid))return;
+      if(why)t.why=why;
+      t._q=1;
+      var old=all.get(t.id);
+      var s=sim+0.5*ovl(dnaTerms(t),sterms);
+      if(sRank&&t.rank){var ratio=Math.min(sRank,t.rank)/Math.max(sRank,t.rank);s+=0.5*ratio}
+      if(!old||(old._sim||0)<s){t._sim=s;all.set(t.id,t)}
+    });
+  }
+  var base=await Promise.all([
+    one('/track/'+sid),
+    safe(jp('/artist/'+aid+'/radio',{limit:40})),
+    safe(jp('/artist/'+aid+'/related',{limit:30})),
+    safe(jp('/artist/'+aid+'/top',{limit:25}))
+  ]);
+  var td=base[0],radio=base[1],related=base[2],tops=base[3];
+  if(radio===null&&related===null&&tops===null){netErr();return []}
+  var sbpm=td&&td.bpm||seed.bpm||0,relIds={};
+  if(radio)add(tagged(radio,'Suena parecido a «'+sname+'»'),2.2);
+  if(tops)add(tagged(tops,'Más de '+seed.artist),1.0);
+  var jobs=[];
+  if(td&&td.album&&td.album.id)jobs.push(safe(jp('/album/'+td.album.id+'/tracks',{limit:30})).then(function(r){if(r)add(tagged(r,'Del mismo disco que «'+sname+'»',td.album.cover_big||td.album.cover_medium||''),1.3)}));
+  if(td&&td.contributors)td.contributors.filter(function(c){return String(c.id)!==String(aid)}).slice(0,2).forEach(function(c){
+    relIds[c.id]=1;jobs.push(safe(jp('/artist/'+c.id+'/top',{limit:15})).then(function(r){if(r)add(tagged(r,'Colabora con '+seed.artist),1.5)}));
+  });
+  if(related){
+    var capF=capFans(),pool=related.filter(function(a){return (a.nb_fan||0)<=capF});
+    if(pool.length<4)pool=related;
+    pool.slice(0,9).forEach(function(a,i){
+      relIds[a.id]=1;
+      jobs.push(safe(jp('/artist/'+a.id+'/top',{limit:14})).then(function(r){if(r)add(tagged(r,'Artista parecido a '+seed.artist),1.7-i*0.07)}));
+    });
+  }
+  await Promise.all(jobs);
+  /* canciones de TODAS tus listas */
+  var listSongs=[];
+  S.sels.forEach(function(s){s.songs.forEach(function(t){
+    if(String(t.id)===String(sid))return;
+    var sc=Math.random()*1.2+(relIds[t.artistId]?2:0)+(String(t.artistId)===String(aid)?1.5:0)+ovl(dnaTerms(t),sterms)*.6+(v.w[t.artistId]||0)*.2;
+    listSongs.push({t:t,s:sc,name:s.name});
+  })});
+  listSongs.sort(function(a,b){return b.s-a.s});
+  var seenL={},pick=[];
+  listSongs.forEach(function(x){if(pick.length<3&&!seenL[x.t.id]&&!(v.seen||[]).some(function(i){return String(i)===String(x.t.id)})){seenL[x.t.id]=1;pick.push(x)}});
+  var lres=await Promise.all(pick.map(function(x){return one('/track/'+x.t.id).then(function(d){
+    if(!d)return;var tt=tagged([d],'De tu lista «'+x.name+'»')[0];if(!tt)return;
+    tt._list=1;add([tt],3.2);tt._sim=3.8+Math.min(x.s,4)*.15;
+  })}));
+  /* BPM: los mejores candidatos se afinan por tempo */
+  var top=Array.from(all.values()).sort(function(a,b){return b._sim-a._sim}).slice(0,14);
+  await Promise.all(top.map(function(t){return one('/track/'+t.id).then(function(d){
+    if(!d)return;
+    if(d.preview)t.preview=d.preview;
+    if(d.bpm){t.bpm=d.bpm;if(sbpm)t._sim+=1.2*bpmNear(sbpm,d.bpm)}
+    if(d.release_date&&td&&td.release_date){var dy=Math.abs(+d.release_date.slice(0,4)-+td.release_date.slice(0,4));t._sim+=0.5*Math.max(0,1-dy/8)}
+  })}));
+  return Array.from(all.values());
+}
+window.gather=async function(v){
+  if(over&&over.seed)return simGather(v);
+  var r=await _gather.apply(this,arguments);
+  (r||[]).forEach(function(t){t._q=1});
+  return r;
+};
+
+/* ================= LISTAS EN BIBLIOTECA ================= */
+var PLAY='<svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>';
+var NOTE='<svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>';
+function isImg(a){return typeof a==='string'&&/^(https?:|data:)/.test(a)}
+function cover(s){
+  var arts=[];s.songs.forEach(function(t){if(isImg(t.art)&&arts.indexOf(t.art)<0)arts.push(t.art)});
+  if(arts.length>=4){return '<div class="ys-cv mos">'+arts.slice(0,4).map(function(a){return '<i style="background-image:url(&quot;'+esc(a)+'&quot;)"></i>'}).join('')+'</div>'}
+  if(arts.length)return '<div class="ys-cv" style="background-image:url(&quot;'+esc(arts[0])+'&quot;)"></div>';
+  return '<div class="ys-cv">'+NOTE+'</div>';
+}
+function mount(){
+  var lib=$('p-library');if(!lib||$('ysLists'))return;
+  var anchor=lib.querySelector('.lib-main-grid');if(!anchor)return;
+  var sec=document.createElement('section');sec.className='card ys-lists';sec.id='ysLists';
+  sec.innerHTML='<div class="chead"><h2>Tus listas</h2><button class="btn sm primary" id="ysNewList" type="button">+ Nueva lista</button></div><p class="sub">Crea tus listas y añade canciones con el corazón. Cuando pongas cualquier canción, las parecidas saldrán de internet y también de todas tus listas.</p><div class="ys-grid" id="ysGrid"></div>';
+  anchor.parentNode.insertBefore(sec,anchor);
+  $('ysNewList').onclick=newList;
+  var st=$('libStatSels');if(st&&st.parentNode)st.parentNode.style.display='';
+  var nb=$('newSel');if(nb)nb.style.display='';
+  /* quitar lo escondido de que solo había una lista */
+  var ts=$('targetSel');if(ts&&ts.parentNode){ts.parentNode.style.display=''}
+}
+function newList(){
+  var n=prompt('Nombre de la nueva lista (por ejemplo: Gym, Fiesta, Para dormir)');
+  if(!n||!n.trim())return null;
+  var s=newSel(n.trim().slice(0,40));S.sels.push(s);S.cur=s.id;try{addXP(3)}catch(e){}save();renderAll();return s;
+}
+function renderYs(){
+  mount();var grid=$('ysGrid');if(!grid)return;
+  grid.innerHTML='';
+  S.sels.forEach(function(s){
+    var d=document.createElement('div');d.className='ys-card'+(s.id===S.cur?' on':'');d.tabIndex=0;
+    d.innerHTML='<div style="position:relative">'+cover(s)+'<button class="ys-play" type="button" title="Reproducir «'+esc(s.name)+'»" aria-label="Reproducir">'+PLAY+'</button></div>'+
+      '<div class="ys-meta"><div><b>'+esc(s.name)+'</b><small>'+s.songs.length+(s.songs.length===1?' canción':' canciones')+'</small></div><button class="ys-mini ren" type="button" title="Renombrar">✎</button><button class="ys-mini del" type="button" title="Borrar">✕</button></div>';
+    d.onclick=function(){S.cur=s.id;save();renderAll();var m=document.querySelector('#p-library .lib-main-grid');if(m&&m.scrollIntoView)m.scrollIntoView({behavior:'smooth',block:'start'})};
+    d.querySelector('.ys-play').onclick=function(e){e.stopPropagation();S.cur=s.id;save();if(s.songs.length)playSavedList(false,s.id);else{toast('Esta lista está vacía. Añade canciones desde Buscar.');}renderAll()};
+    d.querySelector('.ren').onclick=function(e){e.stopPropagation();var n=prompt('Nuevo nombre',s.name);if(n&&n.trim()){s.name=n.trim().slice(0,40);save();renderAll()}};
+    d.querySelector('.del').onclick=function(e){e.stopPropagation();
+      if(S.sels.length<2){toast('Tiene que quedar al menos una lista');return}
+      if(confirm('¿Borrar la lista «'+s.name+'»?')){S.sels=S.sels.filter(function(x){return x.id!==s.id});if(S.cur===s.id)S.cur=S.sels[0].id;save();renderAll()}};
+    grid.appendChild(d);
+  });
+  var nw=document.createElement('button');nw.type='button';nw.className='ys-card ys-new';
+  nw.innerHTML='<div class="ys-cv"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></div><div class="ys-meta"><div><b>Nueva lista</b><small>Crear</small></div></div>';
+  nw.onclick=newList;grid.appendChild(nw);
+  var c=S.sels.length,st=$('libStatSels');if(st)st.textContent=c;
+}
+['renderSels','renderAll','goPage'].forEach(function(n){
+  var o=window[n];if(typeof o!=='function')return;
+  window[n]=function(){var r=o.apply(this,arguments);try{renderYs()}catch(e){console.warn(e)}return r};
+});
+var _rs=window.renderSel;
+window.renderSel=function(){var r=_rs.apply(this,arguments);try{var s=sel(),t=$('songTitle');if(t)t.textContent='Canciones de «'+s.name+'» ('+s.songs.length+')';var a=$('artTitle');if(a)a.textContent='Artistas de «'+s.name+'» ('+s.artists.length+')'}catch(e){}return r};window.renderSel.__filt=true;
+
+/* selector "añadir a lista" */
+var pickTrack=null;
+function pickBox(){
+  var p=$('ysPick');if(p)return p;
+  p=document.createElement('div');p.id='ysPick';p.innerHTML='<div class="box"></div>';document.body.appendChild(p);
+  p.onclick=function(e){if(e.target===p)p.classList.remove('on')};return p;
+}
+function openPick(t){
+  pickTrack=t;var p=pickBox(),b=p.firstChild;
+  function draw(){
+    var h='<h3>Añadir a una lista</h3><p>'+esc(t.title)+' · '+esc(t.artist)+'</p>';
+    S.sels.forEach(function(s){
+      var on=s.songs.some(function(x){return String(x.id)===String(t.id)});
+      h+='<button class="it'+(on?' on':'')+'" data-id="'+esc(s.id)+'" type="button"><span class="ck">'+(on?'✓':'')+'</span><span>'+esc(s.name)+'</span><small>'+s.songs.length+'</small></button>';
+    });
+    h+='<button class="it" data-new="1" type="button"><span class="ck">+</span><span>Nueva lista</span></button><button class="btn primary done" type="button">Listo</button>';
+    b.innerHTML=h;
+    b.querySelectorAll('.it[data-id]').forEach(function(x){x.onclick=function(){
+      var s=S.sels.filter(function(y){return y.id===x.getAttribute('data-id')})[0];
+      _toggle(t,s);draw();
+    }});
+    b.querySelector('.it[data-new]').onclick=function(){var s=newList();if(s){_toggle(t,s);draw()}};
+    b.querySelector('.done').onclick=function(){p.classList.remove('on')};
+  }
+  draw();p.classList.add('on');
+}
+var _toggle=window.toggleSave;
+window.toggleSave=function(t,forceSel){
+  if(!forceSel&&t&&!t._local&&S.sels.length>1){openPick(t);return}
+  return _toggle.apply(this,arguments);
+};
+setTimeout(function(){try{renderYs()}catch(e){}},300);
+})();
+
+</script>
 </body>
 </html>
