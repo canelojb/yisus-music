@@ -1741,6 +1741,7 @@ body::after{opacity:.045!important;background-size:72px 72px!important}
 
 <main class="main" id="main">
   <header class="yp-top" aria-label="YISUS MUSIC">
+    <div class="yp-mbrand" aria-hidden="false"><span class="yp-mbrand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span><span class="yp-mbrand-name">YISUS <b>MUSIC</b></span></div>
     <div class="ys-topbrand" hidden></div><div class="ys-topright" hidden></div>
     <label class="yp-search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="ypSearch" type="search" placeholder="Busca tu canción, artista o playlist..." autocomplete="off" aria-label="Buscar"><kbd>Ctrl + K</kbd></label>
@@ -16406,6 +16407,18 @@ html body.gx.yp .sidefoot .streak:empty,html body.gx.yp .sidefoot .ys-themefoot{
 /* ---------- cabecera ---------- */
 .yp-top{position:sticky;top:0;z-index:70;display:flex;align-items:center;gap:16px;padding:16px 0 14px;margin:0 -2px;background:linear-gradient(180deg,#05050a 72%,rgba(5,5,10,0))}
 .yp-top .ys-topbrand,.yp-top .ys-topright{display:none!important}
+.yp-mbrand{display:none;align-items:center;gap:10px;min-width:0}
+.yp-mbrand-mark{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,rgba(var(--rgb),.30),rgba(var(--rgb),.08));border:1px solid rgba(var(--rgb),.38);color:rgb(var(--lt));box-shadow:0 10px 28px rgba(var(--rgb),.20),inset 0 1px 0 rgba(255,255,255,.14);flex:none}
+.yp-mbrand-mark svg{width:20px;height:20px}
+.yp-mbrand-name{font-family:var(--fd);font-size:16px;font-weight:800;letter-spacing:.14em;color:#fff;white-space:nowrap;text-shadow:0 0 24px rgba(var(--rgb),.18)}
+.yp-mbrand-name b{color:rgb(var(--lt));font-weight:800}
+@media(max-width:900px){
+  .yp-mbrand{display:flex;order:0;flex:1 1 auto}
+  .yp-top{flex-wrap:wrap;gap:10px 12px;padding:12px 0 10px}
+  .yp-search{order:10;flex:1 1 100%;height:46px}
+  .yp-bell{order:1}
+  .yp-user{order:2}
+}
 .yp-search{flex:1;min-width:0;display:flex;align-items:center;gap:14px;height:52px;padding:0 14px 0 20px;border-radius:999px;background:#0d0b15;border:1px solid rgba(255,255,255,.11);transition:border-color .2s,box-shadow .2s}
 .yp-search:focus-within{border-color:rgba(var(--rgb),.7);box-shadow:0 0 0 4px rgba(var(--rgb),.14)}
 .yp-search>svg{width:24px;height:24px;flex:none;color:#e5e1f2}
@@ -17112,6 +17125,7 @@ html body.gx #ypPlaylists{display:none!important}
   html body.gx .ys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   html body.gx #p-library .lib-hero-actions .btn{flex:1 1 calc(50% - 8px);justify-content:center}
 }
+@media(max-width:900px){html body.gx.yp .yp-mbrand{display:flex!important}}
 #p-library .lib-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 
 </style>
