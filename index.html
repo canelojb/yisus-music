@@ -2631,6 +2631,8 @@ function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=c
 function shuffle(a){return a.map(function(x){return [Math.random(),x]}).sort(function(p,q){return p[0]-q[0]}).map(function(x){return x[1]})}
 function cssUrl(u){return /^https?:\/\//.test(u||'')?'url("'+String(u).replace(/["\\()\s]/g,encodeURIComponent)+'")':'none'}
 function bg(node,u){node.style.backgroundImage=cssUrl(u)}
+var LOGO_COVER='data:image/svg+xml;utf8,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="715 225 490 510"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7c2cff"/><stop offset="48%" stop-color="#b13cff"/><stop offset="100%" stop-color="#ff3bd4"/></linearGradient><radialGradient id="bg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#2a1145"/><stop offset="1" stop-color="#0a0710"/></radialGradient></defs><rect width="1920" height="1200" fill="url(#bg)"/><g transform="translate(0,20)"><path d="M735 245 H845 L960 525 L1075 245 H1185 L1015 690 H905 Z" fill="url(#g)"/><rect x="930" y="500" width="60" height="215" fill="url(#g)"/></g></svg>');
+function setCover(node,u){ if(!node) return; var logo=!u; node.classList.toggle('ys-logo-cover',logo); node.style.backgroundImage=logo?('url("'+LOGO_COVER+'")'):cssUrl(u); node.style.backgroundSize=logo?'cover':'cover'; node.style.backgroundPosition='center'; }
 function ymd(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function fmt(s){s=Math.floor(s||0);if(!isFinite(s))s=0;return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 
@@ -3352,13 +3354,13 @@ $('openAIMix').onclick=openAIMix;
 function paintNow(t){
   $('title').textContent=t.title;$('artist').textContent=t.artist;
   $('why').textContent=t.why||('YISUS DNA · afinidad aprendida: '+dnaSummary());$('kicker').textContent='Sonando ahora desde '+viewLabel();
-  bg($('art'),t.art);$('hero').style.setProperty('--cover',cssUrl(t.art));
-  bg($('bCover'),t.art);$('bTitle').textContent=t.title;$('bArtist').textContent=t.artist;
+  setCover($('art'),t.art);$('hero').style.setProperty('--cover',t.art?cssUrl(t.art):'none');
+  setCover($('bCover'),t.art);$('bTitle').textContent=t.title;$('bArtist').textContent=t.artist;
   var b=$('badges');b.innerHTML='';b.appendChild(popPill(t));
   var e=el('span','pill',''),eg=el('span','pill','');e.id='engChip';b.appendChild(e);
   ['hSave','hDis','hRadio','hLyr'].forEach(function(i){$(i).classList.remove('hide')});$('hStart').classList.add('hide');
   $('hlink').classList.remove('hide');$('yt').href='https://www.youtube.com/results?search_query='+encodeURIComponent(t.artist+' '+t.title);
-  $('ptitle').textContent=t.title;$('partist').textContent=t.artist;bg($('pcover'),t.art);$('party').style.setProperty('--pc',cssUrl(t.art));
+  $('ptitle').textContent=t.title;$('partist').textContent=t.artist;setCover($('pcover'),t.art);$('party').style.setProperty('--pc',t.art?cssUrl(t.art):'none');
   var nx=(window.queue&&queue[0])?queue[0]:null;
   var pu=$('pNextUp'); if(pu) pu.textContent=nx?('Siguiente: '+nx.title+' — '+nx.artist):'';
   document.title=t.title+' · YISUS MUSIC';
@@ -17213,6 +17215,7 @@ html body.gx.yp .side>.brand .brand-copy b,html body.gx.yp .side>.brand .brand-c
 </style>
 <style id="yisus-v2-css">
 
+.ys-logo-cover{background-size:cover!important;background-position:center!important;background-color:#120a1d!important;box-shadow:inset 0 0 0 1px rgba(177,60,255,.18),0 0 50px rgba(124,44,255,.10)!important}
 /* Tipografía premium */
 body{letter-spacing:-.01em}
 html:not([data-theme=pixel]) h1,html:not([data-theme=pixel]) h2,html:not([data-theme=pixel]) h3,html:not([data-theme=pixel]) .phead h1,html:not([data-theme=pixel]) .phead h2,html:not([data-theme=pixel]) .chead h2{font-family:var(--fd)!important;letter-spacing:-.03em;font-weight:800}
@@ -17648,6 +17651,18 @@ rec.sels.forEach(function(r){
 if(!s.sels.some(function(a){return String(a.id)===String(s.cur)}))s.cur=rec.cur||s.sels[0].id;
 try{window.S=s;localStorage.setItem(KEY,JSON.stringify(s))}catch(e){}
 try{if(typeof renderSels==='function')renderSels();if(typeof renderSel==='function')renderSel();if(typeof renderYs==='function')renderYs()}catch(e){}
+})();
+</script>
+
+<script id="ys-idle-logo">
+(function(){
+  function showIdle(){
+    if(window.cur) return;
+    try{setCover(document.getElementById('art'),''); setCover(document.getElementById('bCover'),''); setCover(document.getElementById('pcover'),'');}catch(e){}
+  }
+  showIdle();
+  setTimeout(showIdle,800);
+  setTimeout(showIdle,2200);
 })();
 </script>
 </body>
