@@ -18987,5 +18987,214 @@ requestAnimationFrame(frame);
 })();
 
 </script>
+<style id="yisus-v6-css">
+
+/* ==========================================================================
+   TEMA "VIDEOCLIP FX": el videoclip de YouTube a pantalla completa de fondo, con efectos al ritmo
+   ========================================================================== */
+:root{--ysv-pulse:0;--ysv-dim:.30;--ysv-card:.06}
+/* el tema deja ver la portada: fondos transparentes.
+   Se usa body.gx.yp para ganar especificidad al modo gaming del archivo. */
+html[data-theme=videoclip]{background:#050806!important}
+html[data-theme=videoclip] body,
+html[data-theme=videoclip] body.gx,
+html[data-theme=videoclip] body.gx.yp,
+html[data-theme=videoclip] body.st-bg{background:transparent!important;box-shadow:none!important}
+html[data-theme=videoclip] body.gx.yp .app,
+html[data-theme=videoclip] body.gx.yp .main,
+html[data-theme=videoclip] .app,
+html[data-theme=videoclip] .main{background:transparent!important;box-shadow:none!important}
+html[data-theme=videoclip] body::before{opacity:.45!important}
+html[data-theme=videoclip] body::after{opacity:.06!important}
+html[data-theme=videoclip] #fxbg{opacity:.28!important;filter:saturate(1.1)!important}
+html[data-theme=videoclip] #stBg{display:none!important}
+
+/* tarjetas casi invisibles, texto legible */
+html[data-theme=videoclip] body.gx.yp .card,
+html[data-theme=videoclip] body.gx.yp .stat,
+html[data-theme=videoclip] body.gx.yp .badge,
+html[data-theme=videoclip] body.gx.yp .tile,
+html[data-theme=videoclip] body.gx.yp .aimix-card,
+html[data-theme=videoclip] body.gx.yp .chip,
+html[data-theme=videoclip] body.gx.yp .pill,
+html[data-theme=videoclip] body.gx.yp .sug button,
+html[data-theme=videoclip] body.gx.yp .list .row,
+html[data-theme=videoclip] body.gx.yp .song,
+html[data-theme=videoclip] .card,
+html[data-theme=videoclip] .stat,
+html[data-theme=videoclip] .badge,
+html[data-theme=videoclip] .tile,
+html[data-theme=videoclip] .aimix-card,
+html[data-theme=videoclip] .chip,
+html[data-theme=videoclip] .pill{background:rgba(6,10,8,var(--ysv-card))!important;
+  border-color:rgba(255,255,255,.085)!important;box-shadow:none!important;
+  backdrop-filter:blur(3px) saturate(1.1)!important;-webkit-backdrop-filter:blur(3px) saturate(1.1)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.65)}
+html[data-theme=videoclip] body.gx.yp #p-home>.hero,
+html[data-theme=videoclip] body.gx.yp #hero.hero,
+html[data-theme=videoclip] body.gx.yp .hero,
+html[data-theme=videoclip] #p-home>.hero,
+html[data-theme=videoclip] .hero{background:rgba(6,10,8,calc(var(--ysv-card) * 1.5))!important;
+  border:1px solid rgba(255,255,255,.10)!important;box-shadow:none!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+html[data-theme=videoclip] .hero::before{display:none!important}
+html[data-theme=videoclip] body.gx.yp .side,
+html[data-theme=videoclip] body.gx.yp .pbar,
+html[data-theme=videoclip] body.gx.yp .ys-topbar,
+html[data-theme=videoclip] .side,
+html[data-theme=videoclip] .pbar,
+html[data-theme=videoclip] .ys-topbar{background:rgba(5,9,7,var(--ysc-glass))!important;
+  border-color:rgba(255,255,255,.09)!important;box-shadow:none!important;
+  backdrop-filter:blur(10px) saturate(1.2)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2)!important}
+html[data-theme=videoclip] .main,
+html[data-theme=videoclip] .side,
+html[data-theme=videoclip] .pbar{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.5)}
+html[data-theme=videoclip] .btn,
+html[data-theme=videoclip] .chip,
+html[data-theme=videoclip] input,
+html[data-theme=videoclip] select,
+html[data-theme=videoclip] textarea,
+html[data-theme=videoclip] .field{text-shadow:none!important}
+html[data-theme=videoclip] body.gx.yp .mbox,
+html[data-theme=videoclip] .mbox{background:rgba(6,10,8,.86)!important}
+html[data-theme=videoclip] body.gx.yp .hcover,
+html[data-theme=videoclip] body.gx.yp .pcov,
+html[data-theme=videoclip] .hcover,
+html[data-theme=videoclip] .pcov,
+html[data-theme=videoclip] .cv{box-shadow:0 10px 34px rgba(0,0,0,.6)!important;border-color:rgba(255,255,255,.16)!important}
+
+
+html[data-theme=videoclip]{background:#000!important}
+html[data-theme=videoclip] #gx-bg,html[data-theme=videoclip] #gx-bg *{background:transparent!important;background-image:none!important}
+html[data-theme=videoclip] #gx-bg{display:none!important}
+html[data-theme=videoclip] body::before{opacity:.35!important}
+html[data-theme=videoclip] #fxbg{opacity:.18!important}
+
+/* el reproductor de YouTube pasa a ser el fondo (cubre toda la pantalla, sin tocarlo) */
+html[data-theme=videoclip] #pip:not(.hide){position:fixed!important;inset:0!important;left:0!important;top:0!important;right:auto!important;bottom:auto!important;
+  transform:none!important;width:100vw!important;height:100vh!important;max-width:none!important;max-height:none!important;
+  border:0!important;border-radius:0!important;background:#000!important;box-shadow:none!important;z-index:0!important;pointer-events:none!important;overflow:hidden!important;resize:none!important}
+html[data-theme=videoclip] #pip .piphead{display:none!important}
+html[data-theme=videoclip] #pip .pipbody{position:absolute!important;left:50%!important;top:50%!important;
+  width:max(100vw,177.78vh)!important;height:max(100vh,56.25vw)!important;max-height:none!important;aspect-ratio:auto!important;
+  transform:translate(-50%,-50%) scale(calc(1.03 + var(--ysv-pulse) * .045))!important;
+  filter:saturate(calc(1.12 + var(--ysv-pulse) * .45)) contrast(1.06) brightness(calc(.86 + var(--ysv-pulse) * .26));will-change:transform,filter}
+html[data-theme=videoclip] #pip .pipbody iframe{width:100%!important;height:100%!important}
+body.ysv-glitch #pip .pipbody{animation:ysvGlitch .22s steps(2) 1}
+@keyframes ysvGlitch{0%{translate:-6px 0;filter:hue-rotate(40deg) saturate(2)}50%{translate:6px -3px;filter:hue-rotate(-40deg) saturate(2.2)}100%{translate:0 0}}
+
+/* capas de efectos (encima del vídeo, debajo de la interfaz) */
+#ysVfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;display:none}
+html[data-theme=videoclip] #ysVfx{display:block}
+#ysVfx .bgcov{position:absolute;inset:-6%;background:center/cover no-repeat;filter:blur(26px) saturate(1.3) brightness(.7);opacity:0;transition:opacity .6s}
+#ysVfx.novideo .bgcov{opacity:1;transform:scale(calc(1.04 + var(--ysv-pulse) * .06))}
+#ysVfx .dim{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,calc(var(--ysv-dim) * 1.25)),rgba(0,0,0,calc(var(--ysv-dim) * .5)) 45%,rgba(0,0,0,calc(var(--ysv-dim) * 1.5)))}
+#ysVfx .vig{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 45%,rgba(0,0,0,.62) 100%)}
+#ysVfx .tint{position:absolute;inset:0;mix-blend-mode:screen;background:radial-gradient(circle at 50% 40%,rgba(var(--cg),.55),transparent 62%);opacity:calc(var(--ysv-pulse) * .55)}
+#ysVfx .scan{position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);opacity:.0;mix-blend-mode:multiply}
+#ysVfx .grain{position:absolute;inset:-50%;opacity:0;mix-blend-mode:overlay;animation:ysvGrain .6s steps(6) infinite;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+@keyframes ysvGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}100%{transform:translate(3%,3%)}}
+#ysVfx .leak{position:absolute;inset:-20%;mix-blend-mode:screen;opacity:0;
+  background:radial-gradient(circle at 12% 18%,rgba(255,80,160,.55),transparent 38%),radial-gradient(circle at 88% 82%,rgba(70,150,255,.5),transparent 40%);animation:ysvLeak 9s ease-in-out infinite alternate}
+@keyframes ysvLeak{to{transform:translate(4%,-3%) scale(1.08)}}
+#ysVfx .flash{position:absolute;inset:0;background:#fff;mix-blend-mode:overlay;opacity:0}
+#ysVfx .flash.go{animation:ysvFlash .35s ease-out}
+@keyframes ysvFlash{0%{opacity:.65}100%{opacity:0}}
+/* presets */
+html[data-ysvfx=cine] #ysVfx .grain{opacity:.16}
+html[data-ysvfx=neon] #ysVfx .scan{opacity:.55}
+html[data-ysvfx=neon] #ysVfx .tint{opacity:calc(var(--ysv-pulse) * .9)}
+html[data-ysvfx=neon] #ysVfx .leak{opacity:.45}
+html[data-ysvfx=glitch] #ysVfx .scan{opacity:.35}
+html[data-ysvfx=glitch] #ysVfx .grain{opacity:.22}
+html[data-ysvfx=glitch] #ysVfx .leak{opacity:.25}
+html[data-ysvfx=limpio] #ysVfx .tint,html[data-ysvfx=limpio] #ysVfx .flash{display:none}
+
+/* controles */
+#ysVideoUI{position:fixed;right:14px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:61;display:none;gap:6px;padding:6px;border-radius:999px;
+  background:rgba(5,9,7,.55);border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);opacity:.5;transition:opacity .2s}
+#ysVideoUI.on{display:flex}#ysVideoUI:hover{opacity:1}
+#ysVideoUI button{font-size:11px;font-weight:700;padding:6px 10px;border-radius:999px;color:#dfe9e2;background:rgba(255,255,255,.06);border:1px solid transparent;white-space:nowrap}
+#ysVideoUI button:hover{background:rgba(var(--cg),.18);border-color:rgba(var(--cg),.35)}
+@media(max-width:700px){#ysVideoUI{right:8px;bottom:calc(84px + env(safe-area-inset-bottom));padding:4px}#ysVideoUI button{font-size:10px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){#ysVfx .grain,#ysVfx .leak,body.ysv-glitch #pip .pipbody{animation:none}}
+
+</style>
+<script id="yisus-v6-js">
+
+(function(){
+'use strict';
+var ID='videoclip',KEY='ys-videoclip';
+function byId(i){return document.getElementById(i)}
+function toast(m){try{if(typeof window.toast==='function')window.toast(m)}catch(e){}}
+try{
+  if(!Array.isArray(window.THEMES))window.THEMES=[];
+  if(!window.THEMES.some(function(t){return t.id===ID}))
+    window.THEMES.push({id:ID,n:'Videoclip FX',e:'📺',c:'#ff4fd8',c2:'#0b0b14',d:'El videoclip de fondo a pantalla completa con efectos al ritmo',fx:'orbs',g:'Dinámico'});
+}catch(e){}
+var vfx=byId('ysVfx');
+if(!vfx){vfx=document.createElement('div');vfx.id='ysVfx';
+  vfx.innerHTML='<div class="bgcov"></div><div class="leak"></div><div class="dim"></div><div class="tint"></div><div class="scan"></div><div class="grain"></div><div class="vig"></div><div class="flash"></div>';
+  var pip=byId('pip');document.body.insertBefore(vfx,pip?pip.nextSibling:document.body.firstChild)}
+var flashEl=vfx.querySelector('.flash'),bgcov=vfx.querySelector('.bgcov');
+var ui=byId('ysVideoUI');
+if(!ui){ui=document.createElement('div');ui.id='ysVideoUI';
+  ui.innerHTML='<button type="button" data-a="fx"></button><button type="button" data-a="dim">◐ Oscuridad</button>';document.body.appendChild(ui)}
+var FX=['neon','cine','glitch','limpio'],FXN={neon:'Neón',cine:'Cine',glitch:'Glitch',limpio:'Limpio'},DIM=[.12,.30,.5],st={fx:'neon',dim:1};
+try{var raw=JSON.parse(localStorage.getItem(KEY)||'{}');if(raw.fx&&FXN[raw.fx])st.fx=raw.fx;if(raw.dim>=0&&raw.dim<3)st.dim=raw.dim}catch(e){}
+function paint(){
+  document.documentElement.setAttribute('data-ysvfx',st.fx);
+  document.documentElement.style.setProperty('--ysv-dim',DIM[st.dim]);
+  ui.querySelector('[data-a=fx]').textContent='✦ Efecto: '+FXN[st.fx];
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+ui.addEventListener('click',function(e){
+  var b=e.target.closest&&e.target.closest('button[data-a]');if(!b)return;
+  if(b.dataset.a==='fx'){st.fx=FX[(FX.indexOf(st.fx)+1)%FX.length];toast('Efecto: '+FXN[st.fx])}
+  else{st.dim=(st.dim+1)%3;toast(['Vídeo muy claro','Oscuridad media','Vídeo más oscuro'][st.dim])}
+  save();paint();
+});
+function active(){return document.documentElement.getAttribute('data-theme')===ID}
+function artUrl(){
+  var a=byId('art');if(a){var m=(a.style.backgroundImage||'').match(/url\((["']?)(.*?)\1\)/);if(m&&m[2])return m[2]}
+  return '';
+}
+var lastArt='',vidTried='',lastCheck=0,prev=0,lastHit=0;
+function g(n){try{return (0,eval)(n)}catch(e){return undefined}}
+function loop(ts){
+  requestAnimationFrame(loop);
+  var on=active();
+  ui.classList.toggle('on',on);
+  document.body.classList.toggle('ys-videoclip',on);
+  if(!on){return}
+  var playing=document.body.classList.contains('playing'),p=0;
+  var hero=byId('hero');if(hero)try{p=Number(hero.style.getPropertyValue('--beat'))||0}catch(e){}
+  if(!playing)p=0;
+  document.documentElement.style.setProperty('--ysv-pulse',p.toFixed(3));
+  if(p>.8&&prev<=.8&&ts-lastHit>260&&st.fx!=='limpio'){
+    lastHit=ts;flashEl.classList.remove('go');void flashEl.offsetWidth;flashEl.classList.add('go');
+    if(st.fx==='glitch'){document.body.classList.remove('ysv-glitch');void document.body.offsetWidth;document.body.classList.add('ysv-glitch')}
+  }
+  prev=p;
+  if(ts-lastCheck>500){
+    lastCheck=ts;
+    var eng=g('engine'),c=g('cur'),pipOn=byId('pip')&&!byId('pip').classList.contains('hide');
+    var hasVideo=eng==='yt'&&pipOn;
+    vfx.classList.toggle('novideo',!hasVideo);
+    var u=artUrl();if(u!==lastArt){lastArt=u;bgcov.style.backgroundImage=u?'url("'+u+'")':'none'}
+    /* pedir el videoclip de la canción que suena (una vez por canción) */
+    if(playing&&c&&!c._local&&c.id!==vidTried&&eng!=='yt'){
+      vidTried=c.id;
+      try{if(g('videoMinimized')){g('videoMinimized=false')}
+        if(typeof window.ytStart==='function'||typeof g('ytStart')==='function'){g('ytStart')(c)}}catch(e){}
+    }
+    if(eng==='yt'&&c)vidTried=c.id;
+  }
+}
+paint();requestAnimationFrame(loop);
+try{if(typeof window.renderThemes==='function')window.renderThemes()}catch(e){}
+})();
+
+</script>
 </body>
 </html>
