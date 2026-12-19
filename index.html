@@ -18565,6 +18565,269 @@ html body.gx.yp .yp-mbrand-mark::after,html body.gx.yp .yp-mbrand-mark::before{d
 html body.gx.yp .yp-mbrand-mark svg,html body.gx.yp .yp-mbrand-logo{width:42px!important;height:46px!important}
 
 </style>
+
+
+<!-- ==========================================================================
+     YISUS MUSIC · TEMA "PORTADA VIVA"
+     La carátula de la canción se pone de fondo, cambia al empezar cada tema,
+     las tarjetas quedan casi invisibles y hay destellos al ritmo.
+     Bloque aditivo: no modifica el motor existente.
+     ========================================================================== -->
+<style id="ys-coverlive-css">
+:root{--ysc-card:.045;--ysc-glass:.20;--ysc-dim:.42;--ysc-pulse:0;--ysc-x:50%;--ysc-y:50%}
+
+/* capa de fondo: dos imágenes para fundir entre canción y canción */
+#ysCoverLive{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s ease;
+  background:radial-gradient(ellipse at 70% 0%,rgba(var(--cg),.18),transparent 55%),linear-gradient(160deg,#0a120d,#050806 60%,#030504)}
+#ysCoverLive.on{opacity:1}
+#ysCoverLive .yscl-img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:center;opacity:0;
+  filter:blur(17px) saturate(1.35) brightness(.82);transform:scale(1.06) translateZ(0);
+  transition:opacity .8s ease,filter .6s ease;will-change:transform,opacity}
+#ysCoverLive .yscl-img.on{opacity:1;animation:yscDrift 26s ease-in-out infinite alternate}
+@keyframes yscDrift{
+  from{transform:scale(calc(1.05 + var(--ysc-pulse) * .030)) translate3d(-1%,0,0)}
+  to  {transform:scale(calc(1.09 + var(--ysc-pulse) * .030)) translate3d(1%,1%,0)}
+}
+#ysCoverLive::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 16%,rgba(var(--cg),.14),transparent 55%),
+             linear-gradient(180deg,rgba(0,0,0,var(--ysc-dim)) 0%,rgba(0,0,0,calc(var(--ysc-dim) * .45)) 45%,rgba(0,0,0,calc(var(--ysc-dim) * 1.15)) 100%)}
+
+/* destellos: resplandor continuo + fogonazo en cada golpe */
+#ysBeatGlow,#ysBeatHit{position:fixed;inset:0;z-index:29;pointer-events:none;opacity:0;mix-blend-mode:screen}
+#ysBeatGlow{background:radial-gradient(circle at var(--ysc-x) var(--ysc-y),rgba(var(--cg),.50),rgba(var(--cg),0) 62%);transition:opacity .05s linear}
+#ysBeatHit{background:radial-gradient(circle at var(--ysc-x) var(--ysc-y),rgba(255,255,255,.70),rgba(var(--cg),.26) 45%,transparent 72%)}
+#ysBeatHit.go{animation:yscHit .48s ease-out forwards}
+#ysBeatHit.swap{animation:yscSwap .9s ease-out forwards}
+@keyframes yscHit{0%{opacity:.55}100%{opacity:0}}
+@keyframes yscSwap{0%{opacity:.28}100%{opacity:0}}
+
+/* el tema deja ver la portada: fondos transparentes.
+   Se usa body.gx.yp para ganar especificidad al modo gaming del archivo. */
+html[data-theme=coverlive]{background:#050806!important}
+html[data-theme=coverlive] body,
+html[data-theme=coverlive] body.gx,
+html[data-theme=coverlive] body.gx.yp,
+html[data-theme=coverlive] body.st-bg{background:transparent!important;box-shadow:none!important}
+html[data-theme=coverlive] body.gx.yp .app,
+html[data-theme=coverlive] body.gx.yp .main,
+html[data-theme=coverlive] .app,
+html[data-theme=coverlive] .main{background:transparent!important;box-shadow:none!important}
+html[data-theme=coverlive] body::before{opacity:.45!important}
+html[data-theme=coverlive] body::after{opacity:.06!important}
+html[data-theme=coverlive] #fxbg{opacity:.28!important;filter:saturate(1.1)!important}
+html[data-theme=coverlive] #stBg{display:none!important}
+
+/* tarjetas casi invisibles, texto legible */
+html[data-theme=coverlive] body.gx.yp .card,
+html[data-theme=coverlive] body.gx.yp .stat,
+html[data-theme=coverlive] body.gx.yp .badge,
+html[data-theme=coverlive] body.gx.yp .tile,
+html[data-theme=coverlive] body.gx.yp .aimix-card,
+html[data-theme=coverlive] body.gx.yp .chip,
+html[data-theme=coverlive] body.gx.yp .pill,
+html[data-theme=coverlive] body.gx.yp .sug button,
+html[data-theme=coverlive] body.gx.yp .list .row,
+html[data-theme=coverlive] body.gx.yp .song,
+html[data-theme=coverlive] .card,
+html[data-theme=coverlive] .stat,
+html[data-theme=coverlive] .badge,
+html[data-theme=coverlive] .tile,
+html[data-theme=coverlive] .aimix-card,
+html[data-theme=coverlive] .chip,
+html[data-theme=coverlive] .pill{background:rgba(6,10,8,var(--ysc-card))!important;
+  border-color:rgba(255,255,255,.085)!important;box-shadow:none!important;
+  backdrop-filter:blur(3px) saturate(1.1)!important;-webkit-backdrop-filter:blur(3px) saturate(1.1)!important;
+  text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.65)}
+html[data-theme=coverlive] body.gx.yp #p-home>.hero,
+html[data-theme=coverlive] body.gx.yp #hero.hero,
+html[data-theme=coverlive] body.gx.yp .hero,
+html[data-theme=coverlive] #p-home>.hero,
+html[data-theme=coverlive] .hero{background:rgba(6,10,8,calc(var(--ysc-card) * 1.5))!important;
+  border:1px solid rgba(255,255,255,.10)!important;box-shadow:none!important;backdrop-filter:blur(5px)!important;-webkit-backdrop-filter:blur(5px)!important}
+html[data-theme=coverlive] .hero::before{display:none!important}
+html[data-theme=coverlive] body.gx.yp .side,
+html[data-theme=coverlive] body.gx.yp .pbar,
+html[data-theme=coverlive] body.gx.yp .ys-topbar,
+html[data-theme=coverlive] .side,
+html[data-theme=coverlive] .pbar,
+html[data-theme=coverlive] .ys-topbar{background:rgba(5,9,7,var(--ysc-glass))!important;
+  border-color:rgba(255,255,255,.09)!important;box-shadow:none!important;
+  backdrop-filter:blur(10px) saturate(1.2)!important;-webkit-backdrop-filter:blur(10px) saturate(1.2)!important}
+html[data-theme=coverlive] .main,
+html[data-theme=coverlive] .side,
+html[data-theme=coverlive] .pbar{text-shadow:0 1px 3px rgba(0,0,0,.9),0 0 12px rgba(0,0,0,.5)}
+html[data-theme=coverlive] .btn,
+html[data-theme=coverlive] .chip,
+html[data-theme=coverlive] input,
+html[data-theme=coverlive] select,
+html[data-theme=coverlive] textarea,
+html[data-theme=coverlive] .field{text-shadow:none!important}
+html[data-theme=coverlive] body.gx.yp .mbox,
+html[data-theme=coverlive] .mbox{background:rgba(6,10,8,.86)!important}
+html[data-theme=coverlive] body.gx.yp .hcover,
+html[data-theme=coverlive] body.gx.yp .pcov,
+html[data-theme=coverlive] .hcover,
+html[data-theme=coverlive] .pcov,
+html[data-theme=coverlive] .cv{box-shadow:0 10px 34px rgba(0,0,0,.6)!important;border-color:rgba(255,255,255,.16)!important}
+
+/* controles compactos del tema */
+#ysCoverLiveUI{position:fixed;right:14px;bottom:calc(100px + env(safe-area-inset-bottom));z-index:61;
+  display:none;gap:6px;padding:6px;border-radius:999px;background:rgba(5,9,7,.55);
+  border:1px solid rgba(255,255,255,.14);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  opacity:.42;transition:opacity .2s,transform .2s}
+#ysCoverLiveUI.on{display:flex}
+#ysCoverLiveUI:hover{opacity:1;transform:translateY(-2px)}
+#ysCoverLiveUI button{font-size:11px;font-weight:700;letter-spacing:.02em;padding:6px 10px;border-radius:999px;
+  color:#dfe9e2;background:rgba(255,255,255,.05);border:1px solid transparent;white-space:nowrap}
+#ysCoverLiveUI button:hover{background:rgba(var(--cg),.16);border-color:rgba(var(--cg),.35)}
+#ysCoverLiveUI button.on{color:var(--g);background:rgba(var(--cg),.14);border-color:rgba(var(--cg),.3)}
+@media(max-width:700px){#ysCoverLiveUI{right:8px;bottom:calc(84px + env(safe-area-inset-bottom));padding:4px}#ysCoverLiveUI button{font-size:10px;padding:5px 7px}}
+@media(prefers-reduced-motion:reduce){#ysCoverLive .yscl-img.on{animation:none}#ysBeatHit.go,#ysBeatHit.swap{animation:none}}
+</style>
+
+<script id="ys-coverlive-js">
+(function(){
+'use strict';
+var ID='coverlive',KEY='ys-coverlive';
+function byId(i){return document.getElementById(i)}
+function toast(m){try{if(typeof window.toast==='function')window.toast(m)}catch(e){}}
+
+/* 1) registrar el tema en la galería existente */
+try{
+  if(!Array.isArray(window.THEMES))window.THEMES=[];
+  var def={id:ID,n:'Portada Viva',e:'🎬',c:'#b7ffcf',c2:'#0b1a12',
+           d:'La portada de cada canción de fondo + destellos al ritmo',fx:'orbs',g:'Dinámico'};
+  if(!window.THEMES.some(function(t){return t.id===ID}))window.THEMES.push(def);
+}catch(e){}
+
+/* 2) capas */
+var cv=byId('ysCoverLive');
+if(!cv){
+  cv=document.createElement('div');cv.id='ysCoverLive';
+  cv.innerHTML='<img class="yscl-img" alt=""><img class="yscl-img" alt="">';
+  document.body.insertBefore(cv,document.body.firstChild);
+}
+var glow=byId('ysBeatGlow');if(!glow){glow=document.createElement('div');glow.id='ysBeatGlow';document.body.appendChild(glow)}
+var hit=byId('ysBeatHit');if(!hit){hit=document.createElement('div');hit.id='ysBeatHit';document.body.appendChild(hit)}
+var ui=byId('ysCoverLiveUI');if(!ui){
+  ui=document.createElement('div');ui.id='ysCoverLiveUI';
+  ui.innerHTML='<button type="button" data-a="flash" title="Destellos al ritmo">✦ Destellos</button>'+
+               '<button type="button" data-a="cards" title="Opacidad de las tarjetas">▧ Tarjetas</button>'+
+               '<button type="button" data-a="auto" title="Activar este tema al reproducir">▶ Auto</button>';
+  document.body.appendChild(ui);
+}
+
+/* 3) preferencias */
+var st={flash:true,cards:0,auto:false};
+try{var raw=JSON.parse(localStorage.getItem(KEY)||'{}');for(var k in st){if(raw[k]!==undefined)st[k]=raw[k]}}catch(e){}
+function savePrefs(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var CARDV=[.045,.11,.24];
+function paintPrefs(){
+  var rs=document.documentElement.style;
+  rs.setProperty('--ysc-card',String(CARDV[st.cards]||CARDV[0]));
+  var f=ui.querySelector('[data-a="flash"]'),c=ui.querySelector('[data-a="cards"]'),a=ui.querySelector('[data-a="auto"]');
+  if(f)f.classList.toggle('on',!!st.flash);
+  if(c)c.classList.toggle('on',st.cards>0);
+  if(a)a.classList.toggle('on',!!st.auto);
+}
+ui.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('button[data-a]'):null;if(!b)return;
+  var a=b.getAttribute('data-a');
+  if(a==='flash'){st.flash=!st.flash;if(!st.flash)glow.style.opacity='0';toast(st.flash?'Destellos activados':'Destellos desactivados')}
+  else if(a==='cards'){st.cards=(st.cards+1)%CARDV.length;toast('Tarjetas: '+(st.cards===0?'casi invisibles':st.cards===1?'semitransparentes':'más sólidas'))}
+  else if(a==='auto'){st.auto=!st.auto;toast(st.auto?'El tema se activará al reproducir':'Activación automática desactivada')}
+  savePrefs();paintPrefs();
+});
+
+/* 4) portada */
+var imgs=cv.querySelectorAll('.yscl-img'),idx=0,last='',pending='';
+function artOf(t){
+  if(!t)return '';
+  var u=t.art||t.cover||t.img||t.picture||t.pic||t.thumb||'';
+  if(!u&&t.album)u=t.album.cover_xl||t.album.cover_big||t.album.cover_medium||'';
+  if(!u&&t.artist)u=t.artist.picture_xl||t.artist.picture_big||t.artist.picture_medium||'';
+  return u||'';
+}
+function flash(kind){hit.classList.remove('go','swap');void hit.offsetWidth;hit.classList.add(kind==='swap'?'swap':'go')}
+function setArt(u){
+  u=u||'';
+  if(u===last)return;
+  last=u;pending=u;
+  if(!u){imgs[0].classList.remove('on');imgs[1].classList.remove('on');return}
+  var pre=new Image();
+  pre.onload=function(){
+    if(pending!==u)return;
+    var next=imgs[1-idx],prev=imgs[idx];
+    next.src=u;void next.offsetWidth;
+    next.classList.add('on');prev.classList.remove('on');idx=1-idx;
+    flash('swap');
+  };
+  pre.onerror=function(){if(pending===u&&!imgs[idx].classList.contains('on'))cv.classList.remove('on')};
+  pre.src=u;
+}
+function active(){return (document.documentElement.getAttribute('data-theme')||'')===ID}
+function syncTheme(){
+  var on=active();
+  cv.classList.toggle('on',on);
+  ui.classList.toggle('on',on);
+  document.body.classList.toggle('ys-coverlive',on);
+  if(on){var a=artOf(window.cur);if(a&&a!==last){last='';setArt(a)}}
+  else{glow.style.opacity='0'}
+}
+
+/* 5) enganches con el reproductor */
+(function(){
+  var fn=window.fxOnTrack;
+  if(typeof fn==='function'&&!fn.__yscTrack){
+    var w=function(t){
+      try{if(st.auto&&!active()&&typeof window.applyTheme==='function')window.applyTheme(ID)}catch(e){}
+      try{if(active())setArt(artOf(t))}catch(e){}
+      return fn.apply(this,arguments);
+    };
+    w.__yscTrack=true;window.fxOnTrack=w;
+  }
+})();
+(function(){
+  var fn=window.applyTheme;
+  if(typeof fn==='function'&&!fn.__yscTheme){
+    var w=function(){var r=fn.apply(this,arguments);syncTheme();return r};
+    w.__yscTheme=true;window.applyTheme=w;
+  }
+  var p=window.previewTheme;
+  if(typeof p==='function'&&!p.__yscPreview){
+    var wp=function(){var r=p.apply(this,arguments);syncTheme();return r};
+    wp.__yscPreview=true;window.previewTheme=wp;
+  }
+})();
+try{new MutationObserver(function(){syncTheme()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+
+/* 6) destellos al ritmo (usa el pulso BPM del motor existente) */
+var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+var prevP=0,lastHit=0;
+function tick(ts){
+  requestAnimationFrame(tick);
+  if(!active()){if(glow.style.opacity!=='0')glow.style.opacity='0';prevP=0;return}
+  var p=0,playing=false;
+  try{p=Number(window.pulse)||0}catch(e){}
+  try{playing=!!window.playingNow}catch(e){}
+  if(!playing)p=0;
+  var rs=document.documentElement.style;
+  rs.setProperty('--ysc-pulse',p.toFixed(3));
+  glow.style.opacity=(playing&&st.flash&&!reduce)?Math.min(.5,Math.max(0,p)*.55).toFixed(3):'0';
+  var x=50,y=50;
+  try{if(window.pointer&&isFinite(window.pointer.x)){
+    x=Math.max(0,Math.min(100,window.pointer.x/Math.max(1,innerWidth)*100));
+    y=Math.max(0,Math.min(100,window.pointer.y/Math.max(1,innerHeight)*100));
+  }}catch(e){}
+  rs.setProperty('--ysc-x',x.toFixed(1)+'%');rs.setProperty('--ysc-y',y.toFixed(1)+'%');
+  if(st.flash&&!reduce&&playing&&p>.8&&prevP<=.8&&ts-lastHit>260){lastHit=ts;flash('go')}
+  prevP=p;
+}
+
+paintPrefs();syncTheme();requestAnimationFrame(tick);
+try{if(typeof window.renderThemes==='function')window.renderThemes()}catch(e){}
+})();
+</script>
 </body>
 </html>
 
