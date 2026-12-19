@@ -18574,19 +18574,19 @@ html body.gx.yp .yp-mbrand-mark svg,html body.gx.yp .yp-mbrand-logo{width:42px!i
      Bloque aditivo: no modifica el motor existente.
      ========================================================================== -->
 <style id="ys-coverlive-css">
-:root{--ysc-card:.045;--ysc-glass:.20;--ysc-dim:.42;--ysc-pulse:0;--ysc-x:50%;--ysc-y:50%}
+:root{--ysc-card:.045;--ysc-glass:.20;--ysc-dim:.28;--ysc-pulse:0;--ysc-x:50%;--ysc-y:50%}
 
 /* capa de fondo: dos imágenes para fundir entre canción y canción */
 #ysCoverLive{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:0;transition:opacity .55s ease;
   background:radial-gradient(ellipse at 70% 0%,rgba(var(--cg),.18),transparent 55%),linear-gradient(160deg,#0a120d,#050806 60%,#030504)}
 #ysCoverLive.on{opacity:1}
-#ysCoverLive .yscl-img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;object-position:center;opacity:0;
-  filter:blur(17px) saturate(1.35) brightness(.82);transform:scale(1.06) translateZ(0);
+#ysCoverLive .yscl-img{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;object-position:center;opacity:0;
+  filter:saturate(1.12) brightness(.78);transform:scale(1.02) translateZ(0);
   transition:opacity .8s ease,filter .6s ease;will-change:transform,opacity}
 #ysCoverLive .yscl-img.on{opacity:1;animation:yscDrift 26s ease-in-out infinite alternate}
 @keyframes yscDrift{
-  from{transform:scale(calc(1.05 + var(--ysc-pulse) * .030)) translate3d(-1%,0,0)}
-  to  {transform:scale(calc(1.09 + var(--ysc-pulse) * .030)) translate3d(1%,1%,0)}
+  from{transform:scale(calc(1.02 + var(--ysc-pulse) * .018)) translate3d(-.5%,0,0)}
+  to  {transform:scale(calc(1.04 + var(--ysc-pulse) * .018)) translate3d(.5%,.5%,0)}
 }
 #ysCoverLive::after{content:"";position:absolute;inset:0;pointer-events:none;
   background:radial-gradient(ellipse at 50% 16%,rgba(var(--cg),.14),transparent 55%),
