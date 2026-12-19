@@ -15832,10 +15832,12 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
 
   function topArtistsForSel(s, n){
     var counts = {};
+    var globalArt={};
+    (S.sels||[]).forEach(function(sl){ (sl.songs||[]).forEach(function(t){ var k=String(t.artistId||t.artist||'').toLowerCase(); if(k&&t.art&&!globalArt[k]) globalArt[k]=t.art; }); });
     (s.songs||[]).forEach(function(t){
       var k = String(t.artistId||t.artist||'').toLowerCase();
       if(!k) return;
-      if(!counts[k]) counts[k]={name:t.artist, id:t.artistId, art:t.art, c:0};
+      if(!counts[k]) counts[k]={name:t.artist, id:t.artistId, art:t.art||globalArt[k]||'', c:0};
       counts[k].c++;
       if(t.art) counts[k].art = t.art;
     });
@@ -15843,9 +15845,11 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     (S.hist||[]).forEach(function(h){
       var k=String(h.artistId||h.artist||'').toLowerCase();
       if(counts[k]) counts[k].c += 0.6;
+      if(counts[k] && !counts[k].art && h.art) counts[k].art=h.art;
     });
     var arr = Object.keys(counts).map(k=>counts[k]).sort((a,b)=>b.c-a.c);
-    if(!arr.length) arr = (s.artists||[]).slice(0,n).map(a=>({name:a.name,id:a.id,art:a.pic,c:0}));
+    if(!arr.length) arr = (s.artists||[]).slice(0,n).map(a=>({name:a.name,id:a.id,art:a.pic||globalArt[String(a.id||a.name||'').toLowerCase()]||'',c:0}));
+    arr.forEach(function(a){ if(!a.art) a.art=globalArt[String(a.id||a.name||'').toLowerCase()]||''; });
     return arr.slice(0,n||3);
   }
 
@@ -16161,30 +16165,31 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     var box=$('hlArtists'); if(!box||!window.S) return;
     var sel=curSel();
     var map={};
+    function put(name, art, inc){
+      var k=(name||'').trim(); if(!k) return;
+      if(!map[k]) map[k]={name:k,art:'',n:0};
+      if(inc) map[k].n += inc;
+      var a=String(art||'').trim();
+      if(a && !map[k].art) map[k].art=a;
+    }
+    // mapa global de portadas por artista (para no depender de pic en la lista)
+    var globalArt={};
+    (S.sels||[]).forEach(function(sl){
+      (sl.songs||[]).forEach(function(t){ var k=(t.artist||'').trim(); var a=artOf(t); if(k&&a&&!globalArt[k]) globalArt[k]=a; });
+      (sl.artists||[]).forEach(function(ar){ var k=(ar.name||'').trim(); var a=ar.pic||ar.art||ar.picture||ar.img||''; if(k&&a&&!globalArt[k]) globalArt[k]=a; });
+    });
+    (S.hist||[]).forEach(function(t){ var k=(t.artist||'').trim(); var a=artOf(t); if(k&&a&&!globalArt[k]) globalArt[k]=a; });
     if(sel){
-      (sel.artists||[]).forEach(function(a){
-        var k=(a.name||'').trim(); if(!k) return;
-        var pic=a.pic||a.art||a.picture||a.img||'';
-        if(!map[k]) map[k]={name:k,art:pic,n:0};
-        if(!map[k].art && pic) map[k].art=pic;
-      });
-      (sel.songs||[]).forEach(function(t){
-        var k=(t.artist||'').trim(); if(!k) return;
-        var a=artOf(t);
-        if(!map[k]) map[k]={name:k,art:a,n:0};
-        map[k].n++;
-        if(!map[k].art && a) map[k].art=a;
-      });
+      (sel.artists||[]).forEach(function(a){ put(a.name, a.pic||a.art||a.picture||a.img||globalArt[(a.name||'').trim()], 0); });
+      (sel.songs||[]).forEach(function(t){ put(t.artist, artOf(t)||globalArt[(t.artist||'').trim()], 1); });
     }
-    // fallback to history if selection has no artists
-    var top=Object.keys(map).map(function(k){return map[k]}).sort(function(a,b){return b.n-a.n || (b.art?1:0)-(a.art?1:0)});
+    var top=Object.keys(map).map(function(k){ var o=map[k]; if(!o.art) o.art=globalArt[o.name]||''; return o; }).sort(function(a,b){return b.n-a.n || (b.art?1:0)-(a.art?1:0)});
     if(!top.length){
-      var hist=(S.hist||[]);
       var hm={};
-      hist.forEach(function(t){ var k=(t.artist||'').trim(); if(!k) return; var a=artOf(t); if(!hm[k]) hm[k]={name:k,art:a,n:0}; hm[k].n++; if(!hm[k].art&&a) hm[k].art=a; });
-      top=Object.keys(hm).map(function(k){return hm[k]}).sort(function(a,b){return b.n-a.n});
+      (S.hist||[]).forEach(function(t){ put(t.artist, artOf(t)||globalArt[(t.artist||'').trim()], 1); });
+      top=Object.keys(map).map(function(k){ var o=map[k]; if(!o.art) o.art=globalArt[o.name]||''; return o; }).sort(function(a,b){return b.n-a.n});
     }
-    top=top.slice(0,8);
+    top=top.filter(function(a){return a.name}).slice(0,8);
     box.innerHTML='';
     if(!top.length){
       box.innerHTML='<div style="color:var(--mut);font-size:13px;padding:8px 0">Añade artistas a tu lista y aparecerán aquí.</div>';
@@ -16193,8 +16198,9 @@ html[data-theme=earth] body.gx .list .row:hover .ttl,html[data-theme=earth] body
     top.forEach(function(a){
       var b=document.createElement('button');
       b.type='button'; b.className='hl-artist'; b.title=a.name;
-      var art=String(a.art||'').replace(/"/g,'&quot;');
-      var avStyle=art?('background-image:url("'+art+'")'):'display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--g);background:rgba(var(--rgb),.12)';
+      var art=String(a.art||globalArt[a.name]||'').trim();
+      var safeArt=art.replace(/"/g,'&quot;').replace(/'/g,'%27');
+      var avStyle=art?('background-image:url("'+safeArt+'");background-size:cover;background-position:center'):'display:grid;place-items:center;font-weight:900;font-size:22px;color:var(--g);background:rgba(var(--rgb),.12)';
       var avInner=art?'':esc((a.name||'?').charAt(0).toUpperCase());
       b.innerHTML='<div class="av" style="'+avStyle+'">'+avInner+'</div><b>'+esc(a.name)+'</b><span>'+(a.n? (a.n+' canción'+(a.n===1?'':'es')) : 'En tu lista')+'</span>';
       b.onclick=function(){
