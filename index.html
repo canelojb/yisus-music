@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -17669,6 +17669,834 @@ try{if(typeof renderSels==='function')renderSels();if(typeof renderSel==='functi
   setTimeout(showIdle,2200);
 })();
 </script>
+<!--YS-IMPROVE-START-->
+<style id="ys-improve-css">
+/* ===== YISUS MUSIC · MEJORAS 2026-12 ===== */
+
+/* --- móvil: header más limpio (sin avatar suelto ni atajo Ctrl+K) --- */
+@media(max-width:900px){
+  html body.gx .yp-top #ypUser{display:none!important}
+  html body.gx .yp-search kbd{display:none!important}
+  html body.gx .yp-search{padding-left:16px!important;gap:10px!important}
+  html body.gx .yp-search input{font-size:15px!important}
+  html body.gx .yp-search>svg{width:20px!important;height:20px!important}
+}
+
+/* --- botón de letra en la barra --- */
+#bLyrics{display:inline-flex;align-items:center;justify-content:center;color:var(--mut);flex:none;position:relative}
+#bLyrics:hover{color:var(--g);background:var(--s3)}
+#bLyrics.off{opacity:.4}
+@media(max-width:900px){#bLyrics.off{display:none!important}}
+#bLyrics .ic{width:17px;height:17px}
+html body.gx .pbar #bLyrics{width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important}
+@media(max-width:760px){
+  html body.gx .pbar #bLyrics{width:30px!important;height:30px!important;min-width:30px!important;min-height:30px!important}
+}
+
+/* --- buscador: recientes, exploración y voz --- */
+.ys-search-tools{display:flex;flex-direction:column;gap:11px;margin:2px 0 14px}
+.ys-st-row{display:flex;align-items:flex-start;gap:9px;flex-wrap:wrap;min-width:0}
+.ys-st-label{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);font-weight:800;min-width:64px;padding-top:7px;flex:none}
+.ys-st-chips{display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.ys-st-chip{display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:var(--s2);border:1px solid var(--line2);color:var(--mut);font-size:12.5px;font-weight:600;line-height:1.2;transition:color .15s,border-color .15s,transform .15s;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ys-st-chip:hover{border-color:var(--g2);color:var(--tx);transform:translateY(-1px)}
+.ys-st-clear{font-size:11px;color:var(--dim);padding:7px 4px;flex:none}
+.ys-st-clear:hover{color:var(--red)}
+.ys-qwrap{position:relative;display:block;width:100%}
+.ys-qwrap .field{width:100%;padding-right:52px}
+.ys-voice{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut);background:var(--s2);border:1px solid var(--line2);transition:color .15s,border-color .15s,box-shadow .15s}
+.ys-voice:hover{color:var(--g);border-color:var(--g2)}
+.ys-voice svg{width:17px;height:17px}
+.ys-voice.rec{color:var(--g);border-color:var(--g2);animation:ysVoicePulse 1.2s ease-in-out infinite}
+@keyframes ysVoicePulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--rgb),.24)}50%{box-shadow:0 0 0 7px rgba(var(--rgb),.06)}}
+@media(max-width:700px){
+  .ys-st-label{min-width:100%;padding-top:0}
+  .ys-st-row{gap:7px}
+  .ys-qwrap .field{font-size:16px!important}
+}
+
+/* --- panel de letra sincronizada --- */
+#ysLyr{position:fixed;inset:0;z-index:96000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(0,0,0,.72);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#ysLyr.on{display:flex}
+body.ys-lyr-open{overflow:hidden}
+.ysLyr-box{width:min(640px,100%);max-height:min(82vh,780px);display:flex;flex-direction:column;background:linear-gradient(160deg,var(--s2),var(--s1) 55%,var(--bg));border:1px solid rgba(var(--rgb),.22);border-radius:22px;box-shadow:0 30px 80px #000a,inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+.ysLyr-head{display:flex;gap:14px;align-items:center;padding:16px 18px;border-bottom:1px solid rgba(var(--rgb),.12);flex:none;min-width:0}
+.ysLyr-art{width:56px;height:56px;border-radius:12px;background:var(--s3) center/cover no-repeat;flex:none;border:1px solid var(--line2);box-shadow:0 6px 18px #0006;display:grid;place-items:center}
+.ysLyr-art:empty::before{content:"♪";font-size:23px;color:var(--g);opacity:.75}
+.ysLyr-meta{min-width:0;flex:1}
+.ysLyr-meta b{display:block;font-size:17px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.01em}
+.ysLyr-meta span{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.ysLyr-src{font-size:9.5px;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin-top:4px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.ysLyr-close{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--mut);flex:none;background:var(--s2);border:1px solid var(--line2)}
+.ysLyr-close:hover{color:var(--tx);background:var(--s3)}
+.ysLyr-close .ic{width:16px;height:16px}
+.ysLyr-body{flex:1;overflow:auto;padding:12px 18px 26px;scroll-behavior:smooth;overscroll-behavior:contain;min-height:120px}
+.ysLyr-line{padding:7px 10px;border-radius:10px;font-size:16px;line-height:1.5;color:var(--mut);cursor:pointer;transition:color .18s,background .18s,transform .18s;transform-origin:left center}
+.ysLyr-line:hover{color:var(--tx);background:rgba(255,255,255,.045)}
+.ysLyr-line.now{color:var(--g);background:rgba(var(--rgb),.09);font-weight:700;transform:scale(1.012)}
+.ysLyr-line.now::before{content:"♪";display:inline-block;margin-right:8px;font-size:12px;opacity:.9}
+.ysLyr-plain{font-size:16px;line-height:1.85;color:var(--tx);white-space:pre-wrap;overflow-wrap:anywhere;padding:6px 4px}
+.ysLyr-empty{padding:46px 18px;text-align:center;color:var(--mut);font-size:14px;line-height:1.6}
+.ysLyr-empty b{display:block;color:var(--tx);font-size:17px;margin-bottom:6px}
+.ysLyr-spin{width:22px;height:22px;border:2px solid rgba(var(--rgb),.2);border-top-color:var(--g);border-radius:50%;animation:ysLyrSpin .8s linear infinite;margin:34px auto}
+@keyframes ysLyrSpin{to{transform:rotate(360deg)}}
+.ysLyr-foot{padding:10px 18px 14px;border-top:1px solid rgba(var(--rgb),.1);display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between;flex:none;background:rgba(0,0,0,.12)}
+.ysLyr-foot-links{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ysLyr-foot a{font-size:11.5px;color:var(--dim);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.ysLyr-foot a:hover{color:var(--g)}
+.ys-now-lyr-btn{min-height:30px!important;padding:4px 11px!important;font-size:10px!important;border-radius:99px!important;margin-left:auto;flex:none}
+.ysLyr-share{font-size:11.5px;color:var(--mut);font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid var(--line2);background:var(--s2)}
+.ysLyr-share:hover{color:var(--g);border-color:var(--g2)}
+@media(max-width:560px){
+  #ysLyr{padding:0;align-items:flex-end}
+  .ysLyr-box{max-height:88dvh;border-radius:22px 22px 0 0;width:100%;max-width:100%}
+  .ysLyr-head{padding:14px}
+  .ysLyr-body{padding:10px 14px 22px}
+  .ysLyr-line{font-size:15px;padding:7px 7px}
+  .ysLyr-foot{padding:9px 14px 12px}
+}
+@media(prefers-reduced-motion:reduce){
+  .ysLyr-line,.ysLyr-spin,.ys-voice{transition:none!important;animation:none!important}
+  .ysLyr-body{scroll-behavior:auto}
+}
+
+</style>
+<script id="ys-improve-js">
+/* ==========================================================================
+   YISUS MUSIC · MEJORAS 2026-12
+   1) Letra sincronizada en la app (LRCLIB, sin claves) + botón "Letra".
+   2) Buscador con búsquedas recientes, exploración por estilo y voz.
+   3) Limpieza del header móvil (sin avatar suelto ni Ctrl+K) y theme-color.
+   Todo es aditivo: no reescribe el motor de reproducción existente.
+   ========================================================================== */
+(function(){
+  'use strict';
+  if (window.__ysImprove) return;
+  window.__ysImprove = { v: '2026.12' };
+
+  var $id = function (id) { return document.getElementById(id); };
+  var esc = function (s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  };
+  var clean = function (s) { return String(s == null ? '' : s).replace(/\s+/g, ' ').trim(); };
+  var toast = function (m) { try { if (typeof window.toast === 'function') window.toast(m); } catch (e) {} };
+  var reduced = function () { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); };
+  var typing = function (e) {
+    var t = e && e.target;
+    return !!(t && (/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName) || t.isContentEditable));
+  };
+
+  /* ------------------------------------------------------------------
+     Canción actual: usa cur (motor) y, si no, la barra de reproducción.
+     ------------------------------------------------------------------ */
+  function uiTrack() {
+    var bt = $id('bTitle'), ba = $id('bArtist');
+    var title = clean(bt && bt.textContent), artist = clean(ba && ba.textContent);
+    if (!title || /^nada sonando$/i.test(title)) return null;
+    artist = artist.replace(/^elige una canci[oó]n.*$/i, '').replace(/\s+·\s+.*$/, '').trim();
+    return { title: title, artist: artist };
+  }
+  function nowTrack() {
+    var c = (typeof window.cur !== 'undefined') ? window.cur : null;
+    if (c && (c.title || c.name)) return { title: String(c.title || c.name), artist: String(c.artist || '') };
+    return uiTrack();
+  }
+  function artNow() {
+    var c = (typeof window.cur !== 'undefined') ? window.cur : null;
+    if (c && (c.art || c.cover || c.pic)) return c.art || c.cover || c.pic;
+    var cov = $id('bCover');
+    if (cov && cov.style.backgroundImage && cov.style.backgroundImage !== 'none') return cov.style.backgroundImage;
+    var art = $id('art');
+    if (art && art.style.backgroundImage && art.style.backgroundImage !== 'none') return art.style.backgroundImage;
+    var pc = $id('pcover');
+    if (pc && pc.style.backgroundImage && pc.style.backgroundImage !== 'none') return pc.style.backgroundImage;
+    return '';
+  }
+  function nowPos() {
+    try { if (typeof window.playPos === 'function') return window.playPos() || 0; } catch (e) {}
+    var a = $id('audio');
+    return (a && a.currentTime) || 0;
+  }
+
+  /* ==================================================================
+     1 · LETRA SINCRONIZADA
+     ================================================================== */
+  var LKEY = 'yisus_lyrics_cache_v1';
+  var lcache = {};
+  try { lcache = JSON.parse(localStorage.getItem(LKEY) || '{}') || {}; } catch (e) { lcache = {}; }
+
+  function saveLCache() {
+    try {
+      var keys = Object.keys(lcache);
+      if (keys.length > 60) {
+        keys.sort(function (a, b) { return (lcache[a].exp || 0) - (lcache[b].exp || 0); });
+        keys.slice(0, keys.length - 60).forEach(function (k) { delete lcache[k]; });
+      }
+      localStorage.setItem(LKEY, JSON.stringify(lcache));
+    } catch (e) {}
+  }
+  function cleanTitle(t) {
+    return clean(t)
+      .replace(/\s*[\(\[\{][^\)\]\}]*(official|video|audio|remix|edit|version|letra|lyric|live|acoustic)[^\)\]\}]*[\)\]\}]/gi, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+  }
+  function parseLRC(s) {
+    var out = [];
+    String(s || '').split(/\r?\n/).forEach(function (line) {
+      var m = line.match(/^\[(\d{1,3}):(\d{2})(?:[.:](\d{1,3}))?\]\s*(.*)$/);
+      if (!m) return;
+      var t = (+m[1]) * 60 + (+m[2]);
+      if (m[3]) t += (m[3].length === 2 ? (+m[3]) / 100 : (+m[3]) / 1000);
+      var txt = m[4].replace(/<[^>]*>/g, '').trim();
+      if (txt) out.push({ t: t, x: txt });
+    });
+    out.sort(function (a, b) { return a.t - b.t; });
+    return out;
+  }
+  function fetchT(url, ms) {
+    var ctl = new AbortController();
+    var to = setTimeout(function () { ctl.abort(); }, ms || 9000);
+    return fetch(url, { signal: ctl.signal }).then(function (r) {
+      clearTimeout(to);
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function (e) { clearTimeout(to); throw e; });
+  }
+  async function findLyrics(track) {
+    var key = (track.title + '::' + track.artist).toLowerCase();
+    var hit = lcache[key];
+    if (hit && hit.exp > Date.now()) return hit;
+
+    var cands = [{ t: track.title, a: track.artist }];
+    var ct = cleanTitle(track.title);
+    if (ct && ct.toLowerCase() !== track.title.toLowerCase()) cands.push({ t: ct, a: track.artist });
+
+    var best = null;
+    for (var i = 0; i < cands.length && !best; i++) {
+      try {
+        var r = await fetchT('https://lrclib.net/api/get?artist_name=' + encodeURIComponent(cands[i].a) + '&track_name=' + encodeURIComponent(cands[i].t), 7000);
+        if (r && r.syncedLyrics) best = r;
+        else if (r && r.plainLyrics) best = best || r;
+      } catch (e) {}
+    }
+    if (!best) {
+      try {
+        var arr = await fetchT('https://lrclib.net/api/search?track_name=' + encodeURIComponent(ct || track.title) + '&artist_name=' + encodeURIComponent(track.artist), 9000);
+        if (Array.isArray(arr)) {
+          for (var j = 0; j < arr.length; j++) {
+            if (arr[j] && arr[j].syncedLyrics) { best = arr[j]; break; }
+          }
+          if (!best && arr[0]) best = arr[0];
+        }
+      } catch (e) {}
+    }
+    if (!best) return null;
+
+    var out = {
+      synced: parseLRC(best.syncedLyrics || ''),
+      plain: best.plainLyrics || '',
+      name: best.trackName || track.title,
+      artist: best.artistName || track.artist,
+      dur: best.duration || 0,
+      exp: Date.now() + 7 * 864e5
+    };
+    lcache[key] = out;
+    saveLCache();
+    return out;
+  }
+
+  var lbox = null, lbody = null, lopened = false, llines = [], lidx = -1, lraf = 0, lkey = '', llastPos = -1;
+  var ltitleEl = null, lartistEl = null, lartEl = null, lsrcEl = null;
+  var lastFocus = null, lspin = 0;
+
+  function buildLyrics() {
+    if (lbox) return;
+    lbox = document.createElement('div');
+    lbox.id = 'ysLyr';
+    lbox.setAttribute('role', 'dialog');
+    lbox.setAttribute('aria-modal', 'true');
+    lbox.setAttribute('aria-label', 'Letra de la canción');
+    lbox.innerHTML =
+      '<div class="ysLyr-box">' +
+        '<div class="ysLyr-head">' +
+          '<div class="ysLyr-art" id="ysLyrArt"></div>' +
+          '<div class="ysLyr-meta"><b id="ysLyrTitle"></b><span id="ysLyrArtist"></span><div class="ysLyr-src" id="ysLyrSrc"></div></div>' +
+          '<button type="button" class="ysLyr-close" id="ysLyrClose" aria-label="Cerrar letra">' +
+            '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>' +
+          '</button>' +
+        '</div>' +
+        '<div class="ysLyr-body" id="ysLyrBody"></div>' +
+        '<div class="ysLyr-foot">' +
+          '<div class="ysLyr-foot-links">' +
+            '<a id="ysLyrGenius" href="#" target="_blank" rel="noopener">Buscar en Genius ↗</a>' +
+            '<a href="https://lrclib.net" target="_blank" rel="noopener">Letras: LRCLIB</a>' +
+            '<a id="ysLyrDl" href="#" download="letra.lrc">Descargar .lrc</a>' +
+          '</div>' +
+          '<button type="button" class="ysLyr-share" id="ysLyrShare">Compartir</button>' +
+        '</div>' +
+      '</div>';
+    document.body.appendChild(lbox);
+    lbody = $id('ysLyrBody');
+    ltitleEl = $id('ysLyrTitle');
+    lartistEl = $id('ysLyrArtist');
+    lartEl = $id('ysLyrArt');
+    lsrcEl = $id('ysLyrSrc');
+
+    lbox.addEventListener('click', function (e) { if (e.target === lbox) closeLyrics(); });
+    $id('ysLyrClose').addEventListener('click', closeLyrics);
+    $id('ysLyrShare').addEventListener('click', shareLyrics);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && lopened) closeLyrics();
+    });
+    // trampa de foco: Tab/Shift+Tab no salen del panel
+    lbox.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = lbox.querySelectorAll('button, a[href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (!f.length) return;
+      var first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+  }
+
+  function setLyricsHead(tr) {
+    lbox.setAttribute('aria-label', 'Letra de ' + (tr.title || 'la canción'));
+    ltitleEl.textContent = tr.title || 'Sin título';
+    lartistEl.textContent = tr.artist || 'Artista desconocido';
+    var art = artNow();
+    if (art && art !== 'none') lartEl.style.backgroundImage = art;
+    else lartEl.style.backgroundImage = 'none';
+    lsrcEl.textContent = 'Letra sincronizada · LRCLIB';
+  }
+
+  function paintLine(i, on) {
+    if (!llines.length) return;
+    var el = lbody.querySelector('.ysLyr-line[data-i="' + i + '"]');
+    if (el) el.classList.toggle('now', on);
+  }
+
+  function highlight(force) {
+    if (!llines.length || !lbody) return;
+    var pos = nowPos();
+    var idx = -1;
+    for (var i = 0; i < llines.length; i++) {
+      if (llines[i].t <= pos + 0.3) idx = i; else break;
+    }
+    if (idx === lidx && !force) return;
+    if (lidx >= 0) paintLine(lidx, false);
+    lidx = idx;
+    if (lidx < 0) return;
+    paintLine(lidx, true);
+    var el = lbody.querySelector('.ysLyr-line[data-i="' + lidx + '"]');
+    if (el && el.scrollIntoView) {
+      try { el.scrollIntoView({ block: 'center', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {}
+    }
+  }
+
+  function loopLyrics() {
+    if (!lopened) { lraf = 0; return; }
+    highlight(false);
+    // si cambia la canción mientras el panel está abierto, recargar
+    var tr = nowTrack();
+    if (tr) {
+      var k = (tr.title + '|' + tr.artist).toLowerCase();
+      if (k !== lkey) openLyrics(true);
+    }
+    lraf = requestAnimationFrame(loopLyrics);
+  }
+
+  function seekTo(t) {
+    try {
+      if (typeof window.engine !== 'undefined' && window.engine === 'yt' && window.yp && window.ypReady && window.yp.seekTo) {
+        window.yp.seekTo(t); return;
+      }
+      var a = $id('audio');
+      if (a && isFinite(t)) {
+        a.currentTime = t;
+        if (a.paused && a.play) a.play().catch(function () {});
+      }
+    } catch (e) {}
+  }
+
+  function renderLyrics(data, tr) {
+    lbody.innerHTML = '';
+    llines = (data && data.synced && data.synced.length) ? data.synced : [];
+    var dl = $id('ysLyrDl');
+    if (dl) dl.style.display = llines.length ? '' : 'none';
+    if (llines.length) {
+      var frag = document.createDocumentFragment();
+      llines.forEach(function (ln, i) {
+        var d = document.createElement('div');
+        d.className = 'ysLyr-line';
+        d.setAttribute('data-i', i);
+        d.setAttribute('data-t', ln.t);
+        d.textContent = ln.x;
+        d.addEventListener('click', function () { seekTo(ln.t); highlight(true); });
+        frag.appendChild(d);
+      });
+      lbody.appendChild(frag);
+      if (dl) {
+        try {
+          var txt = llines.map(function (ln) {
+            var m = Math.floor(ln.t / 60), s = ln.t % 60;
+            var cs = Math.round((s - Math.floor(s)) * 100);
+            var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+            return '[' + pad(m) + ':' + pad(Math.floor(s)) + '.' + pad(cs) + ']' + ln.x;
+          }).join('\n');
+          dl.href = 'data:text/plain;charset=utf-8,' + encodeURIComponent(txt);
+          dl.download = (tr.title + ' - ' + (tr.artist || '')).replace(/[\\/:*?"<>|]/g, '_') + '.lrc';
+        } catch (e) { if (dl) dl.style.display = 'none'; }
+      }
+      lidx = -1;
+      lsrcEl.textContent = (data.name && data.name.toLowerCase() !== tr.title.toLowerCase() ? 'Coincidencia: ' + cleanTitle(data.name) + ' · ' : '') + 'LRCLIB';
+      highlight(true);
+    } else if (data && data.plain) {
+      var p = document.createElement('div');
+      p.className = 'ysLyr-plain';
+      p.textContent = data.plain;
+      lbody.appendChild(p);
+      lsrcEl.textContent = 'LRCLIB · sin sincronía';
+    } else {
+      lbody.innerHTML = '<div class="ysLyr-empty"><b>No hay letra disponible</b>Prueba con otra canción o búscala en Genius.</div>';
+      lsrcEl.textContent = 'Sin letra';
+    }
+  }
+
+  async function openLyrics(keep) {
+    buildLyrics();
+    var tr = nowTrack();
+    if (!tr) { toast('Reproduce una canción para ver su letra'); return; }
+    if (!keep) {
+      lastFocus = document.activeElement;
+      lbox.classList.add('on');
+      document.body.classList.add('ys-lyr-open');
+      lopened = true;
+    }
+    setLyricsHead(tr);
+    lkey = (tr.title + '|' + tr.artist).toLowerCase();
+    $id('ysLyrGenius').href = 'https://genius.com/search?q=' + encodeURIComponent((tr.artist ? tr.artist + ' ' : '') + tr.title);
+    lbody.innerHTML = '<div class="ysLyr-spin"></div>';
+    llines = []; lidx = -1;
+    if (!lraf) lraf = requestAnimationFrame(loopLyrics);
+    try {
+      var data = await findLyrics(tr);
+      // si mientras se cargaba cambió la canción, no pintar la anterior
+      var now = nowTrack();
+      if (now && (now.title + '|' + now.artist).toLowerCase() !== lkey) return;
+      renderLyrics(data, tr);
+    } catch (e) {
+      if (lbody) lbody.innerHTML = '<div class="ysLyr-empty"><b>No pude cargar la letra</b>Comprueba tu conexión o búscala en Genius.</div>';
+    }
+    setTimeout(function () { try { $id('ysLyrClose').focus({ preventScroll: true }); } catch (e) {} }, 30);
+  }
+
+  function closeLyrics() {
+    if (!lbox) return;
+    lbox.classList.remove('on');
+    document.body.classList.remove('ys-lyr-open');
+    lopened = false;
+    if (lraf) { cancelAnimationFrame(lraf); lraf = 0; }
+    if (lastFocus && lastFocus.focus) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+  }
+
+  async function shareLyrics() {
+    var tr = nowTrack();
+    if (!tr) return;
+    var text = '♪ ' + tr.title + (tr.artist ? ' — ' + tr.artist : '') + ' · YISUS MUSIC';
+    if (navigator.share) {
+      try { await navigator.share({ title: 'YISUS MUSIC', text: text, url: location.href }); } catch (e) {}
+    } else {
+      try { await navigator.clipboard.writeText(text); toast('Copiado'); } catch (e) { toast(text); }
+    }
+  }
+
+  /* botón de letra en la barra de reproducción */
+  function addLyricsButton() {
+    var pnow = document.querySelector('.pbar .pnow');
+    if (!pnow || $id('bLyrics')) return;
+    var b = document.createElement('button');
+    b.id = 'bLyrics';
+    b.type = 'button';
+    b.className = 'icon-btn';
+    b.title = 'Ver letra sincronizada';
+    b.setAttribute('aria-label', 'Ver letra sincronizada');
+    b.innerHTML = '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h9"/></svg>';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); openLyrics(false); });
+    pnow.appendChild(b);
+  }
+
+  /* botón "Letra" dentro del reproductor a pantalla completa del móvil */
+  function patchNowSheet() {
+    var ns = $id('ysNowSheet');
+    if (!ns || $id('ysNowLyr')) return;
+    var head = ns.querySelector('.ys-now-head');
+    var close = head ? head.querySelector('.ys-m-close') : null;
+    if (!head) return;
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'btn ys-now-lyr-btn';
+    b.id = 'ysNowLyr';
+    b.innerHTML = '♫ Letra';
+    b.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      var scrim = ns.querySelector('[data-ys-close]');
+      if (scrim) scrim.click();
+      setTimeout(function () { openLyrics(false); }, 60);
+    });
+    if (close) head.insertBefore(b, close); else head.appendChild(b);
+  }
+
+  /* ==================================================================
+     2 · BUSCADOR: recientes, exploración y voz
+     ================================================================== */
+  var RKEY = 'yisus_recent_searches_v1';
+  function recentList() {
+    try { var a = JSON.parse(localStorage.getItem(RKEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; }
+  }
+  function addRecent(q) {
+    q = clean(q);
+    if (!q) return;
+    var a = recentList().filter(function (x) { return String(x).toLowerCase() !== q.toLowerCase(); });
+    a.unshift(q);
+    a = a.slice(0, 8);
+    try { localStorage.setItem(RKEY, JSON.stringify(a)); } catch (e) {}
+    drawRecent();
+  }
+  function chip(label, onclk, cls) {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ys-st-chip' + (cls ? ' ' + cls : '');
+    b.textContent = label;
+    b.addEventListener('click', function (e) { e.preventDefault(); onclk(); });
+    return b;
+  }
+  function drawRecent() {
+    var box = $id('ysRecent');
+    if (!box) return;
+    box.innerHTML = '';
+    var a = recentList();
+    a.forEach(function (q) {
+      box.appendChild(chip(q, function () { addRecent(q); if (typeof window.doSearch === 'function') doSearch(q); }));
+    });
+    var clr = $id('ysClearRecent');
+    if (clr) clr.style.display = a.length ? '' : 'none';
+    if (!a.length) {
+      var s = document.createElement('span');
+      s.className = 'sub';
+      s.style.fontSize = '12px';
+      s.style.paddingTop = '6px';
+      s.textContent = 'Todavía no hay búsquedas';
+      box.appendChild(s);
+    }
+  }
+
+  function buildSearch() {
+    var card = document.querySelector('#p-search .card');
+    var q = $id('q');
+    if (!card || !q || $id('ysSearchTools')) return;
+
+    // envolver el input para colocar el micrófono a la derecha
+    var wrap = document.createElement('div');
+    wrap.className = 'ys-qwrap';
+    q.parentNode.insertBefore(wrap, q);
+    wrap.appendChild(q);
+
+    var tools = document.createElement('div');
+    tools.id = 'ysSearchTools';
+    tools.className = 'ys-search-tools';
+    tools.innerHTML =
+      '<div class="ys-st-row"><span class="ys-st-label">Recientes</span><div class="ys-st-chips" id="ysRecent"></div><button type="button" class="ys-st-clear" id="ysClearRecent">Borrar</button></div>' +
+      '<div class="ys-st-row"><span class="ys-st-label">Explora</span><div class="ys-st-chips" id="ysQuick"></div></div>';
+    card.insertBefore(tools, wrap);
+
+    var quick = ['Trap', 'Trap latino', 'Reggaetón', 'Electrónica', 'Phonk', 'Anime', 'R&B', 'Pop', 'Rock', 'Baladas'];
+    var qbox = $id('ysQuick');
+    quick.forEach(function (g) {
+      qbox.appendChild(chip(g, function () { addRecent(g); if (typeof window.doSearch === 'function') doSearch(g); }));
+    });
+    drawRecent();
+    var clearBtn = $id('ysClearRecent');
+    clearBtn.style.display = 'none';
+    clearBtn.addEventListener('click', function () {
+      try { localStorage.removeItem(RKEY); } catch (e) {}
+      drawRecent();
+    });
+
+    // registrar búsquedas al pulsar Enter
+    q.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') addRecent(q.value);
+    });
+
+    // búsqueda por voz
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SR) {
+      var mic = document.createElement('button');
+      mic.id = 'ysVoice';
+      mic.type = 'button';
+      mic.className = 'ys-voice';
+      mic.setAttribute('aria-label', 'Buscar con la voz');
+      mic.title = 'Buscar con la voz';
+      mic.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>';
+      wrap.appendChild(mic);
+      var rec = null;
+      mic.addEventListener('click', function (e) {
+        e.preventDefault(); e.stopPropagation();
+        if (rec) { try { rec.stop(); } catch (x) {} return; }
+        var r = new SR();
+        r.lang = 'es-ES';
+        r.interimResults = false;
+        r.maxAlternatives = 1;
+        r.onstart = function () { mic.classList.add('rec'); mic.setAttribute('aria-pressed', 'true'); toast('Habla ahora: di una canción o artista'); };
+        r.onresult = function (ev) {
+          var t = ev.results && ev.results[0] && ev.results[0][0] ? ev.results[0][0].transcript : '';
+          if (t) { q.value = t; addRecent(t); if (typeof doSearch === 'function') doSearch(t); }
+        };
+        r.onerror = function (ev) { toast(ev && ev.error === 'not-allowed' ? 'Activa el micrófono para buscar con la voz' : 'No te he entendido, prueba otra vez'); };
+        r.onend = function () { mic.classList.remove('rec'); mic.setAttribute('aria-pressed', 'false'); rec = null; };
+        try { r.start(); rec = r; } catch (x) { toast('No puedo usar el micrófono aquí'); }
+      });
+    }
+  }
+
+  /* ==================================================================
+     3 · PULIDO: theme-color, placeholder móvil, arranque
+     ================================================================== */
+  function syncThemeColor() {
+    var bg = '';
+    try { bg = getComputedStyle(document.documentElement).getPropertyValue('--bg').trim(); } catch (e) {}
+    var m = document.querySelector('meta[name="theme-color"]');
+    if (m && bg) m.setAttribute('content', bg);
+  }
+
+  function polish() {
+    syncThemeColor();
+    try {
+      new MutationObserver(syncThemeColor).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'data-visual-mode'] });
+    } catch (e) {}
+    if (window.matchMedia && matchMedia('(max-width: 900px)').matches) {
+      var q = $id('q'), ys = $id('ypSearch');
+      if (q) q.placeholder = 'Canción o artista…';
+      if (ys && ys.placeholder) ys.placeholder = 'Busca tu música…';
+    }
+  }
+
+  addLyricsButton();
+  buildSearch();
+  polish();
+
+  // el reproductor a pantalla completa se crea la primera vez que se abre
+  try {
+    new MutationObserver(patchNowSheet).observe(document.body, { childList: true, subtree: false });
+  } catch (e) {}
+  patchNowSheet();
+
+  // el botón "Letra" del hero abre ahora la letra en la app (antes abría Genius)
+  var hLyr = $id('hLyr');
+  if (hLyr) hLyr.onclick = function (e) { if (e) e.preventDefault(); openLyrics(false); };
+
+  // estados del botón de la barra
+  var bLyrics = $id('bLyrics');
+  function refreshLyricsBtn() {
+    if (!bLyrics) bLyrics = $id('bLyrics');
+    if (!bLyrics) return;
+    bLyrics.classList.toggle('off', !nowTrack());
+  }
+  try {
+    var bt = $id('bTitle');
+    if (bt) new MutationObserver(refreshLyricsBtn).observe(bt, { childList: true, characterData: true, subtree: true });
+  } catch (e) {}
+  refreshLyricsBtn();
+})();
+
+</script>
+<!--YS-IMPROVE-END-->
+<!--YS-LOGO-PREMIUM-START-->
+<style id="ys-logo-premium-css">
+/* ===== YISUS MUSIC · IDENTIDAD PREMIUM (2026) ===== */
+/* Aura y barrido de brillo del emblema Y */
+.ysp-aura{animation:yspAura 4.6s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes yspAura{0%,100%{opacity:.7;transform:scale(1)}50%{opacity:1;transform:scale(1.045)}}
+.ysp-shine{animation:yspSweep 6.8s cubic-bezier(.45,.05,.2,1) infinite}
+@keyframes yspSweep{0%,60%{transform:translateX(0)}92%,100%{transform:translateX(1100px)}}
+
+/* Wordmark con brillo champagne */
+.ysp-word,.ysp-word-static{position:relative}
+@supports((-webkit-background-clip:text) or (background-clip:text)){
+  .ysp-word{
+    background:linear-gradient(100deg,#ffffff 10%,#c9a6ff 26%,#ffffff 42%,#ffd9a4 60%,#ffffff 84%);
+    background-size:300% 100%;
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent!important;-webkit-text-fill-color:transparent;
+    animation:yspWord 8s linear infinite;
+  }
+  @keyframes yspWord{0%{background-position:150% 0}100%{background-position:-50% 0}}
+  .ysp-word-static{
+    background:linear-gradient(102deg,#ffffff 12%,#d8b4ff 34%,#ffffff 52%,#ffd9a4 74%,#ffffff 92%);
+    -webkit-background-clip:text;background-clip:text;
+    color:transparent!important;-webkit-text-fill-color:transparent;
+  }
+}
+.ysp-side-sub{color:#e8cb94!important;letter-spacing:.27em!important;text-shadow:0 0 16px rgba(255,216,150,.22)!important}
+
+/* Micro-interacción del logo de la barra lateral */
+.brand .lgo{transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+body:not(.gx) .brand:hover .lgo{transform:rotate(-5deg) scale(1.07)}
+
+/* Portadas con el emblema: relieve premium sutil */
+.ys-logo-cover .ys-logo-mark{filter:drop-shadow(0 8px 22px rgba(124,44,255,.3))}
+
+@media(prefers-reduced-motion:reduce){
+  .ysp-aura,.ysp-shine,.ysp-word{animation:none!important}
+  .brand .lgo{transition:none!important}
+}
+</style>
+<script id="ys-logo-premium-js">
+(function(){
+  'use strict';
+  var q = function (s, r) { return (r || document).querySelector(s); };
+
+  /* Geometría de la Y de YISUS: silueta unificada (brazos + pie) */
+  var D = 'M735 245 H845 L960 525 L1075 245 H1185 L1015 690 H990 V715 H930 V690 H905 Z';
+  var SEL = 'svg.yisus-premium-y,svg.ys-logo-mark,svg.yp-mbrand-logo,.yp-hero-logo svg';
+
+  /* Defs compartidos: degradado enriquecido, bisel, profundidad, filo champagne, aura, brillo */
+  var DEFS = '<svg id="yspDefs" width="0" height="0" style="position:absolute;left:-99px;top:-99px;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>' +
+    '<linearGradient id="yspY" x1="715" y1="225" x2="1205" y2="735" gradientUnits="userSpaceOnUse">' +
+      '<stop offset="0" stop-color="#6a17ff"/><stop offset=".28" stop-color="#a13bff"/><stop offset=".58" stop-color="#d24bff"/><stop offset=".82" stop-color="#f83bff"/><stop offset="1" stop-color="#ff49d0"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="yspHi" x1="715" y1="225" x2="715" y2="735" gradientUnits="userSpaceOnUse">' +
+      '<stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".34" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".52" stop-color="#ffffff" stop-opacity="0"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="yspLo" x1="715" y1="400" x2="715" y2="735" gradientUnits="userSpaceOnUse">' +
+      '<stop offset="0" stop-color="#0a001e" stop-opacity="0"/><stop offset=".72" stop-color="#0a001e" stop-opacity="0"/><stop offset="1" stop-color="#0a001e" stop-opacity=".5"/>' +
+    '</linearGradient>' +
+    '<linearGradient id="yspGold" x1="715" y1="225" x2="1205" y2="735" gradientUnits="userSpaceOnUse">' +
+      '<stop offset="0" stop-color="#ffe9b8"/><stop offset=".34" stop-color="#ffc96a"/><stop offset=".68" stop-color="#ff9ad2"/><stop offset="1" stop-color="#ff5bd0"/>' +
+    '</linearGradient>' +
+    '<radialGradient id="yspGlow"><stop offset="0" stop-color="#a855ff" stop-opacity=".5"/><stop offset=".55" stop-color="#a855ff" stop-opacity=".17"/><stop offset="1" stop-color="#a855ff" stop-opacity="0"/></radialGradient>' +
+    '<linearGradient id="yspShine"><stop offset="0" stop-color="#ffffff" stop-opacity="0"/><stop offset=".5" stop-color="#ffffff" stop-opacity=".85"/><stop offset="1" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+    '<clipPath id="yspClip"><path d="' + D + '"/></clipPath>' +
+  '</defs></svg>';
+
+  /* Capas por tamaño: full (aura+brillo) / midi (bisel+filo) / mini (bisel) */
+  function inner(t) {
+    var base = '<path class="ysp-base" d="' + D + '" fill="url(#yspY)"/>' +
+               '<path class="ysp-bevel" d="' + D + '" fill="url(#yspHi)" opacity="' + (t === 'mini' ? '.55' : '.62') + '"/>';
+    if (t === 'mini') return base;
+    var edge = '<path class="ysp-edge" d="' + D + '" fill="none" stroke="url(#yspGold)" stroke-width="7" stroke-linejoin="round" opacity=".85"/>';
+    if (t === 'midi') return base + edge;
+    return '<ellipse class="ysp-aura" cx="960" cy="480" rx="230" ry="215" fill="url(#yspGlow)"/>' + base +
+           '<path class="ysp-depth" d="' + D + '" fill="url(#yspLo)"/>' + edge +
+           '<g clip-path="url(#yspClip)" aria-hidden="true"><g transform="skewX(-18)"><rect class="ysp-shine" x="-150" y="120" width="92" height="720" fill="url(#yspShine)"/></g></g>';
+  }
+
+  function tierOf(svg) {
+    var w = 0;
+    try { w = svg.getBoundingClientRect().width; } catch (e) {}
+    if (!w) return 'full';
+    if (svg.classList && svg.classList.contains('ys-logo-mark')) return w < 24 ? 'mini' : 'midi';
+    if (w >= 40) return 'full';
+    if (w >= 24) return 'midi';
+    return 'mini';
+  }
+
+  function upgradeEl(svg) {
+    if (!svg || svg.getAttribute('data-ysp')) return;
+    var t = tierOf(svg);
+    svg.setAttribute('data-ysp', t);
+    try { svg.innerHTML = inner(t); } catch (e) {}
+  }
+
+  function sweep(root) {
+    try {
+      var list = (root || document).querySelectorAll(SEL);
+      for (var i = 0; i < list.length; i++) upgradeEl(list[i]);
+    } catch (e) {}
+  }
+
+  /* ---- Favicon premium: baldosa violeta oscura, filo champagne ---- */
+  function favSVG() {
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><defs>' +
+      '<linearGradient id="fy" x1="715" y1="225" x2="1205" y2="735" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#6a17ff"/><stop offset=".28" stop-color="#a13bff"/><stop offset=".58" stop-color="#d24bff"/><stop offset=".82" stop-color="#f83bff"/><stop offset="1" stop-color="#ff49d0"/></linearGradient>' +
+      '<linearGradient id="fh" x1="715" y1="225" x2="715" y2="735" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".34" stop-color="#ffffff" stop-opacity=".28"/><stop offset=".52" stop-color="#ffffff" stop-opacity="0"/></linearGradient>' +
+      '<linearGradient id="fgd" x1="715" y1="225" x2="1205" y2="735" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe9b8"/><stop offset=".34" stop-color="#ffc96a"/><stop offset=".68" stop-color="#ff9ad2"/><stop offset="1" stop-color="#ff5bd0"/></linearGradient>' +
+      '<radialGradient id="fo"><stop offset="0" stop-color="#a855ff" stop-opacity=".55"/><stop offset=".6" stop-color="#a855ff" stop-opacity=".2"/><stop offset="1" stop-color="#a855ff" stop-opacity="0"/></radialGradient>' +
+      '</defs>' +
+      '<rect width="192" height="192" rx="44" fill="#0a0616"/>' +
+      '<rect x="2" y="2" width="188" height="188" rx="42" fill="none" stroke="#ffffff" stroke-opacity=".09" stroke-width="3"/>' +
+      '<svg x="36" y="33" width="120" height="126" viewBox="715 225 490 510">' +
+        '<ellipse cx="960" cy="480" rx="230" ry="215" fill="url(#fo)"/>' +
+        '<path d="' + D + '" fill="url(#fy)"/>' +
+        '<path d="' + D + '" fill="url(#fh)" opacity=".62"/>' +
+        '<path d="' + D + '" fill="none" stroke="url(#fgd)" stroke-width="7" stroke-linejoin="round" opacity=".85"/>' +
+      '</svg></svg>';
+  }
+
+  var favHref = '';
+  function watchLink(l) {
+    if (!l || l._yspWatch) return;
+    l._yspWatch = 1;
+    try {
+      var mo = new MutationObserver(function () {
+        if (favHref && l.href !== favHref) l.href = favHref;
+      });
+      mo.observe(l, { attributes: true, attributeFilter: ['href'] });
+    } catch (e) {}
+  }
+  function applyFavicon() {
+    try {
+      favHref = 'data:image/svg+xml,' + encodeURIComponent(favSVG());
+      var l = document.querySelector('link[rel="icon"],link[rel="shortcut icon"]');
+      if (l) { l.type = 'image/svg+xml'; l.href = favHref; watchLink(l); }
+      var a = document.querySelector('link[rel="apple-touch-icon"]');
+      if (a) { a.href = favHref; watchLink(a); }
+    } catch (e) {}
+  }
+
+  /* ---- Wordmark premium ---- */
+  function wordmarks() {
+    try {
+      var w1 = q('#gxIntro .gxi-word'); if (w1) w1.classList.add('ysp-word-static');
+      var w2 = q('.brand-copy b'); if (w2 && !w2.classList.contains('ysp-word')) w2.classList.add('ysp-word');
+      var w3 = q('.yp-mbrand-name'); if (w3 && !w3.classList.contains('ysp-word')) w3.classList.add('ysp-word');
+      var s = q('.brand-copy small'); if (s) s.classList.add('ysp-side-sub');
+    } catch (e) {}
+  }
+
+  function init() {
+    try { if (!q('#yspDefs') && document.body) document.body.insertAdjacentHTML('afterbegin', DEFS); } catch (e) {}
+    sweep(document);
+    applyFavicon();
+    wordmarks();
+  }
+
+  if (document.body) init();
+  else document.addEventListener('DOMContentLoaded', init);
+  document.addEventListener('DOMContentLoaded', function () { sweep(document); wordmarks(); });
+  window.addEventListener('load', function () { sweep(document); applyFavicon(); });
+
+  /* Captura logos inyectados más tarde (portadas, topbar, intro, móvil) */
+  try {
+    var mo = new MutationObserver(function (muts) {
+      for (var i = 0; i < muts.length; i++) {
+        var add = muts[i].addedNodes;
+        for (var j = 0; j < add.length; j++) {
+          var n = add[j];
+          if (!n || n.nodeType !== 1) continue;
+          if (n.matches && n.matches(SEL)) { upgradeEl(n); continue; }
+          if (n.querySelectorAll) sweep(n);
+        }
+      }
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+  } catch (e) {}
+})();
+</script>
+<!--YS-LOGO-PREMIUM-END-->
+
 </body>
 </html>
 
