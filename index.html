@@ -2936,11 +2936,11 @@ function artistRow(a,o){
   d.appendChild(cv);d.appendChild(rt);
   var rx=el('div','rx');
   var f=el('button','btn sm','<span>Ficha</span>');f.onclick=function(){openArtist(a)};rx.appendChild(f);
-  var inSel=sel().artists.some(function(x){return x.id===a.id});
+  var inSel=sel().artists.some(function(x){return String(x.id)===String(a.id)});
   var b=el('button','btn sm save'+(inSel?' on':''),inSel?ic('check')+'<span>En lista</span>':ic('plus')+'<span>Añadir</span>');
   b.onclick=function(){
     var s=sel();
-    if(s.artists.some(function(x){return x.id===a.id})){s.artists=s.artists.filter(function(x){return x.id!==a.id});toast('Quitado de «'+s.name+'»')}
+    if(s.artists.some(function(x){return String(x.id)===String(a.id)})){s.artists=s.artists.filter(function(x){return String(x.id)!==String(a.id)});toast('Quitado de «'+s.name+'»')}
     else{addArtist(s,a);addXP(2);toast('Añadido a «'+s.name+'»')}
     save();renderResults();renderSel();renderSels();
   };
@@ -2992,7 +2992,7 @@ function renderSel(){
     var nm=el('b',null,esc(a.name));nm.title=a.name;nm.onclick=function(){openArtist(a)};
     var r=el('button','tb l',ic('radio'));r.title='Radio de '+a.name;r.setAttribute('aria-label',r.title);r.onclick=function(){startRadio(a)};
     var x=el('button','tb r',ic('x'));x.title='Quitar';x.setAttribute('aria-label','Quitar '+a.name);
-    x.onclick=function(){s.artists=s.artists.filter(function(y){return y.id!==a.id});save();renderSel();renderSels()};
+    x.onclick=function(e){if(e){e.stopPropagation();e.preventDefault()}var k=String(a.id),gone=s.artists.filter(function(y){return String(y.id)===k});s.artists=s.artists.filter(function(y){return String(y.id)!==k});try{delete s.w[a.id]}catch(_){}save();renderSel();renderSels();try{renderSources()}catch(_){}toast('Artista «'+a.name+'» quitado',{label:'Deshacer',fn:function(){gone.forEach(function(g){s.artists.push(g)});save();renderSel();renderSels()}})};
     d.appendChild(cv);d.appendChild(nm);d.appendChild(r);d.appendChild(x);A.appendChild(d);
   });
   var G=$('songs');G.innerHTML='';
@@ -3003,7 +3003,7 @@ function renderSel(){
   if(sort==='recent') songs=s.songs.slice().reverse();
   if(!s.songs.length)G.innerHTML='<div class="empty">Todavía no hay canciones. <br><button class="btn sm primary" style="margin-top:10px" onclick="goPage(\'search\')">Buscar música</button></div>';
   songs.forEach(function(t){
-    G.appendChild(trackRow(t,{forceSel:s,play:function(){playFresh(t)},pop:false,save:false}));
+    var _row=trackRow(t,{forceSel:s,play:function(){playFresh(t)},pop:false,save:false});_row.dataset.sid=String(t.id);G.appendChild(_row);
   });
   renderMoodTag();
 }
@@ -3738,7 +3738,7 @@ function sugBlock(sug){
     var r=el('button','icon-btn',ic('radio'));r.title='Radio de '+a.name;r.onclick=function(){startRadio(a)};rx.appendChild(r);
     var inSel=sel().artists.some(function(x){return x.id===a.id});
     var b=el('button','btn sm save'+(inSel?' on':''),inSel?ic('check')+'<span>En lista</span>':ic('plus')+'<span>Añadir</span>');
-    b.onclick=function(){var s=sel();if(s.artists.some(function(x){return x.id===a.id})){s.artists=s.artists.filter(function(x){return x.id!==a.id});toast('Quitado de «'+s.name+'»')}else{addArtist(s,a);addXP(2);toast('Añadido a «'+s.name+'»')}save();renderChat();renderSels();renderSel()};
+    b.onclick=function(){var s=sel();if(s.artists.some(function(x){return String(x.id)===String(a.id)})){s.artists=s.artists.filter(function(x){return String(x.id)!==String(a.id)});toast('Quitado de «'+s.name+'»')}else{addArtist(s,a);addXP(2);toast('Añadido a «'+s.name+'»')}save();renderChat();renderSels();renderSel()};
     rx.appendChild(b);d.appendChild(rx);box.appendChild(d);
   });
   (sug.tracks||[]).forEach(function(t){box.appendChild(trackRow(t,{forceSel:sel(),play:function(){t.why='Sugerida por el asistente';play(t)}}))});
@@ -6918,7 +6918,7 @@ try{fl(theme)}catch(e){}
  function toggleRm(){var on=document.body.classList.toggle('rm-mode');picked={};rm.classList.toggle('on',on);if(on)rmPaint();renderSel()}
  var _rs=renderSel;
  renderSel=function(){_rs.apply(this,arguments);var s=sel(),rows=document.querySelectorAll('#songs .row');
-  rows.forEach(function(r,i){var t=s.songs[i];if(!t)return;
+  rows.forEach(function(r){var sid=r.dataset.sid,t=s.songs.filter(function(z){return String(z.id)===sid})[0];if(!t)return;
    if(!r.querySelector('.tn-del')){var b=document.createElement('button');b.className='icon-btn tn-del';b.type='button';b.title='Quitar de la lista';b.setAttribute('aria-label','Quitar '+t.title+' de la lista');b.innerHTML=ic('trash');b.onclick=function(e){e.stopPropagation();removeSongs(s,[String(t.id)])};var rx=r.querySelector('.rx');if(rx)rx.appendChild(b)}
    r.onclick=function(e){if(!document.body.classList.contains('rm-mode'))return;e.preventDefault();var k=String(t.id);if(picked[k]){delete picked[k];r.classList.remove('picked')}else{picked[k]=1;r.classList.add('picked')}rmPaint()};
    if(document.body.classList.contains('rm-mode')&&picked[String(t.id)])r.classList.add('picked')});
@@ -18497,6 +18497,68 @@ body:not(.gx) .brand:hover .lgo{transform:rotate(-5deg) scale(1.07)}
 </script>
 <!--YS-LOGO-PREMIUM-END-->
 
+<style id="yisus-v3-css">
+/* ===== v3 · logos de marca en móvil ===== */
+@media(max-width:900px){
+  html body.gx.yp .yp-mbrand{gap:12px!important}
+  html body.gx.yp .yp-mbrand-mark{width:54px!important;height:54px!important;border-radius:18px!important;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.18),transparent 45%),linear-gradient(145deg,rgba(124,44,255,.55),rgba(255,59,212,.22) 70%,rgba(20,10,40,.6))!important;
+    border:1px solid rgba(214,150,255,.55)!important;
+    box-shadow:0 0 0 1px rgba(255,255,255,.05) inset,0 10px 30px rgba(124,44,255,.45),0 0 26px rgba(255,59,212,.28)!important}
+  html body.gx.yp .yp-mbrand-mark::after{content:"";position:absolute;inset:-40% -60%;background:linear-gradient(100deg,transparent 42%,rgba(255,255,255,.35) 50%,transparent 58%);transform:translateX(-60%);animation:ys3Shine 5.5s ease-in-out infinite;pointer-events:none}
+  @keyframes ys3Shine{0%,55%{transform:translateX(-60%)}90%,100%{transform:translateX(60%)}}
+  html body.gx.yp .yp-mbrand-mark svg,html body.gx.yp .yp-mbrand-logo{width:34px!important;height:36px!important;filter:drop-shadow(0 0 8px rgba(214,120,255,.85)) drop-shadow(0 3px 10px rgba(124,44,255,.6))!important}
+  html body.gx.yp .yp-mbrand-name{display:block!important;white-space:nowrap!important;font-size:18px!important;line-height:1!important;letter-spacing:.14em!important;font-weight:800!important}
+  html body.gx.yp .yp-mbrand-name b{font-weight:800!important}
+  html body.gx.yp .yp-mbrand-name::after{content:"PREMIUM AUDIO";display:block;margin-top:6px;font-size:8.5px;font-weight:700;letter-spacing:.34em;color:#e8cb94;-webkit-text-fill-color:#e8cb94;text-shadow:0 0 14px rgba(255,216,150,.3);opacity:.95}
+  html body.gx.yp .yp-bell{width:46px!important;height:46px!important}
+  /* logo del menú lateral (drawer) */
+  html body.gx .side .brand .lgo,html body.gx .side .brand svg{width:46px!important;height:52px!important;filter:drop-shadow(0 0 10px rgba(168,85,247,.7))}
+  html body.gx .side .brand-copy b{font-size:18px!important;letter-spacing:.14em!important}
+  /* V del banner */
+  html body.gx #hero svg.yisus-premium-y,html body.gx #hero .hero-ymark{filter:drop-shadow(0 0 14px rgba(168,85,247,.8)) drop-shadow(0 0 34px rgba(255,59,212,.35))}
+  /* portada vacía del mini-reproductor con el logo */
+  html body.gx .pbar .pcov:empty,html body.gx .pbar .pcov:not([style*="url"]){background:radial-gradient(circle at 30% 20%,rgba(255,255,255,.15),transparent 50%),linear-gradient(145deg,#4c1d95,#a21caf)!important}
+}
+
+/* ===== v3 · portada del banner: fondo aurora + emblema con brillo ===== */
+html body.gx .hcover.ys-logo-cover{
+  position:relative!important;display:grid!important;place-items:center!important;overflow:hidden!important;isolation:isolate;
+  border-radius:30px!important;border:1px solid rgba(214,150,255,.5)!important;
+  background:
+    radial-gradient(circle at 50% 40%,rgba(255,59,212,.34),transparent 52%),
+    radial-gradient(circle at 86% 10%,rgba(124,44,255,.6),transparent 50%),
+    radial-gradient(circle at 12% 92%,rgba(34,211,238,.22),transparent 46%),
+    linear-gradient(160deg,#21094a 0%,#0c0620 70%)!important;
+  box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 54px rgba(168,85,247,.38),inset 0 0 0 1px rgba(255,255,255,.07),inset 0 -40px 60px rgba(124,44,255,.18)!important}
+html body.gx .hcover.ys-logo-cover::before{content:"";position:absolute;inset:-60%;z-index:-1;pointer-events:none;
+  background:conic-gradient(from 0deg,transparent 0 18%,rgba(168,85,247,.45) 30%,transparent 42%,rgba(255,59,212,.38) 62%,transparent 76%);
+  filter:blur(26px);animation:ys3Spin 14s linear infinite;opacity:.85}
+html body.gx .hcover.ys-logo-cover::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(rgba(255,255,255,.5) 1px,transparent 1.6px) 0 0/20px 20px;
+  -webkit-mask:radial-gradient(circle at 50% 45%,#000 0,transparent 70%);mask:radial-gradient(circle at 50% 45%,#000 0,transparent 70%);opacity:.28}
+@keyframes ys3Spin{to{transform:rotate(360deg)}}
+html body.gx .hcover.ys-logo-cover .ys-logo-mark{width:58%!important;height:auto!important;position:relative;z-index:2;
+  filter:drop-shadow(0 0 14px rgba(214,120,255,.9)) drop-shadow(0 0 36px rgba(255,59,212,.45)) drop-shadow(0 10px 18px rgba(0,0,0,.5));animation:ys3Float 5s ease-in-out infinite}
+@keyframes ys3Float{50%{transform:translateY(-5px) scale(1.03)}}
+/* con canción: marco con brillo en vez de cuadro plano */
+html body.gx .hcover.live{border-radius:28px!important;border:1px solid rgba(214,150,255,.4)!important;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 46px rgba(168,85,247,.4)!important}
+@media(max-width:900px){html body.gx #p-home #hero .hcover{width:min(250px,72vw)!important;height:auto!important;min-width:0!important;aspect-ratio:1!important;margin-inline:auto!important}}
+@media(prefers-reduced-motion:reduce){html body.gx .hcover.ys-logo-cover::before,html body.gx .hcover.ys-logo-cover .ys-logo-mark{animation:none}}
+html body.gx #p-home #hero #art.hcover{border-radius:30px!important}
+@media(min-width:901px){html body.gx #p-home #hero #art.hcover{height:auto!important;min-height:0!important;aspect-ratio:1!important;align-self:center!important;width:min(100%,300px)!important;justify-self:center}}
+
+/* ===== v3 · portada en reposo: solo el logo, sin fondo ===== */
+html body.gx .hcover.ys-logo-cover,html body.gx #p-home #hero #art.hcover.ys-logo-cover{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;backdrop-filter:none!important}
+html body.gx .hcover.ys-logo-cover::before,html body.gx .hcover.ys-logo-cover::after{display:none!important}
+html body.gx .hcover.ys-logo-cover .ys-logo-mark{width:62%!important}
+
+/* ===== v3 · logo de arriba (móvil): sin cuadro de fondo ===== */
+html body.gx.yp .yp-mbrand-mark{background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;width:46px!important;height:54px!important;border-radius:0!important}
+html body.gx.yp .yp-mbrand-mark::after,html body.gx.yp .yp-mbrand-mark::before{display:none!important}
+html body.gx.yp .yp-mbrand-mark svg,html body.gx.yp .yp-mbrand-logo{width:42px!important;height:46px!important}
+
+</style>
 </body>
 </html>
 
