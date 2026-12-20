@@ -19944,11 +19944,8 @@ var KEY='ys-fx8',root=document.documentElement,body=document.body;
 var RM=window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches;
 function g(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function themeOn(){var t=root.getAttribute('data-theme');return t==='coverlive'||t==='videoclip'}
+/* Todo lo decide la IA: escena, color, LEDs, fuego y humo. Nada de estados manuales guardados. */
 var st={led:1,fire:2,scene:-1,col:1};
-/* la escena siempre la elige la IA: se ignora cualquier modo fijo guardado */
-try{var r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r.led===0||r.led===1)st.led=r.led;if(r.fire>=0&&r.fire<=2)st.fire=r.fire}catch(e){}
-/* la IA controla también el color: siempre automático, nunca arcoíris manual */
-st.scene=-1;st.col=1;
 function mk(id){var c=document.getElementById(id);if(c)return c;c=document.createElement('canvas');c.id=id;body.appendChild(c);return c}
 var led=mk('ysLedCv'),fire=mk('ysFireCv'),lc=led.getContext('2d'),fc=fire.getContext('2d');
 var isMob=function(){return innerWidth<700};
@@ -19963,27 +19960,27 @@ resize();addEventListener('resize',resize);
 /* panel */
 var panel=document.getElementById('ysFxPanel');
 if(!panel){panel=document.createElement('div');panel.id='ysFxPanel';
-  panel.innerHTML='<span class="ysAiState" id="ysAiState"></span><button type="button" data-a="led"></button><button type="button" data-a="fire"></button>';body.appendChild(panel)}
+  panel.innerHTML='<span class="ysAiState" id="ysAiState"></span>';body.appendChild(panel)}
 var FN=['Apagado','Solo humo','Fuego y humo'];
 var SN=['Cometas','Focos','Strobe','Ping-pong','Láser','Barrido','Pulso','Arcoíris'];
 var curScene=0,prevScene=0,sceneFade=1,sceneBeats=0,flash=0,parity=0,eSlow=0,lastChange=0,lastLbl='';
-function paintAi(){var el=document.getElementById('ysAiState');if(!el)return;var txt='🧠 IA · Auto · '+SN[curScene];if(txt!==lastLbl){lastLbl=txt;el.textContent=txt}}
+function paintAi(){var el=document.getElementById('ysAiState');if(!el)return;var txt='🧠 IA · Auto · '+SN[curScene]+' · 💡'+(st.led?'Sí':'No')+' · 🔥'+FN[st.fire];if(txt!==lastLbl){lastLbl=txt;el.textContent=txt}}
 function setScene(i){if(i===curScene)return;prevScene=curScene;curScene=i;sceneFade=0;sceneBeats=0;paintAi()}
 function paint(){
   root.setAttribute('data-ysled',st.led?'on':'off');
   root.setAttribute('data-ysfire',st.fire?'on':'off');
   paintAi();
-  panel.querySelector('[data-a=led]').textContent='💡 LED: '+(st.led?'Sí':'No');
-  panel.querySelector('[data-a=fire]').textContent='🔥 '+FN[st.fire];
 }
-panel.addEventListener('click',function(e){
-  var b=e.target.closest&&e.target.closest('button[data-a]');if(!b)return;
-  /* sin modos manuales de escena ni color: la IA controla todo */
-  if(b.dataset.a==='led')st.led=st.led?0:1;
-  else st.fire=(st.fire+1)%3;
-  try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
-  paint();
-});
+/* La IA enciende/apaga LEDs y elige humo o fuego según la energía de la música. */
+var fxAutoAt=0;
+function autoFx(ts){
+  if(ts-fxAutoAt<650)return;
+  var lvl=Math.max(boom,bass*.85,pulse*.8);
+  var wantFire=!playing?0:lvl>.5?2:lvl>.16?1:0;
+  var wantLed=playing||lvl>.12?1:0;
+  if(wantFire===st.fire&&wantLed===st.led)return;
+  fxAutoAt=ts;st.fire=wantFire;st.led=wantLed;paint();
+}
 paint();
 
 /* ---------- música ---------- */
@@ -20369,7 +20366,7 @@ function loop(ts){
   var dt=Math.min(.05,Math.max(.001,(ts-lastTs)/1000||.016));lastTs=ts;t+=dt;
   /* si va lento, baja el número de partículas */
   slow=slow*.95+dt*.05;capMul=slow>.034?.55:slow>.026?.8:1;
-  boom*=Math.exp(-dt*3.2);big*=Math.exp(-dt*2.4);flash*=Math.exp(-dt*9);readMusic(ts,dt);direct(ts,dt);updatePalette(ts,dt);
+  boom*=Math.exp(-dt*3.2);big*=Math.exp(-dt*2.4);flash*=Math.exp(-dt*9);readMusic(ts,dt);autoFx(ts);direct(ts,dt);updatePalette(ts,dt);
   hueBase=(hueBase+dt*(14+bass*50))%360;
   shake=Math.max(0,big-.45);var sh=shake>0?'translate('+((Math.random()-.5)*shake*8).toFixed(1)+'px,'+((Math.random()-.5)*shake*8).toFixed(1)+'px)':'';led.style.transform=sh;fire.style.transform=sh;
   if(st.led&&!RM)drawLed(dt);else if(!st.led)lc.clearRect(0,0,LW,LH);
