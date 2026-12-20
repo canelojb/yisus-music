@@ -20443,12 +20443,20 @@ function hslRgb(h,s,l){
   var c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),m=l-c/2,sec=Math.floor(h/60)%6,q=[c,x,0,0,x,c][sec],w=[x,c,c,x,0,0][sec],v=[0,0,x,c,c,x][sec];
   return [Math.round((q+m)*255),Math.round((w+m)*255),Math.round((v+m)*255)].join(',');
 }
-/* la paleta la decide el analizador local: vídeo en vivo > miniatura > carátula > arcoíris */
+/* La paleta la decide el analizador local, pero se RECORRE con el giro musical.
+   Si se usaran los tonos muestreados tal cual, los focos se verían casi fijos. */
+function mapHue(h,hues){
+  h=((h%360)+360)%360;
+  var u=h/360*hues.length,i=Math.floor(u)%hues.length,f=u-Math.floor(u);
+  var a=hues[i],b=hues[(i+1)%hues.length],d=((b-a+540)%360)-180;
+  return ((a+d*f)%360+360)%360;
+}
 function rigPalette(){
-  var out=[[255,55,85],[75,145,255],[190,75,255]],p=null;
+  var p=null,raw=null;
   try{p=window.__ysFx8&&window.__ysFx8.palette&&window.__ysFx8.palette()}catch(e){}
-  if(p&&p.active&&p.hues&&p.hues.length)out=p.hues.slice(0,4).map(function(h){return hslRgb(h,.95,.6)});
-  else{var base=p&&p.base?p.base:hue;out=[0,120,240].map(function(o){return hslRgb(base+o,.95,.6)})}
+  if(p&&p.active&&p.hues&&p.hues.length)raw=p.hues;
+  var offs=raw?[0,90,180,270]:[0,120,240];
+  var out=offs.map(function(o){return hslRgb(raw?mapHue(hue+o,raw):hue+o,.95,.6)});
   while(out.length<4)out.push(out[out.length%out.length]);
   return out;
 }
@@ -20465,7 +20473,7 @@ function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,Math.max(.00
  if(!theme()){x.clearRect(0,0,W,H);return}
  var playing=body.classList.contains('playing'),a=audio();energy+=(a-energy)*Math.min(1,dt*5);beat*=Math.exp(-dt*5);
  if(playing&&a>Math.max(.32,energy+.12))beat=Math.max(beat,Math.min(1,.35+a*.75));
- hue=(hue+dt*(5+energy*18))%360;
+ hue=(hue+dt*(10+energy*28)+beat*dt*45)%360;
  x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
  var pal=rigPalette();
  var n=innerWidth<700?4:6;
