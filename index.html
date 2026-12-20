@@ -20332,5 +20332,53 @@ window.__ysFx8={st:st,counts:function(){return {scene:SN[curScene],fl:fl.length,
 })();
 
 </script>
+
+<!-- YISUS FX 2.0 · mejoras aditivas para Portada Viva y Videoclip FX -->
+<style id="ys-fx20-css">
+:root{--ys-fx-power:.72}
+/* Portada Viva: acabado cinematográfico, profundidad y color ambiental */
+html[data-theme="coverlive"] #ysCoverLive{filter:saturate(1.13) contrast(1.05);}
+html[data-theme="coverlive"] #ysCoverLive:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 42%,transparent 24%,rgba(0,0,0,.12) 58%,rgba(0,0,0,.72) 100%),linear-gradient(180deg,rgba(0,0,0,.18),transparent 30%,transparent 65%,rgba(0,0,0,.42);mix-blend-mode:multiply}
+html[data-theme="coverlive"] #ysCoverLive .yscl-img{transform:scale(1.035);transition:opacity 1.15s ease,filter 1.2s ease;filter:brightness(.76) saturate(1.14)}
+html[data-theme="coverlive"] #ysCoverLive .yscl-img.on{filter:brightness(.78) saturate(1.16)}
+/* Videoclip FX: marco luminoso sutil sin tapar ni modificar los controles del vídeo */
+html[data-theme="videoclip"] body:after{content:"";position:fixed;inset:0;z-index:32;pointer-events:none;border:1px solid rgba(255,255,255,.035);background:radial-gradient(ellipse at center,transparent 48%,rgba(0,0,0,.18) 100%);box-shadow:inset 0 0 100px rgba(0,0,0,.25)}
+html[data-theme="videoclip"] #ysLedCv{opacity:calc(var(--ys-fx-power) * .9)}
+html[data-theme="coverlive"] #ysLedCv{opacity:calc(var(--ys-fx-power) * .82)}
+/* panel único, compacto y adaptable */
+#ysFx20{position:fixed;right:14px;bottom:calc(145px + env(safe-area-inset-bottom));z-index:85;display:none;align-items:center;gap:7px;max-width:min(620px,calc(100vw - 28px));padding:8px 10px;border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(7,9,15,.72);color:#f5f6fb;box-shadow:0 12px 40px rgba(0,0,0,.28);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);font:600 11px/1.2 system-ui,sans-serif}
+html[data-theme="coverlive"] #ysFx20,html[data-theme="videoclip"] #ysFx20{display:flex}
+#ysFx20 .ysfx-label{opacity:.55;font-size:9px;letter-spacing:.13em;text-transform:uppercase;white-space:nowrap}
+#ysFx20 button{border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.07);color:#f5f6fb;border-radius:10px;padding:8px 10px;font:inherit;white-space:nowrap;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+#ysFx20 button:active{transform:scale(.96)}
+#ysFx20 button[aria-pressed="true"]{background:rgba(167,139,250,.2);border-color:rgba(190,170,255,.48);color:#fff}
+#ysFx20 .ysfx-power{width:72px;accent-color:#c4a7ff}
+@media(max-width:700px){#ysFx20{left:8px;right:8px;bottom:calc(178px + env(safe-area-inset-bottom));max-width:none;overflow-x:auto;justify-content:flex-start;padding:7px;border-radius:14px;gap:5px;scrollbar-width:none}#ysFx20::-webkit-scrollbar{display:none}#ysFx20 .ysfx-label{display:none}#ysFx20 button{padding:8px 9px;font-size:10px}#ysFx20 .ysfx-power{width:54px}}
+@media(prefers-reduced-motion:reduce){html[data-theme="coverlive"] #ysCoverLive .yscl-img{transition:none;transform:none}#ysFx20 button{transition:none}}
+</style>
+<script id="ys-fx20-js">
+(function(){
+'use strict';
+var root=document.documentElement,body=document.body;
+var panel=document.getElementById('ysFx20');
+if(!panel){panel=document.createElement('div');panel.id='ysFx20';panel.setAttribute('aria-label','Controles de efectos visuales');
+ panel.innerHTML='<span class="ysfx-label">FX STUDIO</span><button type="button" data-mode="cinema" aria-pressed="true">Cinema</button><button type="button" data-mode="rage" aria-pressed="false">Rage</button><button type="button" data-mode="trippy" aria-pressed="false">Trippy</button><button type="button" data-mode="concert" aria-pressed="false">Concert</button><button type="button" data-mode="clean" aria-pressed="false">Clean</button><input class="ysfx-power" type="range" min="20" max="100" value="72" aria-label="Intensidad de efectos" title="Intensidad">';body.appendChild(panel);
+}
+var modes={cinema:{scene:5,power:.48,fire:1},rage:{scene:2,power:1,fire:2},trippy:{scene:7,power:.88,fire:1},concert:{scene:1,power:.95,fire:2},clean:{scene:-1,power:.24,fire:0}};
+var active='cinema';
+function getFx(){return window.__ysFx8&&window.__ysFx8.st}
+function setMode(name){var m=modes[name];if(!m)return;active=name;root.style.setProperty('--ys-fx-power',m.power);var s=getFx();if(s){s.scene=m.scene;s.fire=m.fire;try{localStorage.setItem('ys-fx8',JSON.stringify(s))}catch(e){}}
+ panel.querySelectorAll('button[data-mode]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.mode===name))});
+ var legacy=document.getElementById('ysFxPanel');if(legacy){var f=legacy.querySelector('[data-a="fire"]');if(f&&s)f.textContent='🔥 '+(['Apagado','Solo humo','Fuego y humo'][s.fire]||'Auto')}
+}
+panel.addEventListener('click',function(e){var b=e.target.closest('button[data-mode]');if(b)setMode(b.dataset.mode)});
+var range=panel.querySelector('input[type=range]');range.addEventListener('input',function(){root.style.setProperty('--ys-fx-power',(Number(range.value)/100).toFixed(2))});
+/* Al cambiar de tema, elegir el acabado apropiado sin tocar la reproducción. */
+function sync(){var t=root.getAttribute('data-theme');if(t==='coverlive'&&active==='cinema')setMode('cinema');else if(t==='videoclip'&&active==='cinema')setMode('concert')}
+try{new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
+sync();
+})();
+</script>
+
 </body>
 </html>
