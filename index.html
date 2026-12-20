@@ -19946,8 +19946,9 @@ function g(n){try{return (0,eval)(n)}catch(e){return undefined}}
 function themeOn(){var t=root.getAttribute('data-theme');return t==='coverlive'||t==='videoclip'}
 var st={led:1,fire:2,scene:-1,col:1};
 /* la escena siempre la elige la IA: se ignora cualquier modo fijo guardado */
-try{var r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r.led===0||r.led===1)st.led=r.led;if(r.fire>=0&&r.fire<=2)st.fire=r.fire;if(r.col===0||r.col===1)st.col=r.col}catch(e){}
-st.scene=-1;
+try{var r=JSON.parse(localStorage.getItem(KEY)||'{}');if(r.led===0||r.led===1)st.led=r.led;if(r.fire>=0&&r.fire<=2)st.fire=r.fire}catch(e){}
+/* la IA controla también el color: siempre automático, nunca arcoíris manual */
+st.scene=-1;st.col=1;
 function mk(id){var c=document.getElementById(id);if(c)return c;c=document.createElement('canvas');c.id=id;body.appendChild(c);return c}
 var led=mk('ysLedCv'),fire=mk('ysFireCv'),lc=led.getContext('2d'),fc=fire.getContext('2d');
 var isMob=function(){return innerWidth<700};
@@ -19962,7 +19963,7 @@ resize();addEventListener('resize',resize);
 /* panel */
 var panel=document.getElementById('ysFxPanel');
 if(!panel){panel=document.createElement('div');panel.id='ysFxPanel';
-  panel.innerHTML='<span class="ysAiState" id="ysAiState"></span><button type="button" data-a="col"></button><button type="button" data-a="led"></button><button type="button" data-a="fire"></button>';body.appendChild(panel)}
+  panel.innerHTML='<span class="ysAiState" id="ysAiState"></span><button type="button" data-a="led"></button><button type="button" data-a="fire"></button>';body.appendChild(panel)}
 var FN=['Apagado','Solo humo','Fuego y humo'];
 var SN=['Cometas','Focos','Strobe','Ping-pong','Láser','Barrido','Pulso','Arcoíris'];
 var curScene=0,prevScene=0,sceneFade=1,sceneBeats=0,flash=0,parity=0,eSlow=0,lastChange=0,lastLbl='';
@@ -19977,9 +19978,8 @@ function paint(){
 }
 panel.addEventListener('click',function(e){
   var b=e.target.closest&&e.target.closest('button[data-a]');if(!b)return;
-  /* sin modo manual de escena: la IA controla la iluminación y los efectos */
+  /* sin modos manuales de escena ni color: la IA controla todo */
   if(b.dataset.a==='led')st.led=st.led?0:1;
-  else if(b.dataset.a==='col'){var nx=(st.col+1)%3;if(nx===2&&!capSupported())nx=0;if(nx===0)capStop();if(nx===2){capStart().then(function(ok){st.col=ok?2:1;savePrefs();paint()});return}capStop();st.col=nx}
   else st.fire=(st.fire+1)%3;
   try{localStorage.setItem(KEY,JSON.stringify(st))}catch(_){}
   paint();
@@ -20349,8 +20349,7 @@ function updatePalette(ts,dt){
     palCur.length=palTarget.length;
     for(var i=0;i<palCur.length;i++){var d=((palTarget[i]-palCur[i]+540)%360)-180;palCur[i]=(palCur[i]+d*Math.min(1,dt*2.2)+360)%360}
   }
-  var el=panel.querySelector('[data-a=col]');
-  if(el){var tx='🎬 Color: '+(st.col===0?'Arcoíris':colSrc||'Auto');if(el.textContent!==tx)el.textContent=tx}
+  /* el color ya no se muestra ni se elige: la IA lo aplica directamente */
 }
 function Hm(x){
   var v=((x%360)+360)%360;
@@ -20432,7 +20431,7 @@ html[data-theme="coverlive"] #ysConcertRig,html[data-theme="videoclip"] #ysConce
 var root=document.documentElement,body=document.body;
 if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 var c=document.createElement('canvas');c.id='ysConcertRig';body.appendChild(c);
-var x=c.getContext('2d',{alpha:true}),W=0,H=0,D=1,t=0,last=0,beat=0,energy=0,hue=285;
+var x=c.getContext('2d',{alpha:true}),W=0,H=0,D=1,t=0,last=0,beat=0,energy=0,hue=285,prevA=0,hueKick=0;
 function resize(){D=Math.min(1.35,Math.max(.65,(devicePixelRatio||1)*.62));W=innerWidth;H=innerHeight;c.width=Math.round(W*D);c.height=Math.round(H*D);c.style.width=W+'px';c.style.height=H+'px';x.setTransform(D,0,0,D,0,0)}
 resize();addEventListener('resize',resize,{passive:true});
 function theme(){var a=root.getAttribute('data-theme');return a==='coverlive'||a==='videoclip'}
@@ -20462,7 +20461,8 @@ function rigPalette(){
   try{p=window.__ysFx8&&window.__ysFx8.palette&&window.__ysFx8.palette()}catch(e){}
   if(p&&p.active&&p.hues&&p.hues.length)raw=p.hues;
   var offs=raw?[0,90,180,270]:[0,120,240];
-  var out=offs.map(function(o){return hslRgb(raw?mapHue(hue+o,raw):hue+o,.95,.6)});
+  var base=hue+hueKick;
+  var out=offs.map(function(o){return hslRgb(raw?mapHue(base+o,raw):base+o,.95,.6)});
   while(out.length<4)out.push(out[out.length%out.length]);
   return out;
 }
@@ -20478,8 +20478,13 @@ function head(px,py,angle,col,power){
 function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,Math.max(.001,(ts-last)/1000||.016));last=ts;t+=dt;
  if(!theme()){x.clearRect(0,0,W,H);return}
  var playing=body.classList.contains('playing'),a=audio();energy+=(a-energy)*Math.min(1,dt*5);beat*=Math.exp(-dt*5);
- if(playing&&a>Math.max(.32,energy+.12))beat=Math.max(beat,Math.min(1,.35+a*.75));
- hue=(hue+dt*(10+energy*28)+beat*dt*45)%360;
+ /* golpe musical: salto de color + subida clara de intensidad, con retorno suave */
+ if(playing&&a>Math.max(.32,energy+.12)){
+   beat=Math.max(beat,Math.min(1,.4+a*.8));
+   if(a-prevA>.10)hueKick=(hueKick+70+a*90)%360;
+ }
+ prevA=a;hueKick*=Math.exp(-dt*1.6);
+ hue=(hue+dt*(14+energy*34)+beat*dt*60)%360;
  x.clearRect(0,0,W,H);x.globalCompositeOperation='lighter';
  var pal=rigPalette();
  var n=innerWidth<700?4:6;
@@ -20488,7 +20493,7 @@ function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,Math.max(.00
   var sweep=Math.sin(t*(.42+group*.07)+i*1.31)*(.52+energy*.18)+(side?-.16:.16);
   var ang=(side?Math.PI:0)+sweep;
   var rgb=pal[(i+group)%pal.length];
-  var power=(.24+energy*.24+beat*.24)*(playing?1:.52);
+  var power=(.28+energy*.34+beat*.40)*(playing?1:.45);
   beam(px,py,ang,H*1.18,W*(.045+power*.025),rgb,power);
   head(px,py,ang,rgb,power);
  }
@@ -20497,10 +20502,10 @@ function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,Math.max(.00
   var left=j<2,px=left?W*.04:W*.96,py=H*(.18+(j%2)*.34);
   var ang=(left?-.48:Math.PI+.48)+Math.sin(t*.58+j*2.1)*.42;
   var rgb=pal[(j+1)%pal.length];
-  beam(px,py,ang,H*.9,W*.035,rgb,(.15+energy*.17+beat*.18)*(playing?1:.5));
+  beam(px,py,ang,H*.9,W*.035,rgb,(.18+energy*.24+beat*.30)*(playing?1:.45));
  }
  /* Destello de escenario ligado al golpe musical: fundido, nunca parpadeo rápido */
- var wash=Math.max(0,beat-.12)*.10;
+ var wash=Math.max(0,beat-.10)*.22;
  if(wash>0){var wg=x.createRadialGradient(W*.5,H*.18,0,W*.5,H*.18,Math.max(W,H)*.8);wg.addColorStop(0,'rgba(235,240,255,'+wash+')');wg.addColorStop(1,'rgba(235,240,255,0)');x.fillStyle=wg;x.fillRect(0,0,W,H)}
  /* Pequeños haces de contra-luz sobre la parte superior */
  for(var k=0;k<5;k++){
