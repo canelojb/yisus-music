@@ -20647,7 +20647,7 @@ function head(px,py,angle,col,power){
  x.save();x.translate(px,py);x.rotate(angle);x.shadowBlur=18;x.shadowColor='rgba('+col+',.95)';x.fillStyle='rgba(245,250,255,'+(.55+power*.3)+')';x.beginPath();x.arc(0,0,3.2+power*1.8,0,Math.PI*2);x.fill();x.restore();
 }
 /* Confeti/canon de concierto: estalla en golpes grandes */
-var conf=[],lastConf=0,drop=0,dropCd=0,blackout=0,co2=[],intro=0;
+var conf=[],lastConf=0,drop=0,dropCd=0,blackout=0,co2=[],intro=0,mode=0,modeCd=0,lastModeBeat=0;
 function spawnCO2(power){
   var xs=[W*.18,W*.38,W*.62,W*.82];
   for(var i=0;i<xs.length;i++) co2.push({x:xs[i]+(Math.random()-.5)*18,y:H*.98,vx:(Math.random()-.5)*20,vy:-(260+Math.random()*220)*(.7+power*.6),life:.55+Math.random()*.35,age:0,w:26+Math.random()*18*power});
@@ -20707,6 +20707,11 @@ function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,Math.max(.00
  }
  prevA=a;hueKick*=Math.exp(-dt*1.6);
  hue=(hue+dt*(14+energy*34)+beat*dt*60)%360;
+ /* coreograf?a: cambia patr?n seg?n fase/golpes para que NO sea siempre igual */
+ modeCd=Math.max(0,modeCd-dt);
+ var wantMode = phase==='Drop'? ( (Math.floor(t*1.6)%2)?2:4) : phase==='Build-up'? 3 : phase==='Coro'? ( (Math.floor(t*.35)%2)?1:2) : phase==='Intro'? 3 : phase==='Final'? 5 : ( (Math.floor(t*.25)%3===0)?0:1);
+ if(beat>.78 && ts-lastModeBeat>420){ lastModeBeat=ts; modeCd=0; wantMode = (mode+1+Math.floor(Math.random()*3))%6; }
+ if(modeCd<=0 && wantMode!==mode){ mode=wantMode; modeCd=0.35; }
  if(playing&&beat>.72&&ts-lastConf>420){lastConf=ts;spawnConfetti(beat)}
  if(playing&&beat>.92&&ts-lastConf>180){lastConf=ts;spawnConfetti(Math.max(.8,beat))}
  if(playing&&drop>.7){spawnCO2(.7);drop*=.92}
@@ -20718,71 +20723,132 @@ function frame(ts){requestAnimationFrame(frame);var dt=Math.min(.05,Math.max(.00
  /* intro: encendido progresivo; build-up: se recoge antes del drop */
  var buildHold=build>.55 && drop<.2 ? (1 - (build-.55)*.9) : 1;
  dim *= intro * Math.max(.35,buildHold) * phaseK;
+ /* pulso de chase/strobe por BPM */
+ var beatHz=Math.max(.7, Math.min(3.2, bpm/60));
+ var beatPulse=(Math.sin(t*beatHz*Math.PI*2)+1)/2; /* 0..1 */
+ var chase=Math.floor(t*beatHz*2)%Math.max(4, (innerWidth<700?4:6));
+ var strobeHit = (beat>.62 || drop>.4) ? (0.35 + beat*.65) : (phase==='Drop' ? (beatPulse>.82?0.35:0) : 0);
+
  var n=innerWidth<700?4:6;
  for(var i=0;i<n;i++){
   var side=i%2,group=Math.floor(i/2),px=side?W*(.72+group*.065):W*(.28-group*.065),py=H*.015;
-  var sweep=Math.sin(t*(.42*bpmK+group*.07+energy*.25)+i*1.31)*(.56+energy*.24+beat*.10)+(side?-.16:.16);
-  var ang=(side?Math.PI:0)+sweep;
-  var rgb=pal[(i+group)%pal.length];
+  var sweepBase=Math.sin(t*(.55*bpmK+group*.08+energy*.35)+i*1.31);
+  var sweep=sweepBase*(.56+energy*.24+beat*.10)+(side?-.16:.16);
+  var ang;
+  if(mode===0){ /* abanico */
+    ang=(side?Math.PI:0)+sweep;
+  } else if(mode===1){ /* cruce alternado */
+    var dir = (Math.floor(t*beatHz)%2===0)?1:-1;
+    ang=(side?Math.PI:0) + sweep*.35 + (side?-1:1)*dir*(.25+energy*.35+beat*.25);
+  } else if(mode===2){ /* chase por foco */
+    ang=(side?Math.PI:0)+sweep*0.9;
+  } else if(mode===3){ /* centro/t?nel (build/intro) */
+    ang=(side?Math.PI:0) + (side? -0.55 : 0.55) + Math.sin(t*.8+i)*(.08+energy*.08);
+  } else if(mode===4){ /* drop ca?tico */
+    ang=(side?Math.PI:0) + sweep*(1.1+beat*.6) + Math.sin(t*6+i)*beat*.12;
+  } else { /* final: barrido lento */
+    ang=(side?Math.PI:0) + Math.sin(t*.25+i*.7)*(.75);
+  }
+  var rgb=pal[(i+group+Math.floor(t*beatHz))%pal.length];
   var power=(.28+energy*.34+beat*.40+drop*.22)*(playing?1:.45)*dim;
-  beam(px,py,ang,H*1.18,W*(.045+power*.025),rgb,power);
+  if(mode===2){ /* chase: apaga los que no tocan */
+    var on = (i===chase) || (beat>.75 && i%2===chase%2);
+    power *= on ? (1.15+beat*.35) : 0.18;
+  }
+  if(mode===3){ power *= (.55 + beat*.35); }
+  if(mode===4){ power *= (1.0 + beat*.35); }
+  beam(px,py,ang,H*1.22,W*(.045+power*.03),rgb,power);
   head(px,py,ang,rgb,power);
  }
- /* Contraluces laterales y abanico móvil de escenario */
+ /* Contraluces laterales y abanico m?vil de escenario */
  for(var j=0;j<4;j++){
   var left=j<2,px=left?W*.04:W*.96,py=H*(.18+(j%2)*.34);
-  var ang=(left?-.48:Math.PI+.48)+Math.sin(t*.58*bpmK+j*2.1)*(.42+beat*.15);
-  var rgb=pal[(j+1)%pal.length];
-  beam(px,py,ang,H*.9,W*.035,rgb,(.18+energy*.24+beat*.30+drop*.15)*(playing?1:.45)*dim);
+  var sway=Math.sin(t*.58*bpmK+j*2.1)*(.42+beat*.2);
+  var ang2=(left?-.48:Math.PI+.48) + (mode===1 ? -sway : sway) + (mode===4?Math.sin(t*3+j)*.18*beat:0);
+  var rgb2=pal[(j+1+Math.floor(t*beatHz*.5))%pal.length];
+  var p2=(.18+energy*.24+beat*.30+drop*.15)*(playing?1:.45)*dim;
+  if(phase==='Build-up') p2*=.65;
+  if(phase==='Drop') p2*=1.15;
+  beam(px,py,ang2,H*.92,W*.035,rgb2,p2);
  }
- /* Abanico láser (concierto real) */
+ /* L?seres de concierto (haces finos reales, varios patrones) */
+ var laserN=innerWidth<700?5:8;
+ var laserOn = phase!=='Final' ? 1 : 0.6;
+ for(var li=0;li<laserN;li++){
+  var Lside = li%2===0 ? W*.12 : W*.88;
+  var Rside = li%2===0 ? 1 : -1;
+  var lcol = pal[(li+Math.floor(t*beatHz))%pal.length];
+  var baseA = (Lside<W*.5 ? -0.15 : Math.PI+0.15);
+  var spread = (li/(laserN-1)-.5);
+  var a1;
+  if(mode===3){ /* build-up: converge al centro */
+    a1 = baseA + Rside*(-0.55 + spread*0.25 + Math.sin(t*.7)*.05);
+  } else if(mode===1){ /* cruce */
+    a1 = baseA + Rside*( -0.15 + Math.sin(t*(1.2*bpmK)+li)*(.55+energy*.25) );
+  } else if(mode===4){ /* drop r?pido */
+    a1 = baseA + Rside*( Math.sin(t*(2.2*bpmK)+li*1.3)*(.85+beat*.25) );
+  } else { /* abanico */
+    a1 = baseA + Rside*( -0.35 + spread*(1.1+energy*.35) + Math.sin(t*(.9*bpmK)+li)*.18 );
+  }
+  var lp = (.06+energy*.10+beat*.18+drop*.12) * dim * laserOn;
+  /* strobe/chase en l?ser */
+  var lon = true;
+  if(mode===2) lon = (li%Math.max(3,Math.floor(laserN/2)) === Math.floor(t*beatHz*2)%Math.max(3,Math.floor(laserN/2)));
+  if(strobeHit>0 && (Math.floor(t*18+li)%2===0)) lon = true;
+  if(phase==='Build-up' && beat<.35 && (Math.floor(t*6+li)%3===0)) lon = false;
+  if(lon) beam(Lside, H*.18, a1, H*1.25, W*(.0045+beat*.003), lcol, lp);
+ }
+ /* Abanico l?ser inferior (club) */
  var fanN=innerWidth<700?5:9;
+ var fanSpread = (mode===3 ? 0.35 : 0.95+energy*.35) * (phase==='Build-up' ? 0.5 : 1);
+ var fanRot = Math.sin(t*(.6*bpmK))*(mode===4?0.55:0.25);
  for(var f=0;f<fanN;f++){
-  var fa=(f/(fanN-1)-.5)*(.9+energy*.35);
-  var fcol=pal[f%pal.length];
-  var fp=(.05+energy*.07+beat*.10)*(playing?1:.4)*dim;
-  beam(W*.5,H*.78,-Math.PI/2+fa,H*.95,W*.008,fcol,fp);
+  var fa=(f/(fanN-1)-.5)*fanSpread + fanRot;
+  var fcol=pal[(f+Math.floor(t*beatHz))%pal.length];
+  var fp=(.06+energy*.08+beat*.14+drop*.10)*(playing?1:.4)*dim;
+  if(mode===2 && (f%2!==Math.floor(t*beatHz*2)%2) && beat<.7) fp*=0.15;
+  beam(W*.5,H*.82,-Math.PI/2+fa,H*1.05,W*.006,fcol,fp);
  }
  /* Key light central (foco principal) */
  var keyA=(.06+energy*.10+beat*.12+build*.05)*(playing?1:.5)*dim;
- beam(W*.5,-10,0,H*1.05,W*(.06+beat*.02),pal[0]||'255,255,255',keyA);
- /* Destello de escenario ligado al golpe musical: fundido, nunca parpadeo rápido */
+ beam(W*.5,-10,0,H*1.05,W*(.06+beat*.02),pal[Math.floor(t*beatHz)%pal.length]||pal[0]||'255,255,255',keyA);
+ /* Destello de escenario ligado al golpe musical: fundido, nunca parpadeo r?pido */
  var wash=(Math.max(0,beat-.10)*.26 + drop*.12) * intro;
+ if(phase==='Drop') wash += beat*.08;
  if(wash>0){var wg=x.createRadialGradient(W*.5,H*.18,0,W*.5,H*.18,Math.max(W,H)*.8);wg.addColorStop(0,'rgba(245,245,255,'+Math.min(.55,wash)+')');wg.addColorStop(1,'rgba(235,240,255,0)');x.fillStyle=wg;x.fillRect(0,0,W,H)}
- /* Blinders en golpes (destello blanco corto arriba) */
- if(beat>.55||drop>.5){
-  var ba=Math.max(0,(beat-.55)*.9 + drop*.35)*dim;
+ /* Blinders / strobe hits */
+ if(beat>.55||drop>.5||strobeHit>0){
+  var ba=Math.max(0,(beat-.55)*.9 + drop*.35 + strobeHit*.25)*dim;
   for(var bi=0;bi<6;bi++){
+    var onb = (mode===2) ? ((bi%2)===Math.floor(t*beatHz*2)%2) : (Math.floor(t*10+bi)% (phase==='Drop'?2:3) !== 0);
+    if(!onb && beat<.85 && drop<.5) continue;
     var bx=W*(.08+bi*.168),by=H*.04;
     var bg=x.createRadialGradient(bx,by,0,bx,by,W*.12);
-    bg.addColorStop(0,'rgba(255,255,255,'+Math.min(.55,ba)+')');bg.addColorStop(1,'rgba(255,255,255,0)');
+    bg.addColorStop(0,'rgba(255,255,255,'+Math.min(.6,ba)+')');bg.addColorStop(1,'rgba(255,255,255,0)');
     x.fillStyle=bg;x.fillRect(bx-W*.12,0,W*.24,H*.28);
   }
  }
- /* Cañones CO2 (chorros blancos) */
+ /* Ca?ones CO2 (chorros blancos) */
  drawCO2(dt);
- /* Pequeños haces de contra-luz sobre la parte superior */
+ /* Peque?os haces de contra-luz sobre la parte superior */
  for(var k=0;k<5;k++){
-  var q=k/4,px2=W*(.12+q*.76),ang2=Math.sin(t*.34+k*1.7)*.22;
-  beam(px2,0,ang2,H*.62,W*.018,pal[k%pal.length],(.08+energy*.10)*(playing?1:.6)*dim);
+  var q=k/4,px2=W*(.12+q*.76),ang3=Math.sin(t*(.45*bpmK)+k*1.7)*(.25+energy*.2) + (mode===1?(k%2?-.2:.2):0);
+  var pk=(.08+energy*.12+beat*.08)*(playing?1:.6)*dim;
+  if(mode===2 && k!==Math.floor(t*beatHz*2)%5 && beat<.7) pk*=.25;
+  beam(px2,0,ang3,H*.65,W*.018,pal[(k+Math.floor(t*beatHz))%pal.length],pk);
  }
- /* Barrido láser tipo concierto (extra, color IA) */
- var lx=W*(.5+.5*Math.sin(t*(.9* bpmK+energy*1.2))),lw=W*(.012+.01*beat);
+ /* Barridos l?ser extra (finos) */
+ var lx=W*(.5+.5*Math.sin(t*(1.1*bpmK+energy*1.2)));
+ var lx2=W*(.5+.5*Math.sin(t*(.85*bpmK+energy*.8)+1.7));
  var lcCol=pal[Math.floor((t*2)%pal.length)]||pal[0];
- var lg=x.createLinearGradient(lx-lw,0,lx+lw,0);
- lg.addColorStop(0,'rgba('+lcCol+',0)');lg.addColorStop(.5,'rgba('+lcCol+','+(0.10+beat*.28).toFixed(3)+')');lg.addColorStop(1,'rgba('+lcCol+',0)');
- x.fillStyle=lg;x.fillRect(lx-lw,0,lw*2,H*.75);
- /* Segundo láser cruzado */
- var lx2=W*(.5+.5*Math.sin(t*(.7+energy*.8)+1.7)),lw2=W*(.010+.008*beat);
  var lcCol2=pal[Math.floor((t*2+2)%pal.length)]||pal[1]||pal[0];
- var lg2=x.createLinearGradient(lx2-lw2,0,lx2+lw2,0);
- lg2.addColorStop(0,'rgba('+lcCol2+',0)');lg2.addColorStop(.5,'rgba('+lcCol2+','+(0.08+beat*.22).toFixed(3)+')');lg2.addColorStop(1,'rgba('+lcCol2+',0)');
- x.fillStyle=lg2;x.fillRect(lx2-lw2,0,lw2*2,H*.75);
- /* Glow de público/escenario abajo */
+ beam(lx, -10, Math.sin(t*1.3)*0.25 + (mode===4?Math.sin(t*5)*.2:0), H*1.1, W*(.004+beat*.003), lcCol, (0.10+beat*.25+energy*.08)*dim);
+ beam(lx2, -10, -Math.sin(t*1.1+0.8)*0.28, H*1.1, W*(.0035+beat*.0025), lcCol2, (0.08+beat*.20+energy*.06)*dim);
+ /* Glow de p?blico/escenario abajo */
  var crowd=x.createRadialGradient(W*.5,H*1.02,10,W*.5,H*1.02,W*.65);
- var cc=pal[0]||'255,60,90';
- crowd.addColorStop(0,'rgba('+cc+','+(0.10+energy*.18+beat*.18).toFixed(3)+')');
- crowd.addColorStop(.45,'rgba('+ (pal[2]||cc) +','+(0.04+energy*.08).toFixed(3)+')');
+ var cc=pal[Math.floor(t*beatHz)%pal.length]||pal[0]||'255,60,90';
+ crowd.addColorStop(0,'rgba('+cc+','+(0.10+energy*.18+beat*.20).toFixed(3)+')');
+ crowd.addColorStop(.45,'rgba('+ (pal[(2+Math.floor(t*beatHz))%pal.length]||cc) +','+(0.04+energy*.08).toFixed(3)+')');
  crowd.addColorStop(1,'rgba(0,0,0,0)');
  x.fillStyle=crowd;x.fillRect(0,H*.55,W,H*.5);
  x.globalCompositeOperation='source-over';
