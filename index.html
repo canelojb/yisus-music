@@ -20047,7 +20047,18 @@ function strip(len,D,s0,dir,P,hue0,a,falloff){
   if(tmp.width<len||tmp.height<D){tmp.width=Math.max(tmp.width,len);tmp.height=Math.max(tmp.height,D)}
   tctx.globalCompositeOperation='source-over';tctx.clearRect(0,0,tmp.width,tmp.height);
   var gr=tctx.createLinearGradient(0,0,len,0),n=14;
-  for(var i=0;i<=n;i++){var u=i/n,sp=s0+dir*u*len,h=(hue0+sp/P*540)%360;gr.addColorStop(u,'hsl('+Hm(h)+',100%,56%)')}
+  for(var i=0;i<=n;i++){
+    var u=i/n,sp=s0+dir*u*len;
+    var h;
+    if(palActive&&palCur.length){
+      var idx=((sp/P*palCur.length*2)+palStep)%palCur.length; if(idx<0)idx+=palCur.length;
+      var i0=Math.floor(idx)%palCur.length,i1=(i0+1)%palCur.length,ff=idx-Math.floor(idx);
+      var aa=palCur[i0],bb=palCur[i1],dd=((bb-aa+540)%360)-180; h=(aa+dd*ff+360)%360;
+    } else {
+      h=(hue0+sp/P*540)%360; h=parseFloat(Hm(h));
+    }
+    gr.addColorStop(u,'hsl('+h.toFixed(0)+',100%,58%)')
+  }
   tctx.fillStyle=gr;tctx.fillRect(0,0,len,D);
   tctx.globalCompositeOperation='destination-in';
   var v=tctx.createLinearGradient(0,0,0,D);
@@ -20106,17 +20117,21 @@ function sFocos(hue,on,dt){
   var W=LW,H=LH,sp=(bpm/60)*.5,a=(.16+boom*.55+flash*.2)*on;
   var xs=[.12,.88,.38,.62];
   for(var i=0;i<4;i++){
-    var ang=Math.sin(t*sp*(i<2?1:1.3)+i*1.7)*(.55+boom*.35)*(i%2?-1:1),h=(hue+i*80)%360;
+    var ang=Math.sin(t*sp*(i<2?1:1.3)+i*1.7)*(.55+boom*.35)*(i%2?-1:1);
+    var h=(palActive&&palCur.length)?palCur[(palStep+i)%palCur.length]:((hue+i*80)%360);
     beam(W*xs[i],0,ang,H*1.25,W*(.07+boom*.05),h,a);
     corner(W*xs[i],0,H*.12,h,.5*on*(.3+boom));
   }
   var a2=(.1+boom*.4)*on,sw=Math.sin(t*sp)*.12;
-  beam(0,H,Math.PI*(.75+sw),H*1.1,W*.06,(hue+200)%360,a2);
-  beam(W,H,Math.PI*(1.25-sw),H*1.1,W*.06,(hue+260)%360,a2);
+  var hl=(palActive&&palCur.length)?palCur[(palStep+2)%palCur.length]:((hue+200)%360);
+  var hr=(palActive&&palCur.length)?palCur[(palStep+3)%palCur.length]:((hue+260)%360);
+  beam(0,H,Math.PI*(.75+sw),H*1.1,W*.06,hl,a2);
+  beam(W,H,Math.PI*(1.25-sw),H*1.1,W*.06,hr,a2);
   drawStrips(Math.round(10*LS*2),hue,(.3+boom*.7)*on,.8);
 }
 function sStrobe(hue,on,dt){
-  var W=LW,H=LH,c=lc,f=flash*flash,h=(hue+parity*180)%360;
+  var W=LW,H=LH,c=lc,f=flash*flash;
+  var h=(palActive&&palCur.length)?palCur[(palStep+parity)%palCur.length]:((hue+parity*180)%360);
   if(f>.02){
     drawStrips(Math.round((40+f*110)*LS*2),h,Math.min(1,f)*on,.55);
     c.globalAlpha=f*.16*on;c.fillStyle='hsl('+Hm(h)+',100%,80%)';c.fillRect(0,0,W,H);
@@ -20133,18 +20148,20 @@ function sPing(hue,on,dt){
   corner(0,H/2,H*.5,hue,l*.4*on);corner(W,H/2,H*.5,(hue+150)%360,r*.4*on);
 }
 function sLaser(hue,on,dt){
-  var W=LW,H=LH,c=lc,sp=(bpm/60)*.35;c.lineCap='round';
+  var W=LW,H=LH,c=lc,sp=(bpm/60)*.45;c.lineCap='round';
   for(var i=0;i<11;i++){
-    var u=i/10-.5,ang=Math.sin(t*sp+u*3)*.35+u*(1.5+boom*.8)+Math.PI,h=(hue+i*32)%360,L=H*1.6;
-    c.strokeStyle='hsla('+Hm(h)+',100%,'+(62+boom*20).toFixed(0)+'%,'+Math.min(1,(.35+boom*.7)*on)+')';c.lineWidth=Math.max(1,(1.2+boom*2.2)*LS*2);
+    var u=i/10-.5,ang=Math.sin(t*sp+u*3)*.45+u*(1.6+boom*1.0)+Math.PI,L=H*1.6;
+    var h=(palActive&&palCur.length)?palCur[(palStep+i)%palCur.length]:((hue+i*32)%360);
+    c.strokeStyle='hsla('+Hm(h)+',100%,'+(62+boom*20).toFixed(0)+'%,'+Math.min(1,(.35+boom*.75)*on)+')';c.lineWidth=Math.max(1,(1.2+boom*2.4)*LS*2);
     c.beginPath();c.moveTo(W/2,H*1.02);c.lineTo(W/2+Math.sin(ang)*L,H*1.02+Math.cos(ang)*L);c.stroke();
   }
   for(var j=0;j<7;j++){
-    var u2=j/6-.5,a2=Math.sin(-t*sp*1.2+u2*4)*.3+u2*1.3,h2=(hue+180+j*30)%360;
-    c.strokeStyle='hsla('+Hm(h2)+',100%,66%,'+Math.min(1,(.25+boom*.6)*on)+')';c.lineWidth=Math.max(1,(1+boom*1.8)*LS*2);
+    var u2=j/6-.5,a2=Math.sin(-t*sp*1.3+u2*4)*.4+u2*1.4;
+    var h2=(palActive&&palCur.length)?palCur[(palStep+j+2)%palCur.length]:((hue+180+j*30)%360);
+    c.strokeStyle='hsla('+Hm(h2)+',100%,66%,'+Math.min(1,(.25+boom*.65)*on)+')';c.lineWidth=Math.max(1,(1+boom*2.0)*LS*2);
     c.beginPath();c.moveTo(W/2,0);c.lineTo(W/2+Math.sin(a2)*H*1.6,Math.cos(a2)*H*1.6);c.stroke();
   }
-  drawStrips(Math.round(8*LS*2),hue,.4*on,.8);
+  drawStrips(Math.round(8*LS*2),hue,.45*on,.8);
 }
 function sBarrido(hue,on,dt){
   var W=LW,H=LH,c=lc,per=60/bpm*4,ph=(t/per)%2,x=(ph<1?ph:2-ph)*W,bw=W*(.12+boom*.08),h=hue,h2=(hue+120)%360;
@@ -20162,9 +20179,11 @@ function sPulso(hue,on,dt){
   burst(hue,on,.8);
 }
 function sArco(hue,on,dt){
-  drawStrips(Math.round((30+boom*60)*LS*2),(t*120)%360,(.5+boom*.4)*on,.55);
-  drawStrips(Math.max(3,Math.round(9*LS)),(t*120+90)%360,.95*on,.9);
-  burst(hue,on,.5);
+  var a=(palActive&&palCur.length)?palCur[Math.floor(t*2)%palCur.length]:((t*120)%360);
+  var b=(palActive&&palCur.length)?palCur[(Math.floor(t*2)+1)%palCur.length]:((t*120+90)%360);
+  drawStrips(Math.round((30+boom*60)*LS*2),a,(.5+boom*.4)*on,.55);
+  drawStrips(Math.max(3,Math.round(9*LS)),b,.95*on,.9);
+  burst(a,on,.5);
 }
 var SCN=[sCometas,sFocos,sStrobe,sPing,sLaser,sBarrido,sPulso,sArco];
 var LOW=[6,0,7],MID=[0,1,3,5,4],HIGH=[2,1,4,3,0,5];
@@ -20172,8 +20191,15 @@ function direct(ts,dt){
   eSlow+=(pulse-eSlow)*Math.min(1,dt*.35);
   sceneFade=Math.min(1,sceneFade+dt*3);
   if(st.scene>=0){if(curScene!==st.scene)setScene(st.scene);return}
-  var lv=eSlow>.3?HIGH:eSlow>.15?MID:LOW,need=lv===LOW?4:8;
-  if(playing&&((sceneBeats>=need)||(big>.7&&sceneBeats>=3)||(ts-lastChange>14000))&&ts-lastChange>2500){
+  var lv=eSlow>.3?HIGH:eSlow>.15?MID:LOW;
+  /* plan de show: la fase manda la escena */
+  if(showPhase==='Drop') lv=[2,1,4,3];
+  else if(showPhase==='Build-up') lv=[6,5,3];
+  else if(showPhase==='Coro') lv=[1,4,0,5,3];
+  else if(showPhase==='Intro') lv=[6,5,7];
+  else if(showPhase==='Final') lv=[6,7,5];
+  var need=showPhase==='Drop'?2:showPhase==='Build-up'?3:lv===LOW?4:8;
+  if(playing&&((sceneBeats>=need)||(big>.7&&sceneBeats>=2)||(ts-lastChange>9000))&&ts-lastChange>1500){
     var pick,tries=0;do{pick=lv[Math.floor(Math.random()*lv.length)];tries++}while(pick===curScene&&tries<8);
     lastChange=ts;setScene(pick);
   }
@@ -20182,15 +20208,21 @@ function drawLed(dt){
   var W=LW,H=LH,c=lc;
   c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='source-over';c.globalAlpha=1;c.clearRect(0,0,W,H);
   var hue=(hueBase+hueKick)%360,on=playing?1:.6;
+  /* usar paleta real de la canción cuando existe */
+  var palH = (palActive&&palCur.length) ? palCur : null;
+  var H0 = palH ? palH[palStep%palH.length] : hue;
+  var H1 = palH ? palH[(palStep+1)%palH.length] : (hue+120)%360;
+  var H2 = palH ? palH[(palStep+2)%palH.length] : (hue+240)%360;
   c.globalCompositeOperation='lighter';
-  drawStrips(Math.max(3,Math.round(5*LS*2)),hue,.5*on,.9);
-  drawStrips(Math.round(16*LS*2),hue,.14*on,.5);
-  if(big>.03)drawStrips(Math.round((60+big*90)*LS*2),hue+120,big*.28,.45);
-  /* Golpe fuerte: rojo y morado alternos, para que el espectro completo se vea de verdad */
-  if(boom>.12){var acc=parity?0:285;drawStrips(Math.round((28+boom*70)*LS*2),acc,boom*.55*on,.6)}
+  var baseA = (showPhase==='Build-up'?0.35:showPhase==='Intro'?0.3:0.55);
+  drawStrips(Math.max(3,Math.round(5*LS*2)),H0,baseA*on,.9);
+  drawStrips(Math.round(16*LS*2),H1,.16*on,.5);
+  if(big>.03)drawStrips(Math.round((60+big*90)*LS*2),H2,big*.32*on,.45);
+  /* Golpe fuerte: alterna colores de la paleta */
+  if(boom>.12){var acc=palH?palH[(palStep+(parity?0:1))%palH.length]:(parity?0:285);drawStrips(Math.round((28+boom*70)*LS*2),acc,boom*.6*on,.6)}
   var f=sceneFade;
-  if(f<1)SCN[prevScene](hue,on*(1-f),dt);
-  SCN[curScene](hue,on*f,dt);
+  if(f<1)SCN[prevScene](H0,on*(1-f),dt);
+  SCN[curScene](H0,on*f,dt);
   c.globalAlpha=1;c.globalCompositeOperation='source-over';
 }
 
